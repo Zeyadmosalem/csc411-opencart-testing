@@ -1,0 +1,270 @@
+?:?:Ignored error pattern #^Access to an undefined property Opencart\\System\\Engine\\Proxy<Opencart\\Catalog\\Model\\Checkout\\Cart>::\$getTotals\.$# was not matched in reported errors.
+?:?:Ignored error pattern # is always (true|false)\.$# was not matched in reported errors.
+?:?:Ignored error pattern #^Method .* is unused\.$# was not matched in reported errors.
+?:?:Ignored error pattern #^Parameter \#2 \$value of method Opencart\\Admin\\Model\\Design\\SeoUrl::\S+\(\) expects string, int given\.$# was not matched in reported errors.
+catalog/controller/account/login.php:132:Cannot call method getLoginAttempts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/login.php:141:Cannot call method getCustomerByEmail() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/login.php:148:Cannot call method addLoginAttempt() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/login.php:179:Cannot call method addWishlist() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Wishlist>|null.
+catalog/controller/account/login.php:186:Cannot call method addLogin() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/login.php:191:Cannot call method deleteLoginAttempts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/login.php:208:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/account/login.php:250:Cannot call method getTokenByCode() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/login.php:259:Cannot call method getAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/account/login.php:269:Cannot call method deleteTokenByCode() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/login.php:278:Cannot call method deleteTokenByCode() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/register.php:63:Cannot call method getCustomerGroups() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomerGroup>|null.
+catalog/controller/account/register.php:79:Cannot call method getCustomFields() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomField>|null.
+catalog/controller/account/register.php:90:Cannot call method getExtensionByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/controller/account/register.php:101:Cannot call method getInformation() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Information>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Information>|null.
+catalog/controller/account/register.php:151:Cannot call method getExtensionByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/controller/account/register.php:171:Cannot call method getCustomerGroup() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomerGroup>|null.
+catalog/controller/account/register.php:192:Cannot call method getTotalCustomersByEmail() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/register.php:203:Cannot call method getCustomFields() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomField>|null.
+catalog/controller/account/register.php:246:Cannot call method getInformation() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Information>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Information>|null.
+catalog/controller/account/register.php:254:Cannot call method addCustomer() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/register.php:272:Cannot call method addLogin() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/register.php:282:Cannot call method deleteLoginAttempts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/account/register.php:296:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/cart.php:118:Cannot call method getProducts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Cart>|null.
+catalog/controller/checkout/cart.php:126:Cannot call method getUploadByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Tool\Upload>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Tool\Upload>|null.
+catalog/controller/checkout/cart.php:154:Cannot call method resize() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Tool\Image>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Tool\Image>|null.
+catalog/controller/checkout/cart.php:173:Cannot access property $getTotals on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Cart>|null.
+catalog/controller/checkout/cart.php:185:Cannot call method getExtensionsByType() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/controller/checkout/cart.php:242:Cannot call method getProduct() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Product>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Product>|null.
+catalog/controller/checkout/cart.php:265:Cannot call method getOptions() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Product>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Product>|null.
+catalog/controller/checkout/cart.php:276:Cannot call method getSubscriptions() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Product>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Product>|null.
+catalog/controller/checkout/cart.php:301:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/cart.php:343:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/cart.php:379:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/confirm.php:27:Cannot access property $getTotals on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Cart>|null.
+catalog/controller/checkout/confirm.php:83:Cannot call method getOrder() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/controller/checkout/confirm.php:208:Cannot call method getAffiliateByTracking() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Affiliate>|null.
+catalog/controller/checkout/confirm.php:219:Cannot call method getMarketingByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Marketing>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Marketing>|null.
+catalog/controller/checkout/confirm.php:280:Cannot call method addOrder() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/controller/checkout/confirm.php:282:Cannot call method editOrder() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/controller/checkout/confirm.php:296:Cannot call method getProducts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Cart>|null.
+catalog/controller/checkout/confirm.php:342:Cannot call method getExtensionByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/controller/checkout/payment_address.php:27:Cannot call method getAddresses() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/payment_address.php:40:Cannot call method getCountries() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/payment_address.php:45:Cannot call method getZonesByCountryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/payment_address.php:52:Cannot call method getCustomFields() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomField>|null.
+catalog/controller/checkout/payment_address.php:125:Cannot call method getCountry() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/payment_address.php:138:Cannot call method getTotalZonesByCountryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/payment_address.php:147:Cannot call method getCustomFields() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomField>|null.
+catalog/controller/checkout/payment_address.php:171:Cannot call method addAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/payment_address.php:174:Cannot call method getAddresses() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/payment_address.php:176:Cannot call method getAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/payment_address.php:189:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/payment_address.php:231:Cannot call method getAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/payment_address.php:252:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/payment_method.php:40:Cannot call method getInformation() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Information>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Information>|null.
+catalog/controller/checkout/payment_method.php:104:Cannot call method getMethods() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\PaymentMethod>|null.
+catalog/controller/checkout/payment_method.php:114:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/payment_method.php:170:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/payment_method.php:198:Cannot call method getOrder() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/controller/checkout/payment_method.php:201:Cannot call method editComment() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/controller/checkout/payment_method.php:207:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/payment_method.php:227:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/register.php:43:Cannot call method getCustomerGroups() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomerGroup>|null.
+catalog/controller/checkout/register.php:103:Cannot call method getCountries() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/register.php:106:Cannot call method getCountry() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/register.php:112:Cannot call method getZonesByCountryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/register.php:162:Cannot call method getCountry() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/register.php:164:Cannot call method getZonesByCountryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/register.php:170:Cannot call method getCustomFields() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomField>|null.
+catalog/controller/checkout/register.php:175:Cannot call method getExtensionByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/controller/checkout/register.php:186:Cannot call method getInformation() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Information>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Information>|null.
+catalog/controller/checkout/register.php:268:Cannot call method getCustomerGroup() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomerGroup>|null.
+catalog/controller/checkout/register.php:289:Cannot call method getTotalCustomersByEmail() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/checkout/register.php:295:Cannot call method getCustomerByEmail() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/checkout/register.php:309:Cannot call method getCustomFields() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomField>|null.
+catalog/controller/checkout/register.php:333:Cannot call method getCountry() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/register.php:346:Cannot call method getTotalZonesByCountryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/register.php:387:Cannot call method getCountry() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/register.php:401:Cannot call method getTotalZonesByCountryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/register.php:452:Cannot call method getInformation() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Information>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Information>|null.
+catalog/controller/checkout/register.php:463:Cannot call method getExtensionByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/controller/checkout/register.php:492:Cannot call method addCustomer() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/checkout/register.php:497:Cannot call method editCustomer() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/checkout/register.php:532:Cannot call method getAddressFormat() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\AddressFormat>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\AddressFormat>|null.
+catalog/controller/checkout/register.php:543:Cannot call method getZone() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/register.php:577:Cannot call method addAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/register.php:582:Cannot call method editAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/register.php:623:Cannot call method getAddressFormat() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\AddressFormat>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\AddressFormat>|null.
+catalog/controller/checkout/register.php:634:Cannot call method getZone() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/register.php:670:Cannot call method addAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/register.php:675:Cannot call method editAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/register.php:716:Cannot call method deleteLoginAttempts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/controller/checkout/register.php:720:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/shipping_address.php:28:Cannot call method getAddresses() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/shipping_address.php:49:Cannot call method getCountries() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/shipping_address.php:54:Cannot call method getZonesByCountryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/shipping_address.php:61:Cannot call method getCustomFields() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomField>|null.
+catalog/controller/checkout/shipping_address.php:134:Cannot call method getCountry() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/controller/checkout/shipping_address.php:147:Cannot call method getTotalZonesByCountryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/controller/checkout/shipping_address.php:156:Cannot call method getCustomFields() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\CustomField>|null.
+catalog/controller/checkout/shipping_address.php:180:Cannot call method addAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/shipping_address.php:183:Cannot call method getAddresses() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/shipping_address.php:185:Cannot call method getAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/shipping_address.php:198:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/shipping_address.php:236:Cannot call method getAddress() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Address>|null.
+catalog/controller/checkout/shipping_address.php:257:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/shipping_method.php:66:Cannot call method getMethods() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\ShippingMethod>|null.
+catalog/controller/checkout/shipping_method.php:76:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/checkout/shipping_method.php:132:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/product/review.php:47:Cannot call method getExtensionByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/controller/product/review.php:96:Cannot call method getReviewsByProductId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Review>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Review>|null.
+catalog/controller/product/review.php:106:Cannot call method getTotalReviewsByProductId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Review>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Review>|null.
+catalog/controller/product/review.php:155:Cannot call method getProduct() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Product>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Product>|null.
+catalog/controller/product/review.php:181:Cannot call method getTotalOrdersByProductId() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Order>|null.
+catalog/controller/product/review.php:189:Cannot call method getExtensionByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/controller/product/review.php:202:Cannot call method addReview() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Review>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Review>|null.
+catalog/controller/product/review.php:208:Parameter #1 $output of method Opencart\System\Library\Response::setOutput() expects string, string|false given.
+catalog/controller/product/search.php:144:Cannot call method getCategories() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Category>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Category>|null.
+catalog/controller/product/search.php:149:Cannot call method getCategories() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Category>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Category>|null.
+catalog/controller/product/search.php:152:Cannot call method getCategories() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Category>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Category>|null.
+catalog/controller/product/search.php:185:Cannot call method getProducts() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Product>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Product>|null.
+catalog/controller/product/search.php:219:Cannot call method resize() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Tool\Image>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Tool\Image>|null.
+catalog/controller/product/search.php:393:Cannot call method getTotalProducts() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Product>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Product>|null.
+catalog/controller/product/search.php:423:Cannot call method addSearch() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Search>|null.
+catalog/model/checkout/order.php:93:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:93:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:93:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:93:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:93:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:100:Cannot call method addProduct() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:107:Cannot call method addTotal() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:213:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:213:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:213:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:213:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:213:Parameter #1 $value of method Opencart\System\Library\DB::escape() expects string, string|false given.
+catalog/model/checkout/order.php:216:Cannot call method deleteProducts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:220:Cannot call method addProduct() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:225:Cannot call method deleteTotals() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:229:Cannot call method addTotal() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:312:Cannot call method addHistory() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:316:Cannot call method deleteProducts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:317:Cannot call method deleteTotals() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:318:Cannot call method deleteHistories() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:323:Cannot call method deleteTransactionsByOrderId() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Transaction>|null.
+catalog/model/checkout/order.php:328:Cannot call method deleteRewardsByOrderId() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Reward>|null.
+catalog/model/checkout/order.php:361:Cannot call method getCountry() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Country>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Country>|null.
+catalog/model/checkout/order.php:371:Cannot call method getZone() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Localisation\Zone>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Localisation\Zone>|null.
+catalog/model/checkout/order.php:429:Cannot call method addOption() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:435:Cannot call method addSubscription() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:792:Cannot call method getOrder() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:798:Cannot call method getCustomer() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Customer>|null.
+catalog/model/checkout/order.php:812:Cannot call method getExtensionsByType() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Setting\Extension>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Setting\Extension>|null.
+catalog/model/checkout/order.php:821:Call to an undefined method object::check().
+catalog/model/checkout/order.php:832:Cannot call method getProducts() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:835:Cannot call method getSubscriptions() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:838:Cannot call method getTotals() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:850:Call to an undefined method object::confirm().
+catalog/model/checkout/order.php:868:Cannot call method getOptions() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:883:Cannot call method getTotalTransactionsByOrderId() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Transaction>|null.
+catalog/model/checkout/order.php:884:Cannot call method addTransaction() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Transaction>|null.
+catalog/model/checkout/order.php:897:Cannot call method getOptions() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:919:Cannot call method getProductByOrderProductId() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Subscription>|null.
+catalog/model/checkout/order.php:922:Cannot call method addSubscription() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Subscription>|null.
+catalog/model/checkout/order.php:924:Cannot call method editSubscription() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Subscription>|null.
+catalog/model/checkout/order.php:930:Cannot call method addHistory() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Subscription>|null.
+catalog/model/checkout/order.php:945:Cannot call method getOptions() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/checkout/order.php:959:Call to an undefined method object::unconfirm().
+catalog/model/checkout/order.php:971:Cannot call method getProductByOrderProductId() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Subscription>|null.
+catalog/model/checkout/order.php:975:Cannot call method addHistory() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Subscription>|null.
+catalog/model/checkout/order.php:983:Cannot call method deleteTransactions() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Account\Transaction>|null.
+catalog/model/checkout/order.php:988:Cannot call method editOrderStatusId() on Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Checkout\Order>|null.
+catalog/model/marketing/coupon.php:27:Cannot call method getCouponByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+catalog/model/marketing/coupon.php:34:Cannot call method getTotalHistories() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+catalog/model/marketing/coupon.php:45:Cannot call method getTotalHistoriesByCustomerId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+catalog/model/marketing/coupon.php:71:Cannot call method getTotalCategoriesByCategoryId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Catalog\Product>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Catalog\Product>|null.
+extension/opencart/catalog/model/total/coupon.php:27:Cannot call method getCoupon() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+extension/opencart/catalog/model/total/coupon.php:149:Cannot call method getCouponByCode() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+extension/opencart/catalog/model/total/coupon.php:152:Cannot call method getTotalHistories() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+extension/opencart/catalog/model/total/coupon.php:159:Cannot call method getTotalHistoriesByCustomerId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+extension/opencart/catalog/model/total/coupon.php:170:Cannot call method addHistory() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+extension/opencart/catalog/model/total/coupon.php:189:Cannot call method deleteHistoriesByOrderId() on Opencart\System\Engine\Proxy<Opencart\Admin\Model\Marketing\Coupon>|Opencart\System\Engine\Proxy<Opencart\Catalog\Model\Marketing\Coupon>|null.
+system/library/cart/cart.php:44:Property Opencart\System\Library\Cart\Cart::$db (object) does not accept object|null.
+system/library/cart/cart.php:45:Property Opencart\System\Library\Cart\Cart::$config (object) does not accept object|null.
+system/library/cart/cart.php:46:Property Opencart\System\Library\Cart\Cart::$customer (object) does not accept object|null.
+system/library/cart/cart.php:47:Property Opencart\System\Library\Cart\Cart::$session (object) does not accept object|null.
+system/library/cart/cart.php:48:Property Opencart\System\Library\Cart\Cart::$tax (object) does not accept object|null.
+system/library/cart/cart.php:49:Property Opencart\System\Library\Cart\Cart::$weight (object) does not accept object|null.
+system/library/cart/cart.php:52:Call to an undefined method object::get().
+system/library/cart/cart.php:52:Call to an undefined method object::get().
+system/library/cart/cart.php:52:Call to an undefined method object::query().
+system/library/cart/cart.php:54:Call to an undefined method object::isLogged().
+system/library/cart/cart.php:56:Call to an undefined method object::escape().
+system/library/cart/cart.php:56:Call to an undefined method object::get().
+system/library/cart/cart.php:56:Call to an undefined method object::getId().
+system/library/cart/cart.php:56:Call to an undefined method object::getId().
+system/library/cart/cart.php:56:Call to an undefined method object::query().
+system/library/cart/cart.php:59:Call to an undefined method object::escape().
+system/library/cart/cart.php:59:Call to an undefined method object::get().
+system/library/cart/cart.php:59:Call to an undefined method object::getId().
+system/library/cart/cart.php:59:Call to an undefined method object::getId().
+system/library/cart/cart.php:59:Call to an undefined method object::query().
+system/library/cart/cart.php:77:Call to an undefined method object::escape().
+system/library/cart/cart.php:77:Call to an undefined method object::get().
+system/library/cart/cart.php:77:Call to an undefined method object::getId().
+system/library/cart/cart.php:77:Call to an undefined method object::getId().
+system/library/cart/cart.php:77:Call to an undefined method object::query().
+system/library/cart/cart.php:82:Call to an undefined method object::get().
+system/library/cart/cart.php:82:Call to an undefined method object::get().
+system/library/cart/cart.php:82:Call to an undefined method object::query().
+system/library/cart/cart.php:115:Call to an undefined method object::get().
+system/library/cart/cart.php:115:Call to an undefined method object::query().
+system/library/cart/cart.php:119:Call to an undefined method object::get().
+system/library/cart/cart.php:119:Call to an undefined method object::query().
+system/library/cart/cart.php:152:Call to an undefined method object::get().
+system/library/cart/cart.php:152:Call to an undefined method object::query().
+system/library/cart/cart.php:216:Call to an undefined method object::get().
+system/library/cart/cart.php:216:Call to an undefined method object::get().
+system/library/cart/cart.php:216:Call to an undefined method object::query().
+system/library/cart/cart.php:230:Call to an undefined method object::get().
+system/library/cart/cart.php:230:Call to an undefined method object::query().
+system/library/cart/cart.php:258:Call to an undefined method object::get().
+system/library/cart/cart.php:258:Call to an undefined method object::query().
+system/library/cart/cart.php:269:Call to an undefined method object::get().
+system/library/cart/cart.php:269:Call to an undefined method object::query().
+system/library/cart/cart.php:326:Call to an undefined method object::escape().
+system/library/cart/cart.php:326:Call to an undefined method object::escape().
+system/library/cart/cart.php:326:Call to an undefined method object::get().
+system/library/cart/cart.php:326:Call to an undefined method object::getId().
+system/library/cart/cart.php:326:Call to an undefined method object::getId().
+system/library/cart/cart.php:326:Call to an undefined method object::query().
+system/library/cart/cart.php:329:Call to an undefined method object::escape().
+system/library/cart/cart.php:329:Call to an undefined method object::escape().
+system/library/cart/cart.php:329:Call to an undefined method object::escape().
+system/library/cart/cart.php:329:Call to an undefined method object::get().
+system/library/cart/cart.php:329:Call to an undefined method object::getId().
+system/library/cart/cart.php:329:Call to an undefined method object::getId().
+system/library/cart/cart.php:329:Call to an undefined method object::query().
+system/library/cart/cart.php:331:Call to an undefined method object::escape().
+system/library/cart/cart.php:331:Call to an undefined method object::escape().
+system/library/cart/cart.php:331:Call to an undefined method object::get().
+system/library/cart/cart.php:331:Call to an undefined method object::getId().
+system/library/cart/cart.php:331:Call to an undefined method object::getId().
+system/library/cart/cart.php:331:Call to an undefined method object::query().
+system/library/cart/cart.php:350:Call to an undefined method object::escape().
+system/library/cart/cart.php:350:Call to an undefined method object::get().
+system/library/cart/cart.php:350:Call to an undefined method object::getId().
+system/library/cart/cart.php:350:Call to an undefined method object::getId().
+system/library/cart/cart.php:350:Call to an undefined method object::query().
+system/library/cart/cart.php:382:Call to an undefined method object::escape().
+system/library/cart/cart.php:382:Call to an undefined method object::get().
+system/library/cart/cart.php:382:Call to an undefined method object::getId().
+system/library/cart/cart.php:382:Call to an undefined method object::getId().
+system/library/cart/cart.php:382:Call to an undefined method object::query().
+system/library/cart/cart.php:397:Call to an undefined method object::escape().
+system/library/cart/cart.php:397:Call to an undefined method object::get().
+system/library/cart/cart.php:397:Call to an undefined method object::getId().
+system/library/cart/cart.php:397:Call to an undefined method object::getId().
+system/library/cart/cart.php:397:Call to an undefined method object::query().
+system/library/cart/cart.php:437:Call to an undefined method object::convert().
+system/library/cart/cart.php:437:Call to an undefined method object::get().
+system/library/cart/cart.php:477:Call to an undefined method object::getRates().
+system/library/cart/cart.php:510:Call to an undefined method object::calculate().
+system/library/cart/cart.php:510:Call to an undefined method object::get().
