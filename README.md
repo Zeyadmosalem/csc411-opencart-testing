@@ -1,0 +1,42 @@
+# CSC411 Term Project: Testing OpenCart End to End
+
+**Course:** CSC411 – Software Verification and Validation, E-JUST (CSIT School, CSC Department)
+**System under test:** OpenCart 4.1.0.4 (open-source PHP/MySQL e-commerce platform)
+
+The team acts as an independent test team. It evaluates OpenCart against numbered requirements, designs and runs tests at several levels, manages defects, and gives a go/no-go release recommendation.
+
+## Team
+
+| Member | Student ID | GitHub | Main responsibility |
+| --- | --- | --- | --- |
+| Zeyad Mohamed Salem | 320220033 | @Zeyadmosalem | Test lead: test plan, risk register, static testing, performance testing, traceability, completion report |
+| Moustafa Gaballa Abdelhamid | 320230030 | @Moustafa-G | Black-box design (decision table, state transition), system and acceptance tests, ATDD/BDD |
+| Abdelrahman Ashraf Mohamed | 320220230 | @3705 | Docker environment, component/integration tests, white-box coverage, TDD, CI |
+
+## Repository layout
+
+| Folder | Contents |
+| --- | --- |
+| `docs/planning/` | SUT documentation, test plan, risk register, requirements, architecture, review findings |
+| `docs/static-analysis/` | Static analysis output and triage |
+| `docs/test-design/` | EP/BVA tables, decision table, state model, test cases, traceability matrix |
+| `tests/component/` | Component (unit) tests – PHPUnit |
+| `tests/integration/` | Integration tests |
+| `tests/system/` | System tests – pytest + Playwright |
+| `tests/acceptance/` | ATDD cases, BDD feature files and steps |
+| `coverage/` | Initial and final coverage reports |
+| `performance/` | JMeter plan, raw results, chart, interpretation |
+| `defects/` | Defect register, evidence, root cause, confirmation and regression results |
+| `ci/`, `.github/workflows/` | CI pipeline configuration and run evidence |
+| `report/` | Completion report, retrospective, `reflections/` (one page per student) |
+
+## Setup and test command
+
+To be added once the Docker environment is ready (OpenCart version, setup steps, dependencies, and the single command that runs the functional suite).
+
+## Conventions
+
+- IDs: requirements `REQ-nn`, test cases `TC-<feature>-<technique>-<nn>` (e.g. `TC-F4-DT-03`), defects `DEF-nnn`.
+- Every change goes through a pull request reviewed by one other member.
+- TDD commits are small and never squashed (`red: …`, `green: …`, `refactor: …`).
+- All evidence (logs, screenshots, reports) comes from our own runs.
