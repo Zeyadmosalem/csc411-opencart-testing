@@ -1,0 +1,11 @@
+# PHPStan settings for CI.
+# Reuses OpenCart's own config (level 6, registry extension, ignore list) from the
+# checked-out SUT and only analyses the in-scope modules listed in phpstan-files.txt.
+includes:
+    - ../sut/phpstan.neon
+
+parameters:
+    # OpenCart's ignore patterns target the whole code base; on our subset some of
+    # them never match (triage SA-06), so unmatched patterns are not reported.
+    reportUnmatchedIgnoredErrors: false
+    tmpDir: ../.phpstan-cache
