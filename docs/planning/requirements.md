@@ -2,7 +2,7 @@
 
 **Owner:** Zeyad Mohamed Salem · **Status:** v1.1 (checked against source code, 6 Dec 2026)
 
-v1.0 is the version in the approved SUT document (`SUT_Documentation_OpenCart.pdf`). v1.1 keeps the same IDs and makes each rule precise after reading the 4.1.0.4 source and the default settings in `install/opencart-en-gb.sql`. Changes are listed at the end and are also logged as review findings in `docs/static-analysis/requirements-review.md`.
+v1.0 was the version first submitted in the SUT document; the SUT document (`CSC411_SUT_Documentation_OpenCart.pdf`) now carries v1.1. v1.1 keeps the same IDs and makes each rule precise after reading the 4.1.0.4 source and the default settings in `install/opencart-en-gb.sql`. Changes are listed at the end and are also logged as review findings in `docs/static-analysis/requirements-review.md`.
 
 Default settings assumed (fresh install, sample data): `config_product_search = and`, `config_stock_checkout = 0`, `config_stock_warning = 0`, `config_login_attempts = 5`, `config_password_length = 6`, telephone not required, `config_order_status_id = 1` (Pending), `config_processing_status = [Pending, Processing, Shipped, Complete, Reversed]`, `config_complete_status = [Shipped, Complete]`.
 
