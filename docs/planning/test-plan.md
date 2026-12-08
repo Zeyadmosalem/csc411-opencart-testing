@@ -1,6 +1,6 @@
 # Test Plan – OpenCart 4.1.0.4
 
-**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.1 (8 Dec 2026: fourth member added) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
+**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.2 (9 Dec 2026: fourth member added; schedule shortened to a late-December deadline) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
 
 ## 1. Objectives
 
@@ -85,13 +85,10 @@ Every member logs the defects they find and writes a one-page reflection.
 
 | Week | Dates | Milestone |
 | --- | --- | --- |
-| 0 | 6–12 Dec 2026 | SUT approved at lab (Sat 12 Dec); fourth member joins (8 Dec) |
-| 1 | 13–19 Dec | Environment usable; test plan and risk register merged |
-| 2 | 20–26 Dec | Requirements review, static analysis, black-box tables frozen, ATDD agreed |
-| 3 | 27 Dec–2 Jan | Automation under way; TDD cycles; JMeter plan; mid-point check-in |
-| 4 | 3–9 Jan 2027 | All automated tests written; performance runs |
-| 5 | 10–16 Jan | Execution complete; defects investigated; CI green and red runs |
-| 6 | 17–23 Jan | Traceability, completion report, reflections; submission (assumed 23 Jan, to be confirmed) |
+| 0 | 6–12 Dec 2026 | SUT approved at lab (Sat 12 Dec); Docker environment, PHPUnit and Playwright set up; CI skeleton |
+| 1 | 13–19 Dec | Black-box tables frozen (Wed 16 Dec), ATDD agreed; automation under way at every level; check-in at lab (Sat 19 Dec) |
+| 2 | 20–26 Dec | All automated tests written and run; TDD cycles; performance runs; defects investigated; CI green and red runs; execution complete (Sat 26 Dec) |
+| 3 | 27–30 Dec | Root cause, traceability, completion report, reflections; submission (assumed Wed 30 Dec, to be confirmed) |
 
 ## 8. Entry criteria
 

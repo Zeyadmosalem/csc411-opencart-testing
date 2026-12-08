@@ -23,11 +23,11 @@ Scales: Likelihood and Impact 1 (low) to 3 (high). **Priority = Likelihood × Im
 
 | ID | Risk | L | I | Priority | Response |
 | --- | --- | --- | --- | --- | --- |
-| R-11 | OpenCart's registry and database coupling make component tests slow to write | 3 | 2 | 6 Medium | Moustafa builds shared test doubles for registry, DB, cart and customer in week 2; fall back to integration tests for one function if needed |
+| R-11 | OpenCart's registry and database coupling make component tests slow to write | 3 | 2 | 6 Medium | Moustafa builds shared test doubles for registry, DB, cart and customer by Tue 15 Dec; fall back to integration tests for one function if needed |
 | R-12 | Environment differs between laptops or cannot be reset, giving unrepeatable results | 2 | 3 | 6 Medium | Docker only; seed snapshot reset before each run; versions pinned in README |
-| R-13 | Deadline unknown and end-of-year holidays cut working time | 3 | 2 | 6 Medium | Confirm deadline at the approval lab; finish design work before 26 Dec |
+| R-13 | Short deadline (late December) and end-of-year holidays cut working time | 3 | 2 | 6 Medium | Deadline expected late December: start set-up before approval, finish all testing by 26 Dec, keep 27–30 Dec for reporting; confirm the exact date with the TA |
 | R-14 | Performance numbers are noisy on student laptops | 2 | 2 | 4 Medium | Same machine, other apps closed, 3 runs per level, report spread as well as average |
-| R-15 | Team size (4) exceeds the spec's 2–3 members, or the late joiner needs time to catch up | 2 | 2 | 4 Medium | Confirm with the TA at the 12 Dec lab; Osama's first tasks (decision table, state model) build on the finished requirements and do not block others |
+| R-15 | Team size (4) exceeds the spec's 2–3 members, or the late joiner needs time to catch up | 1 | 2 | 2 Low | TA approved the four-member team (9 Dec); Osama's first tasks (decision table, state model) build on the finished requirements and do not block others |
 
 ## Review
 
