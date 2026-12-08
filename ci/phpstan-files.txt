@@ -1,0 +1,11 @@
+upload/catalog/model/marketing/coupon.php
+upload/system/library/cart/cart.php
+upload/catalog/controller/checkout
+upload/catalog/controller/account/register.php
+upload/catalog/controller/account/login.php
+upload/catalog/model/catalog/product.php
+upload/catalog/controller/product/review.php
+upload/catalog/controller/product/search.php
+upload/catalog/model/checkout/order.php
+upload/extension/opencart/catalog/model/total/coupon.php
+upload/system/helper/validation.php

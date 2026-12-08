@@ -1,0 +1,5 @@
+# Python test dependencies (system, acceptance and HTTP integration tests)
+pytest==8.*
+pytest-playwright==0.*
+pytest-bdd==8.*
+requests==2.*

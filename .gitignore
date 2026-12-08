@@ -1,0 +1,10 @@
+# Local checkout of OpenCart (system under test) and downloaded tools
+/sut
+/tools/
+.phpstan-cache/
+phpstan-level8.txt
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/

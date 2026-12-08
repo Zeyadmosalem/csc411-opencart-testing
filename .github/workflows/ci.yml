@@ -1,0 +1,84 @@
+# CI pipeline for the CSC411 OpenCart testing project.
+# Stage 1 (now): static analysis of the in-scope OpenCart modules + test tooling install.
+# Later stages (added as the team's tests land): start OpenCart in Docker, then
+# component -> integration -> system -> acceptance, stopping at the first failing stage.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  OPENCART_VERSION: "4.1.0.4"
+  PHPSTAN_VERSION: "2.1.33"
+  PHP_VERSION: "8.3"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  static-analysis:
+    name: Static analysis (PHPStan)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test repository
+        uses: actions/checkout@v4
+
+      - name: Check out OpenCart ${{ env.OPENCART_VERSION }} (system under test)
+        uses: actions/checkout@v4
+        with:
+          repository: opencart/opencart
+          ref: ${{ env.OPENCART_VERSION }}
+          path: sut
+
+      - name: Set up PHP ${{ env.PHP_VERSION }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          tools: composer:v2
+          coverage: none
+
+      - name: Install OpenCart Composer dependencies
+        working-directory: sut
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Download PHPStan ${{ env.PHPSTAN_VERSION }}
+        run: |
+          mkdir -p tools
+          curl -sSfL -o tools/phpstan.phar \
+            "https://github.com/phpstan/phpstan/releases/download/${PHPSTAN_VERSION}/phpstan.phar"
+          php tools/phpstan.phar --version
+
+      - name: PHPStan level 6 (OpenCart's own level; must pass)
+        run: ci/run-phpstan.sh
+
+      - name: PHPStan level 8 (report only; triaged in docs/static-analysis)
+        continue-on-error: true
+        run: ci/run-phpstan.sh 8 2>&1 | tee phpstan-level8.txt
+
+      - name: Upload PHPStan level 8 report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpstan-level8
+          path: phpstan-level8.txt
+          if-no-files-found: ignore
+
+  test-tooling:
+    name: Test tooling (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install Python test dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check the test tools import
+        run: |
+          python -c "import pytest, pytest_bdd, playwright, requests; print('pytest', pytest.__version__)"
