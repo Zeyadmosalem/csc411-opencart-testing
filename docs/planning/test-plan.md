@@ -33,16 +33,16 @@ Real payment gateways and e-mail delivery; third-party extensions and themes; mu
 | Level / type | What | Tool | Minimum (spec) | Target | Owner |
 | --- | --- | --- | --- | --- | --- |
 | Static – review | Requirements review | Checklist | Findings recorded | 10+ findings | Zeyad |
-| Static – analysis | Source code of in-scope modules | PHPStan 2.1 | Run + triage | Level 6 and 8 runs (also in CI) | Zeyad (CI: Osama) |
-| Component | Coupon rules, cart calculations, validation helpers | PHPUnit | 10 | 12+ | Abdelrahman |
-| Integration | Catalog↔Cart, Cart↔Coupons, Cart↔Order | PHPUnit / HTTP | 5 | 6+ | Abdelrahman (4), Moustafa (2) |
-| System | End-to-end storefront and admin flows | pytest + Playwright | 5 | 10+ | Moustafa, Zeyad |
-| Acceptance | ATDD cases + BDD scenarios | pytest-bdd + Playwright | 3 | 3+ | Moustafa |
-| White-box | Statement + branch coverage of 2 functions | PHPUnit + Xdebug/PCOV | 2 functions | `Coupon::getCoupon()`, `Cart::getProducts()` | Abdelrahman |
-| Performance | Home, search, product page, add-to-cart | Apache JMeter | 3 load levels, repeated | 1/10/30 users × 3 runs | Osama |
-| Defect management | Register, root cause, confirmation, regression | GitHub Issues / register | All genuine defects; RCA ≤ 3 | — | Osama |
-| CI | Install, static analysis, test stages on each push | GitHub Actions | Green + controlled red run | — | Osama |
-| Test-first | One small new rule by TDD | PHPUnit + Git | 3 cycles | 3+ cycles | Abdelrahman |
+| Static – analysis | Source code of in-scope modules | PHPStan 2.1 | Run + triage | Level 6 and 8 runs (also in CI) | Zeyad |
+| Component | Coupon rules, cart calculations, validation helpers | PHPUnit | 10 | 12+ | Moustafa |
+| Integration | Catalog↔Cart, Cart↔Coupons, Cart↔Order | PHPUnit / HTTP | 5 | 6+ | Moustafa (4), Abdelrahman (2) |
+| System | End-to-end storefront and admin flows | pytest + Playwright | 5 | 10+ | Abdelrahman, Zeyad |
+| Acceptance | ATDD cases + BDD scenarios | pytest-bdd + Playwright | 3 | 3+ | Abdelrahman |
+| White-box | Statement + branch coverage of 2 functions | PHPUnit + Xdebug/PCOV | 2 functions | `Coupon::getCoupon()`, `Cart::getProducts()` | Moustafa |
+| Performance | Home, search, product page, add-to-cart | Apache JMeter | 3 load levels, repeated | 1/10/30 users × 3 runs | Abdelrahman |
+| Defect management | Register, root cause, confirmation, regression | GitHub Issues / register | All genuine defects; RCA ≤ 3 | — | Osama (RCA: Moustafa) |
+| CI | Install, static analysis, test stages on each push | GitHub Actions | Green + controlled red run | — | Zeyad |
+| Test-first | One small new rule by TDD | PHPUnit + Git | 3 cycles | 3+ cycles | Moustafa |
 
 Black-box tests are designed from the requirements **before** anyone reads the implementation for white-box work. Parameterized cases count individually.
 
@@ -52,15 +52,15 @@ Black-box tests are designed from the requirements **before** anyone reads the i
 | --- | --- | --- | --- |
 | Equivalence partitioning | Search keyword; registration e-mail | REQ-01, REQ-09 | Zeyad |
 | Boundary value analysis | First-name length 1–32; review text 25–1000 (plus password 6–40, e-mail ≤ 96) | REQ-09, REQ-14 | Zeyad |
-| Decision table | Coupon validity (7 conditions) | REQ-07 | Moustafa |
-| State transition | Order status workflow | REQ-13 | Moustafa |
+| Decision table | Coupon validity (7 conditions) | REQ-07 | Osama |
+| State transition | Order status workflow | REQ-13 | Osama |
 
 ## 4. Test environment
 
 | Item | Value |
 | --- | --- |
 | SUT | OpenCart 4.1.0.4 from the official GitHub tag, default sample data |
-| Runtime | Docker Compose: PHP 8.x + Apache, MySQL 8 (Abdelrahman owns the set-up) |
+| Runtime | Docker Compose: PHP 8.x + Apache, MySQL 8 (Moustafa owns the set-up) |
 | Test data | Seed SQL adds test products (limited stock, minimum quantity 3, required option), customers and coupons |
 | Reset | Re-import the seed snapshot before every full run |
 | Browser | Chromium via Playwright |
@@ -74,10 +74,10 @@ PHPStan 2.1 · PHPUnit + Xdebug/PCOV · Python 3, pytest, Playwright, pytest-bdd
 
 | Member | Responsibilities |
 | --- | --- |
-| Zeyad Mohamed Salem | Test lead: requirements, test plan, risk register, requirements review, static analysis, EP/BVA design and automation, traceability, completion report |
-| Moustafa Gaballa Abdelhamid | Decision table, state model, test case catalogue, Playwright framework, system and acceptance tests, ATDD/BDD |
-| Abdelrahman Ashraf Mohamed | Docker environment and reset, PHPUnit set-up, component and integration tests, white-box coverage, TDD feature, one-command suite |
-| Osama Rafat Saad | Performance testing, CI pipeline, defect register, root cause analysis, confirmation and regression testing, exploratory testing |
+| Zeyad Mohamed Salem | Test lead: requirements, test plan, risk register, requirements review, static analysis, EP/BVA design and automation, CI pipeline, completion report |
+| Moustafa Gaballa Abdelhamid | Docker environment and reset, PHPUnit set-up and test doubles, component and integration tests, white-box coverage, TDD feature, one-command suite, root cause analysis |
+| Abdelrahman Ashraf Mohamed | Playwright framework, system and acceptance tests, ATDD/BDD, HTTP integration tests, performance testing |
+| Osama Rafat Saad | Decision table, state model, test case catalogue, defect register, confirmation and regression testing, exploratory testing, traceability |
 
 Every member logs the defects they find and writes a one-page reflection.
 

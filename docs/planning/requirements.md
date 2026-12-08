@@ -42,8 +42,8 @@ Default settings assumed (fresh install, sample data): `config_product_search = 
 | Spec rule | Requirements | Technique | Owner |
 | --- | --- | --- | --- |
 | Bounded inputs | REQ-09, REQ-14 (also REQ-03, REQ-07c) | EP + BVA | Zeyad |
-| Rule with multiple conditions | REQ-07 | Decision table | Moustafa |
-| Workflow with states | REQ-12, REQ-13 | State transition | Moustafa |
+| Rule with multiple conditions | REQ-07 | Decision table | Osama |
+| Workflow with states | REQ-12, REQ-13 | State transition | Osama |
 
 ## Changes from v1.0
 

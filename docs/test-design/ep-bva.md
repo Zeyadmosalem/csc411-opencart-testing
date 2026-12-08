@@ -101,7 +101,7 @@ Extra bounded inputs in REQ-14, same technique: author 2/3/4/24/25/26 characters
 | TC-F7-BVA-15 … 20 | Password length | 5, 6, 7, 39, 40, 41 | REQ-09 | Default minimum 6 |
 | TC-F7-BVA-21 … 22 | E-mail length | 96, 97 | REQ-09 | Overlaps EP2-I5 |
 | TC-F3-BVA-01 … 06 | Cart quantity of *Apple Cinema 30"* (minimum 2) | −1, 0, 1, 2, 3, stock+1 | REQ-03, REQ-05, REQ-06 | Covers RR-04 and SA-09 |
-| TC-F4-BVA-01 … 03 | Cart subtotal vs coupon minimum total (e.g. 100.00) | 99.99, 100.00, 100.01 | REQ-07c | Shared with Moustafa's decision table |
+| TC-F4-BVA-01 … 03 | Cart subtotal vs coupon minimum total (e.g. 100.00) | 99.99, 100.00, 100.01 | REQ-07c | Shared with Osama's decision table |
 | TC-F4-BVA-04 … 07 | Today vs coupon dates | day before start, start day, end day, day after end | REQ-07b | Covers RR-05 / SA-07 |
 
 ## Coverage summary
