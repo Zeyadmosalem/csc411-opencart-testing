@@ -1,6 +1,6 @@
 # Risk Register
 
-**Owner:** Zeyad Mohamed Salem · **Version:** 1.0 (6 Dec 2026)
+**Owner:** Zeyad Mohamed Salem · **Version:** 1.1 (8 Dec 2026)
 
 Scales: Likelihood and Impact 1 (low) to 3 (high). **Priority = Likelihood × Impact** (7–9 High, 4–6 Medium, 1–3 Low).
 
@@ -27,6 +27,7 @@ Scales: Likelihood and Impact 1 (low) to 3 (high). **Priority = Likelihood × Im
 | R-12 | Environment differs between laptops or cannot be reset, giving unrepeatable results | 2 | 3 | 6 Medium | Docker only; seed snapshot reset before each run; versions pinned in README |
 | R-13 | Deadline unknown and end-of-year holidays cut working time | 3 | 2 | 6 Medium | Confirm deadline at the approval lab; finish design work before 26 Dec |
 | R-14 | Performance numbers are noisy on student laptops | 2 | 2 | 4 Medium | Same machine, other apps closed, 3 runs per level, report spread as well as average |
+| R-15 | Team size (4) exceeds the spec's 2–3 members, or the late joiner needs time to catch up | 2 | 2 | 4 Medium | Confirm with the TA at the 12 Dec lab; Osama's work (performance, CI, defects) starts in week 2–3 and does not block others |
 
 ## Review
 

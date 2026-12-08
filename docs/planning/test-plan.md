@@ -1,6 +1,6 @@
 # Test Plan – OpenCart 4.1.0.4
 
-**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.0 (6 Dec 2026) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed
+**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.1 (8 Dec 2026: fourth member added) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
 
 ## 1. Objectives
 
@@ -33,13 +33,15 @@ Real payment gateways and e-mail delivery; third-party extensions and themes; mu
 | Level / type | What | Tool | Minimum (spec) | Target | Owner |
 | --- | --- | --- | --- | --- | --- |
 | Static – review | Requirements review | Checklist | Findings recorded | 10+ findings | Zeyad |
-| Static – analysis | Source code of in-scope modules | PHPStan 2.1 | Run + triage | Level 6 and 8 runs | Zeyad |
+| Static – analysis | Source code of in-scope modules | PHPStan 2.1 | Run + triage | Level 6 and 8 runs (also in CI) | Zeyad (CI: Osama) |
 | Component | Coupon rules, cart calculations, validation helpers | PHPUnit | 10 | 12+ | Abdelrahman |
 | Integration | Catalog↔Cart, Cart↔Coupons, Cart↔Order | PHPUnit / HTTP | 5 | 6+ | Abdelrahman (4), Moustafa (2) |
 | System | End-to-end storefront and admin flows | pytest + Playwright | 5 | 10+ | Moustafa, Zeyad |
 | Acceptance | ATDD cases + BDD scenarios | pytest-bdd + Playwright | 3 | 3+ | Moustafa |
 | White-box | Statement + branch coverage of 2 functions | PHPUnit + Xdebug/PCOV | 2 functions | `Coupon::getCoupon()`, `Cart::getProducts()` | Abdelrahman |
-| Performance | Home, search, product page, add-to-cart | Apache JMeter | 3 load levels, repeated | 1/10/30 users × 3 runs | Zeyad |
+| Performance | Home, search, product page, add-to-cart | Apache JMeter | 3 load levels, repeated | 1/10/30 users × 3 runs | Osama |
+| Defect management | Register, root cause, confirmation, regression | GitHub Issues / register | All genuine defects; RCA ≤ 3 | — | Osama |
+| CI | Install, static analysis, test stages on each push | GitHub Actions | Green + controlled red run | — | Osama |
 | Test-first | One small new rule by TDD | PHPUnit + Git | 3 cycles | 3+ cycles | Abdelrahman |
 
 Black-box tests are designed from the requirements **before** anyone reads the implementation for white-box work. Parameterized cases count individually.
@@ -72,9 +74,10 @@ PHPStan 2.1 · PHPUnit + Xdebug/PCOV · Python 3, pytest, Playwright, pytest-bdd
 
 | Member | Responsibilities |
 | --- | --- |
-| Zeyad Mohamed Salem | Test plan, risk register, requirements review, static analysis, EP/BVA design and automation, performance testing, defect register, traceability, completion report |
-| Moustafa Gaballa Abdelhamid | Decision table, state model, test case catalogue, Playwright framework, system and acceptance tests, ATDD/BDD, exploratory testing |
-| Abdelrahman Ashraf Mohamed | Docker environment and reset, PHPUnit set-up, component and integration tests, white-box coverage, TDD feature, CI pipeline, root cause analysis, regression |
+| Zeyad Mohamed Salem | Test lead: requirements, test plan, risk register, requirements review, static analysis, EP/BVA design and automation, traceability, completion report |
+| Moustafa Gaballa Abdelhamid | Decision table, state model, test case catalogue, Playwright framework, system and acceptance tests, ATDD/BDD |
+| Abdelrahman Ashraf Mohamed | Docker environment and reset, PHPUnit set-up, component and integration tests, white-box coverage, TDD feature, one-command suite |
+| Osama Rafat Saad | Performance testing, CI pipeline, defect register, root cause analysis, confirmation and regression testing, exploratory testing |
 
 Every member logs the defects they find and writes a one-page reflection.
 
@@ -82,7 +85,7 @@ Every member logs the defects they find and writes a one-page reflection.
 
 | Week | Dates | Milestone |
 | --- | --- | --- |
-| 0 | 6–12 Dec 2026 | SUT approved at lab (Sat 12 Dec) |
+| 0 | 6–12 Dec 2026 | SUT approved at lab (Sat 12 Dec); fourth member joins (8 Dec) |
 | 1 | 13–19 Dec | Environment usable; test plan and risk register merged |
 | 2 | 20–26 Dec | Requirements review, static analysis, black-box tables frozen, ATDD agreed |
 | 3 | 27 Dec–2 Jan | Automation under way; TDD cycles; JMeter plan; mid-point check-in |
