@@ -24,7 +24,8 @@ One row per test case ID. Status: Not run, Pass, Fail. A failed case links to it
 
 | Status | Rows |
 | --- | --- |
-| Not run | 88 |
+| Not run | 75 |
+| Pass | 13 |
 | Fail | 1 |
 
 Total rows: 89.
@@ -84,20 +85,20 @@ Total rows: 89.
 | TC-F3-BVA-01..06 | F3 | REQ-03/05/06 | BVA (planned) | Cart quantity of Apple Cinema 30" (min 2): -1, 0, 1, 2, 3, stock+1 | Per requirement | High | Not run | - |
 | TC-F4-BVA-01..03 | F4 | REQ-07c | BVA (planned) | Sub-total 99.99, 100.00, 100.01 vs minimum total 100.00 | Rejected, accepted, accepted | High | Not run | - |
 | TC-F4-BVA-04..07 | F4 | REQ-07b | BVA (planned) | Today vs coupon dates: day before start, start day, end day, day after end | Rejected, accepted, accepted, rejected | High | Not run | - |
-| TC-F4-DT-01 | F4 | REQ-07/08 | Decision table | Rule R1: None (base coupon, logged in, eligible product) | Accepted; discount 12.00 | High | Not run | - |
-| TC-F4-DT-02 | F4 | REQ-07/08 | Decision table | Rule R1: No dates, min total 0, limits 0, no login rule, no restriction; guest | Accepted; discount 12.00 | High | Not run | - |
-| TC-F4-DT-03 | F4 | REQ-07/08 | Decision table | Rule R2: Code does not exist | Rejected | High | Not run | - |
-| TC-F4-DT-04 | F4 | REQ-07/08 | Decision table | Rule R2: Coupon status disabled | Rejected | High | Not run | - |
-| TC-F4-DT-05 | F4 | REQ-07/08 | Decision table | Rule R3: Start date tomorrow | Rejected | High | Not run | - |
-| TC-F4-DT-06 | F4 | REQ-07/08 | Decision table | Rule R3: End date yesterday | Rejected | High | Not run | - |
-| TC-F4-DT-07 | F4 | REQ-07/08 | Decision table | Rule R4: Sub-total 99.99 vs minimum 100.00 | Rejected | High | Not run | - |
-| TC-F4-DT-08 | F4 | REQ-07/08 | Decision table | Rule R5: Uses per coupon reached by other customers | Rejected | High | Not run | - |
-| TC-F4-DT-09 | F4 | REQ-07/08 | Decision table | Rule R6: This customer already used the coupon (limit 1) | Rejected | High | Not run | - |
-| TC-F4-DT-10 | F4 | REQ-07/08 | Decision table | Rule R7: Login required; guest shopper | Rejected | High | Not run | - |
-| TC-F4-DT-11 | F4 | REQ-07/08 | Decision table | Rule R8: No eligible product in cart | Rejected | High | Not run | - |
+| TC-F4-DT-01 | F4 | REQ-07/08 | Decision table | Rule R1: None (base coupon, logged in, eligible product) [Coupon TEST10P, logged in as customer 1000, cart 175.00 (3 products)] | Accepted; 10% of 175.00 = 17.50 off | High | Pass | - |
+| TC-F4-DT-02 | F4 | REQ-07/08 | Decision table | Rule R1: No dates, min total 0, limits 0, no login rule, no restriction; guest [Coupon TESTNODATES, guest, cart 50.00] | Accepted; 5.00 off (10% of 50.00) | High | Pass | - |
+| TC-F4-DT-03 | F4 | REQ-07/08 | Decision table | Rule R2: Code does not exist [Code NOSUCHCODE] | Rejected | High | Pass | - |
+| TC-F4-DT-04 | F4 | REQ-07/08 | Decision table | Rule R2: Coupon status disabled [Coupon TESTDISABLED] | Rejected | High | Pass | - |
+| TC-F4-DT-05 | F4 | REQ-07/08 | Decision table | Rule R3: Start date tomorrow [Coupon TESTFUTURE] | Rejected | High | Pass | - |
+| TC-F4-DT-06 | F4 | REQ-07/08 | Decision table | Rule R3: End date yesterday [Coupon TESTEXPIRED] | Rejected | High | Pass | - |
+| TC-F4-DT-07 | F4 | REQ-07/08 | Decision table | Rule R4: Sub-total 99.99 vs minimum 100.00 [Coupon TESTMIN100, cart sub-total 50.00] | Rejected | High | Pass | - |
+| TC-F4-DT-08 | F4 | REQ-07/08 | Decision table | Rule R5: Uses per coupon reached by other customers [Coupon TESTUSEDUP] | Rejected | High | Pass | - |
+| TC-F4-DT-09 | F4 | REQ-07/08 | Decision table | Rule R6: This customer already used the coupon (limit 1) [Coupon TESTONCEPERCUST, customer 1000] | Rejected | High | Pass | - |
+| TC-F4-DT-10 | F4 | REQ-07/08 | Decision table | Rule R7: Login required; guest shopper [Coupon TESTLOGIN, guest] | Rejected | High | Pass | - |
+| TC-F4-DT-11 | F4 | REQ-07/08 | Decision table | Rule R8: No eligible product in cart [Coupon TESTPRODUCT, cart has only a non-eligible product] | Rejected | High | Pass | - |
 | TC-F4-DT-12 | F4 | REQ-07b | Decision table | Rule R1: End date = today | Accepted (end date inclusive) | High | Fail | DEF-001 |
-| TC-F4-DT-13 | F4 | REQ-07/08 | Decision table | Rule R1: Restricted to a category; cart has a product of its subcategory | Accepted | High | Not run | - |
-| TC-F4-DT-14 | F4 | REQ-07/08 | Decision table | Rule R1: Eligible and non-eligible products in cart | Accepted; only the eligible product discounted | High | Not run | - |
+| TC-F4-DT-13 | F4 | REQ-07/08 | Decision table | Rule R1: Restricted to a category; cart has a product of its subcategory [Coupon TESTCATEGORY, cart has the category product (Colour Option Shirt, Red)] | Accepted; 2.50 off (10% of the 25.00 shirt only) | High | Pass | - |
+| TC-F4-DT-14 | F4 | REQ-07/08 | Decision table | Rule R1: Eligible and non-eligible products in cart [Coupon TESTPRODUCT, cart has the eligible Plain item and the non-eligible Widget] | Accepted; only the eligible product discounted (10.00, not 15.00) | High | Pass | - |
 | TC-F6-ST-00 | F6 | REQ-12 | State transition | Place an order (start -> Pending) | Order Pending; stock reduced; coupon use recorded; cart emptied | High | Not run | - |
 | TC-F6-ST-01 | F6 | REQ-13 | State transition | Valid: Pending -> Processing | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Not run | - |
 | TC-F6-ST-02 | F6 | REQ-13 | State transition | Valid: Processing -> Shipped | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Not run | - |
