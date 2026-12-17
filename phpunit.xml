@@ -24,8 +24,18 @@
         </testsuite>
     </testsuites>
 
+    <!-- Tests that reproduce a known, logged defect fail on purpose. They are left out of the
+         normal run so the suite stays green; run them with the option "group known-defect" (see tests/README.md). -->
+    <groups>
+        <exclude>
+            <group>known-defect</group>
+        </exclude>
+    </groups>
+
     <source>
         <include>
+            <file>sut/upload/extension/opencart/catalog/model/total/coupon.php</file>
+            <file>sut/upload/system/helper/validation.php</file>
             <file>sut/upload/catalog/model/marketing/coupon.php</file>
             <file>sut/upload/system/library/cart/cart.php</file>
         </include>

@@ -19,8 +19,23 @@ composer install                                                                
 | `composer test:doubles` | the test doubles' own checks (`tests/doubles/Selftest`) |
 | `composer test:component` | component tests (`tests/component`): one OpenCart class, every collaborator a double, no database |
 | `composer test:integration` | integration tests (`tests/integration`): real classes against the Docker database (start it first, see `docker/README.md`) |
+| `vendor/bin/phpunit --testdox` | same, listing every test by its test-case ID |
+| `vendor/bin/phpunit --group known-defect` | only the tests that reproduce a logged defect; these fail on purpose and are left out of the normal run |
 
 Test files end in `Test.php`. Put the test-case ID at the start of each test's `#[TestDox(...)]`, e.g. `TC-F4-CT-07 (DT-07, R4; BVA-01): subtotal 99.99 below the minimum 100.00 is rejected`, so `--testdox` output traces straight to the design.
+
+## Component tests (`tests/component`)
+
+| File | Class under test | Requirement | Test-case IDs | Cases |
+| --- | --- | --- | --- | --- |
+| `Coupon/CouponValidityTest.php` | `Coupon::getCoupon()` | REQ-07 | TC-F4-CT-01 … 15 and 20 (one per decision-table rule, plus BVA boundaries) | 16 (1 known defect) |
+| `Coupon/CouponDiscountTest.php` | `Total\Coupon::getTotal()` | REQ-08 | TC-F4-CT-16 … 19 (CT-18: a fixed discount is capped at the eligible products, RR-15) | 4 |
+| `Cart/CartProductsTest.php` | `Cart::getProducts()`, `getSubTotal()`, `hasStock()`, `hasMinimum()` | REQ-03, REQ-05, REQ-06 | TC-F2-CT-01, 02 (minimum quantity); TC-F3-CT-01 … 06 (totals, stock, option price, unavailable product) | 8 |
+| `Validation/ValidationHelpersTest.php` | `oc_validate_length()`, `oc_validate_email()` | REQ-09 | TC-F7-CT-01 … 03 (the first-name and e-mail EP/BVA values only) | 3 test methods, 15 runs |
+
+The coupon tests use the base coupon and base situation of the decision table (`docs/test-design/decision-table.md`, section 4) and make exactly one condition false per rejection test.
+
+**Known defect:** TC-F4-CT-15 (end date = today) fails because the coupon is read as ending at 00:00 on its end date, against the team's decision that the end date is inclusive (RR-05).
 
 ## Shared test doubles (`tests/doubles`, risk R-11)
 
