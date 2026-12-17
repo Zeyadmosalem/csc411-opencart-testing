@@ -5,6 +5,7 @@ namespace CSC411\Tests\Doubles\Selftest;
 
 use CSC411\Tests\Doubles\CatalogFixture;
 use CSC411\Tests\Doubles\FakeCustomer;
+use CSC411\Tests\Doubles\FakeLanguage;
 use CSC411\Tests\Doubles\FakeLoader;
 use CSC411\Tests\Doubles\FakeSession;
 use CSC411\Tests\Doubles\StubModel;
@@ -13,6 +14,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(FakeCustomer::class)]
+#[CoversClass(FakeLanguage::class)]
 #[CoversClass(FakeLoader::class)]
 #[CoversClass(FakeSession::class)]
 #[CoversClass(StubModel::class)]
@@ -84,6 +86,18 @@ final class FakeCollaboratorsTest extends TestCase
         $stub->getProduct(1);
     }
 
+    public function testLoaderStoresProvidedStringsInTheLanguageWithPrefix(): void
+    {
+        $f = CatalogFixture::create();
+        $f->load->provideLanguage('extension/opencart/total/coupon', ['text_coupon' => 'Coupon (%s)']);
+
+        $out = $f->load->language('extension/opencart/total/coupon', 'coupon');
+
+        self::assertSame(['coupon_text_coupon' => 'Coupon (%s)'], $out);
+        self::assertSame('Coupon (%s)', $f->language->get('coupon_text_coupon'));
+        self::assertSame('missing_key', $f->language->get('missing_key'), 'unknown keys come back as the key');
+    }
+
     public function testSessionKeepsData(): void
     {
         $session = new FakeSession('abc', ['x' => 1]);
@@ -98,7 +112,7 @@ final class FakeCollaboratorsTest extends TestCase
         $f = CatalogFixture::create(['config_tax' => 0]);
 
         self::assertInstanceOf(Registry::class, $f->registry);
-        foreach (['db', 'config', 'session', 'customer', 'cart', 'tax', 'load', 'weight'] as $key) {
+        foreach (['db', 'config', 'session', 'customer', 'cart', 'tax', 'load', 'weight', 'language'] as $key) {
             self::assertTrue($f->registry->has($key), "registry key $key");
         }
         self::assertSame(0, $f->config->get('config_tax'));

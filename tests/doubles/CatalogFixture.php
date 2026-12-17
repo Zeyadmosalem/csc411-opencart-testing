@@ -18,7 +18,7 @@ use Opencart\System\Engine\Registry;
  *   $coupon = $f->model(\Opencart\Catalog\Model\Marketing\Coupon::class, 'marketing/coupon');
  *   $coupon->getCoupon('TEST10P');
  *
- * Registry keys set: db, config, session, customer, cart, tax, load, weight.
+ * Registry keys set: db, config, session, customer, cart, tax, load, weight, language.
  * Config defaults match the Docker store: store 0, language 1, customer group 1, tax on.
  */
 final class CatalogFixture
@@ -44,6 +44,7 @@ final class CatalogFixture
     public readonly FakeTax $tax;
     public readonly FakeLoader $load;
     public readonly FakeWeight $weight;
+    public readonly FakeLanguage $language;
 
     /** @param array<string, mixed> $config overrides for CONFIG_DEFAULTS */
     public static function create(array $config = []): self
@@ -63,6 +64,7 @@ final class CatalogFixture
         $this->cart = new FakeCart($this->tax);
         $this->load = new FakeLoader($this->registry);
         $this->weight = new FakeWeight();
+        $this->language = new FakeLanguage();
 
         foreach ($config + self::CONFIG_DEFAULTS as $key => $value) {
             $this->config->set($key, $value);
@@ -76,6 +78,7 @@ final class CatalogFixture
         $this->registry->set('tax', $this->tax);
         $this->registry->set('load', $this->load);
         $this->registry->set('weight', $this->weight);
+        $this->registry->set('language', $this->language);
     }
 
     /** Log a customer in: replaces the customer double and sets session customer_id. */

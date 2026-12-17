@@ -35,7 +35,7 @@ OpenCart classes get their collaborators from a `Registry` (`$this->db`, `$this-
 | `FakeTax` | `Library\Cart\Tax` | fake | rates per tax class (P = percent, F = fixed), same arithmetic as the real class |
 | `FakeLoader` | `System\Engine\Loader` | fake + spy | `load->model('x/y')` puts the object you provided under `model_x_y`; fails loudly if you provided none |
 | `StubModel` | any loaded model | stub + spy | fixed answers or closures per method; records calls; unknown methods throw |
-| `FakeSession`, `FakeWeight` | `Library\Session`, `Library\Cart\Weight` | fake / stub | in-memory session data; weight conversion |
+| `FakeSession`, `FakeWeight`, `FakeLanguage` | `Library\Session`, `Library\Cart\Weight`, `Library\Language` | fake / stub | in-memory session data; weight conversion; language strings (unknown keys return the key) |
 
 ### Example: a component test of `Coupon::getCoupon()`
 
