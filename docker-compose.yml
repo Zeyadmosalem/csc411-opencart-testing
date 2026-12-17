@@ -1,0 +1,58 @@
+# Test environment for the CSC411 OpenCart project.
+#
+#   docker compose up -d --build --wait   start OpenCart on http://localhost:8080/
+#   scripts/reset-db.ps1  (or .sh)        put the database back to the baseline
+#   docker compose down                   stop and remove everything
+#
+# The database lives in memory (tmpfs). Every time the db container starts it
+# loads docker/db/initdb/*.sql, so a fresh start is always a clean baseline.
+name: csc411-opencart
+
+services:
+  db:
+    image: mysql:8.0.40
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: opencart
+      MYSQL_USER: opencart
+      MYSQL_PASSWORD: opencart
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --sql-mode=NO_ENGINE_SUBSTITUTION
+    tmpfs:
+      - /var/lib/mysql
+    volumes:
+      # 01-opencart-base.sql = fresh OpenCart install with sample data
+      # 02-seed.sql          = the team's test data (products, customers, coupons)
+      - ./docker/db/initdb:/docker-entrypoint-initdb.d:ro
+      - ./docker/db/reset.sh:/usr/local/bin/oc-reset:ro
+    ports:
+      # For PHPUnit integration tests run from the host.
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      # TCP ping fails while the init scripts are still loading (the server only
+      # listens on the socket then), so healthy means "baseline loaded".
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot", "--silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 10s
+
+  web:
+    build: ./docker/web
+    image: csc411-opencart-web:4.1.0.4
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      OC_HTTP_SERVER: ${OC_HTTP_SERVER:-http://localhost:8080/}
+      OC_DB_HOSTNAME: db
+      OC_DB_USERNAME: opencart
+      OC_DB_PASSWORD: opencart
+      OC_DB_DATABASE: opencart
+      OC_DB_PORT: "3306"
+      TZ: UTC
+    ports:
+      - "8080:80"
