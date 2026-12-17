@@ -9,6 +9,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 | ID | Title | Requirement | Test case | Severity | Priority | Status | Found by | Date | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DEF-001 | Coupon is rejected on its end date | REQ-07(b) | TC-F4-DT-12 | Major | High | Confirmed | Osama | 17 Dec 2026 | [DEF-001-endstoday-rejected.png](evidence/DEF-001-endstoday-rejected.png) |
+| DEF-002 | The admin can move an order to any status; all 14 invalid transitions are accepted | REQ-13 (RR-08) | TC-F6-ST-07 to 20 | Major | Medium | Confirmed | Osama | 17 Dec 2026 | [history page 1](evidence/DEF-002-order1-history-page1.png), [page 2](evidence/DEF-002-order1-history-page2.png), [page 3](evidence/DEF-002-order1-history-page3.png), [Complete to Shipped](evidence/DEF-002-complete-to-shipped-accepted.png) |
 
 ## 2. Defect details
 
@@ -35,11 +36,52 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 
 **Notes:** Confirms the Docker README note (reproduced 15 Dec by the environment owner). The code appears to stop the coupon at 00:00 at the start of the end date (RR-05). Root cause analysis is planned (step 21).
 
+### DEF-002 – Any order status change is accepted, including the 14 invalid ones
+
+| Field | Value |
+| --- | --- |
+| Requirement | REQ-13 (order status changes, state model `docs/test-design/state-model.md`); requirements-review finding RR-08 |
+| Test cases | TC-F6-ST-07 to TC-F6-ST-20 (all 14 invalid transitions) |
+| Environment | Docker test environment, OpenCart 4.1.0.4, Chrome, 17 Dec 2026 about 20:55 to 21:05 (Cairo) |
+| Test data | Order 1 placed by customer 1000 (cash on delivery, flat rate shipping); product *CSC411 Limited Stock Widget* (stock 5 before the order) |
+
+**Steps to reproduce**
+
+1. Log in to the admin (`http://localhost:8080/admin/`), open Sales > Orders > order 1 (View).
+2. In "Add History" choose a status that the state model does not allow from the current status (for example the order is Complete and you choose Shipped).
+3. Press **Add History**.
+
+**Expected result:** The change is rejected with an error, the status stays as it was and no history row is added.
+
+**Actual result:** The admin shows "Success: You have modified orders!" and a new history row appears. All 14 invalid transitions were accepted, one after the other on the same order (22 history rows at the end, see the evidence pictures).
+
+| Case | From > to | Result |
+| --- | --- | --- |
+| TC-F6-ST-15 | Complete > Shipped | accepted |
+| TC-F6-ST-11 | Shipped > Pending | accepted |
+| TC-F6-ST-08 | Pending > Complete | accepted |
+| TC-F6-ST-14 | Complete > Processing | accepted |
+| TC-F6-ST-09 | Processing > Pending | accepted |
+| TC-F6-ST-07 | Pending > Shipped | accepted |
+| TC-F6-ST-12 | Shipped > Processing | accepted |
+| TC-F6-ST-10 | Processing > Complete | accepted |
+| TC-F6-ST-13 | Complete > Pending | accepted |
+| TC-F6-ST-18 | Canceled > Processing | accepted, stock 5 > 4 |
+| TC-F6-ST-19 | Canceled > Shipped | accepted, stock 5 > 4 |
+| TC-F6-ST-20 | Canceled > Complete | accepted, stock 5 > 4 |
+| TC-F6-ST-16 | Complete > Canceled | accepted, stock 4 > 5 (open question: refunds may make this valid) |
+| TC-F6-ST-17 | Canceled > Pending | accepted, stock 5 > 4 |
+
+**Stock check (product 1000, stock 5 before the order):** 4 after the order; 5 after Pending > Canceled (TC-F6-ST-04); 4 after Canceled > Processing; 5 after Processing > Canceled (TC-F6-ST-05); 4 after Canceled > Shipped; 5 after Shipped > Canceled (TC-F6-ST-06); 4 after Canceled > Complete; 5 after Complete > Canceled; 4 after Canceled > Pending. The valid cancellations restore the stock as required; re-opening a canceled order takes it again.
+
+**Severity reasoning:** Major. A staff member can put a completed or shipped order back to Pending, or re-open a canceled order, and the stock changes with it. No data is lost and it needs admin rights, so not Critical. Medium priority because the team may decide it is accepted behaviour (RR-08).
+
+**Notes:** The seven valid transitions (TC-F6-ST-01 to 06 and the path TC-F6-ST-21) all passed. TC-F6-ST-16 depends on the open question to Zeyad (Complete > Canceled for refunds). The coupon use count was not checked in this run.
+
 ## 3. Candidates to verify (not yet reproduced by us, so not in the register)
 
 | Source | Candidate | How to check |
 | --- | --- | --- |
-| RR-08 | The admin can set any order status (for example Complete → Pending) | Run the invalid-transition cases TC-F6-ST-07 onwards |
 | SA-04, SA-05 | Silent `json_encode` failures found by PHPStan | Needs a component test (Moustafa) |
 
 Candidates move to the register only after a run of ours produces evidence.

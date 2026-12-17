@@ -24,9 +24,9 @@ One row per test case ID. Status: Not run, Pass, Fail. A failed case links to it
 
 | Status | Rows |
 | --- | --- |
-| Not run | 75 |
-| Pass | 13 |
-| Fail | 1 |
+| Not run | 53 |
+| Pass | 21 |
+| Fail | 15 |
 
 Total rows: 89.
 
@@ -99,27 +99,27 @@ Total rows: 89.
 | TC-F4-DT-12 | F4 | REQ-07b | Decision table | Rule R1: End date = today | Accepted (end date inclusive) | High | Fail | DEF-001 |
 | TC-F4-DT-13 | F4 | REQ-07/08 | Decision table | Rule R1: Restricted to a category; cart has a product of its subcategory [Coupon TESTCATEGORY, cart has the category product (Colour Option Shirt, Red)] | Accepted; 2.50 off (10% of the 25.00 shirt only) | High | Pass | - |
 | TC-F4-DT-14 | F4 | REQ-07/08 | Decision table | Rule R1: Eligible and non-eligible products in cart [Coupon TESTPRODUCT, cart has the eligible Plain item and the non-eligible Widget] | Accepted; only the eligible product discounted (10.00, not 15.00) | High | Pass | - |
-| TC-F6-ST-00 | F6 | REQ-12 | State transition | Place an order (start -> Pending) | Order Pending; stock reduced; coupon use recorded; cart emptied | High | Not run | - |
-| TC-F6-ST-01 | F6 | REQ-13 | State transition | Valid: Pending -> Processing | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Not run | - |
-| TC-F6-ST-02 | F6 | REQ-13 | State transition | Valid: Processing -> Shipped | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Not run | - |
-| TC-F6-ST-03 | F6 | REQ-13 | State transition | Valid: Shipped -> Complete | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Not run | - |
-| TC-F6-ST-04 | F6 | REQ-13 | State transition | Valid: Pending -> Canceled | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Not run | - |
-| TC-F6-ST-05 | F6 | REQ-13 | State transition | Valid: Processing -> Canceled | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Not run | - |
-| TC-F6-ST-06 | F6 | REQ-13 | State transition | Valid: Shipped -> Canceled | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Not run | - |
-| TC-F6-ST-07 | F6 | REQ-13 | State transition | Invalid: Pending -> Shipped | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-08 | F6 | REQ-13 | State transition | Invalid: Pending -> Complete | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-09 | F6 | REQ-13 | State transition | Invalid: Processing -> Pending | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-10 | F6 | REQ-13 | State transition | Invalid: Processing -> Complete | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-11 | F6 | REQ-13 | State transition | Invalid: Shipped -> Pending | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-12 | F6 | REQ-13 | State transition | Invalid: Shipped -> Processing | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-13 | F6 | REQ-13 | State transition | Invalid: Complete -> Pending | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-14 | F6 | REQ-13 | State transition | Invalid: Complete -> Processing | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-15 | F6 | REQ-13 | State transition | Invalid: Complete -> Shipped | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-16 | F6 | REQ-13 | State transition | Invalid: Complete -> Canceled | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-17 | F6 | REQ-13 | State transition | Invalid: Canceled -> Pending | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-18 | F6 | REQ-13 | State transition | Invalid: Canceled -> Processing | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-19 | F6 | REQ-13 | State transition | Invalid: Canceled -> Shipped | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-20 | F6 | REQ-13 | State transition | Invalid: Canceled -> Complete | Rejected; status unchanged (code accepts it today, RR-08) | High | Not run | - |
-| TC-F6-ST-21 | F6 | REQ-13 | State transition (path) | Path Pending -> Processing -> Shipped -> Complete | Three history rows in order | High | Not run | - |
+| TC-F6-ST-00 | F6 | REQ-12 | State transition | Place an order (start -> Pending) [Done as customer 1000, order 1: stock 5 -> 4, cart emptied, status Pending; coupon history not checked] | Order Pending; stock reduced; coupon use recorded; cart emptied | High | Pass | - |
+| TC-F6-ST-01 | F6 | REQ-13 | State transition | Valid: Pending -> Processing | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Pass | - |
+| TC-F6-ST-02 | F6 | REQ-13 | State transition | Valid: Processing -> Shipped | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Pass | - |
+| TC-F6-ST-03 | F6 | REQ-13 | State transition | Valid: Shipped -> Complete | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Pass | - |
+| TC-F6-ST-04 | F6 | REQ-13 | State transition | Valid: Pending -> Canceled | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Pass | - |
+| TC-F6-ST-05 | F6 | REQ-13 | State transition | Valid: Processing -> Canceled | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Pass | - |
+| TC-F6-ST-06 | F6 | REQ-13 | State transition | Valid: Shipped -> Canceled | Accepted; history row added; restock/coupon removal only when leaving the processing group | High | Pass | - |
+| TC-F6-ST-07 | F6 | REQ-13 | State transition | Invalid: Pending -> Shipped | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-08 | F6 | REQ-13 | State transition | Invalid: Pending -> Complete | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-09 | F6 | REQ-13 | State transition | Invalid: Processing -> Pending | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-10 | F6 | REQ-13 | State transition | Invalid: Processing -> Complete | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-11 | F6 | REQ-13 | State transition | Invalid: Shipped -> Pending | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-12 | F6 | REQ-13 | State transition | Invalid: Shipped -> Processing | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-13 | F6 | REQ-13 | State transition | Invalid: Complete -> Pending | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-14 | F6 | REQ-13 | State transition | Invalid: Complete -> Processing | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-15 | F6 | REQ-13 | State transition | Invalid: Complete -> Shipped | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-16 | F6 | REQ-13 | State transition | Invalid: Complete -> Canceled | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-17 | F6 | REQ-13 | State transition | Invalid: Canceled -> Pending | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-18 | F6 | REQ-13 | State transition | Invalid: Canceled -> Processing | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-19 | F6 | REQ-13 | State transition | Invalid: Canceled -> Shipped | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-20 | F6 | REQ-13 | State transition | Invalid: Canceled -> Complete | Rejected; status unchanged (code accepts it today, RR-08) | High | Fail | DEF-002 |
+| TC-F6-ST-21 | F6 | REQ-13 | State transition (path) | Path Pending -> Processing -> Shipped -> Complete | Three history rows in order | High | Pass | - |
 | TC-F6-ST-22 | F6 | REQ-13 | State transition (path) | Path Pending -> Processing -> Canceled | Stock restored; coupon history removed | High | Not run | - |
 | TC-F6-ST-23 | F6 | REQ-13 | State transition (path) | Path Shipped -> Canceled on a coupon order | Stock restored; coupon use not counted | High | Not run | - |
