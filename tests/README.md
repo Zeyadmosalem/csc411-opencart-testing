@@ -37,6 +37,18 @@ The coupon tests use the base coupon and base situation of the decision table (`
 
 **Known defect:** TC-F4-CT-15 (end date = today) fails because the coupon is read as ending at 00:00 on its end date, against the team's decision that the end date is inclusive (RR-05).
 
+## Integration tests (`tests/integration`)
+
+Real OpenCart classes working together on the **real Docker database** (start it first: `docker compose up -d --wait`). `IntegrationTestCase` wires the storefront the way `system/framework.php` and `startup/setting.php` do: real `Config` (settings read from `oc_setting`), `Event`, `Factory`, `Loader`, `Cache`, `DB`, `Request`, `Customer`, `Tax`, `Weight` and `Cart`. Only the HTTP session storage is an in-memory `FakeSession`, because it is not one of the modules under test.
+
+Every test runs inside a database **transaction that is rolled back** in `tearDown()`, so the seed data (`docker/db/initdb/02-seed.sql`) is identical for every test and nothing has to be reset afterwards. Connection: `CSC411_DB_HOST` (default `127.0.0.1`) and `CSC411_DB_PORT` (default `3307`).
+
+| File | Modules | Requirement | Test-case IDs |
+| --- | --- | --- | --- |
+| `CatalogCartIntegrationTest.php` | Catalog ↔ Cart | REQ-03, REQ-05, REQ-06 | TC-F2-IT-01 (cart shows catalogue name, model, price, total), TC-F3-IT-02 (stock, minimum and status flags from the catalogue) |
+| `CartCouponIntegrationTest.php` | Cart ↔ Coupons | REQ-07(e), (f), (g) | TC-F4-IT-03 (product-restricted coupon follows the cart), TC-F4-IT-04 (usage history and login from the database), TC-F4-IT-07 (category coupon includes subcategories through `oc_category_path`, which the component test TC-F4-CT-13 cannot reach) |
+| `CartOrderIntegrationTest.php` | Cart ↔ Order ↔ stock ↔ Coupons | REQ-12, REQ-13 | TC-F5-IT-05 (order placed: Pending, stock 5 → 4, coupon use recorded), TC-F6-IT-06 (order cancelled: restock, coupon use removed) |
+
 ## Shared test doubles (`tests/doubles`, risk R-11)
 
 OpenCart classes get their collaborators from a `Registry` (`$this->db`, `$this->cart`, `$this->customer`, ...). `CatalogFixture` builds a **real** `Registry` with every collaborator replaced by a double, so the class under test runs unchanged and nothing touches MySQL.
