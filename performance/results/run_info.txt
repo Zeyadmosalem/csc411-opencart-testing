@@ -1,0 +1,5 @@
+started 2026-12-18 22:29:30
+finished 2026-12-18 23:25:48
+target http://localhost:8090
+users 1,10,30; runs 3; ramp 30s; steady 300s; think 1000ms
+reset command: python C:/tmp/abd-scratch/prerun.py

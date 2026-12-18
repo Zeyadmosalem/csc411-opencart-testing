@@ -8,8 +8,8 @@ class SearchPage(BasePage):
         self.open_route("product/search", search=keyword)
 
     def search_from_header(self, keyword):
-        self.page.locator("#search input[name='search']").fill(keyword)
-        self.page.locator("#search button").click()
+        self.page.locator("form[action*='search.redirect'] input[name='search']").fill(keyword)
+        self.page.locator("form[action*='search.redirect'] button").click()
         self.settle()
 
     def product_cards(self):

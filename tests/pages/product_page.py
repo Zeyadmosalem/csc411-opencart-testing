@@ -23,8 +23,8 @@ class ProductPage(BasePage):
         tab = self.page.locator("a[href='#tab-review']")
         if tab.count():
             tab.first.click()
-        self.page.locator("#input-name").fill(author)
-        self.page.locator("#input-review").fill(text)
+        self.page.locator("#input-author").fill(author)
+        self.page.locator("#input-text").fill(text)
         self.page.locator(f"input[name='rating'][value='{rating}']").check()
         self.page.locator("#button-review").click()
         self.settle()

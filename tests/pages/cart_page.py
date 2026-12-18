@@ -23,7 +23,7 @@ class CartPage(BasePage):
         self.settle()
 
     def remove(self, name):
-        self.row_for(name).locator("button[formaction*='remove']").click()
+        self.row_for(name).locator("a[href*='cart.remove']").click()
         self.settle()
 
     def unit_price(self, name):
@@ -45,11 +45,11 @@ class CartPage(BasePage):
         return result
 
     def empty_message(self):
-        return self.page.get_by_text("Your shopping cart is empty!")
+        return self.page.locator("#shopping-cart").get_by_text("Your shopping cart is empty!")
 
     def minimum_warning(self):
-        return self.page.locator(".alert-danger").filter(
-            has_text=re.compile("minimum", re.IGNORECASE)
+        return self.page.locator("#shopping-cart").get_by_text(
+            re.compile("minimum order amount", re.IGNORECASE)
         )
 
     def coupon_row(self):
@@ -66,5 +66,5 @@ class CartPage(BasePage):
     def apply_coupon(self, code):
         self.open_coupon_panel()
         self.page.locator("#input-coupon").fill(code)
-        self.page.locator("#button-coupon").click()
+        self.page.locator("button[formaction*='coupon.save']").click()
         self.settle()

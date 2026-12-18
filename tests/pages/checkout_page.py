@@ -28,6 +28,9 @@ class CheckoutPage(BasePage):
         zone.select_option(index=1)
 
     def fill_guest_details(self, details):
+        guest = self.page.locator("#input-guest")
+        if guest.count() and guest.is_visible():
+            guest.check()
         self.page.locator("#input-firstname").fill(details["firstname"])
         self.page.locator("#input-lastname").fill(details["lastname"])
         self.page.locator("#input-email").fill(details["email"])
@@ -41,19 +44,38 @@ class CheckoutPage(BasePage):
         self._accept_agreements()
 
     def submit_details(self):
-        self.page.locator("#button-register").click()
+        # Wait for the register.save response: choosing a shipping method before
+        # it finishes fails with "Shipping address required" (intermittent).
+        with self.page.expect_response(lambda r: "checkout/register.save" in r.url):
+            self.page.locator("#button-register").click()
         self.page.locator("#button-shipping-methods").wait_for(state="visible")
         self.settle()
 
     def choose_method(self, kind, preferred_prefix):
         self.page.locator(f"#button-{kind}-methods").click()
-        options = self.page.locator(f"input[name='{kind}_method']")
+        options = self.page.locator(f"input[type='radio'][name='{kind}_method']")
         options.first.wait_for(state="visible")
         preferred = self.page.locator(
-            f"input[name='{kind}_method'][value^='{preferred_prefix}']"
+            f"input[type='radio'][name='{kind}_method'][value^='{preferred_prefix}']"
         )
         (preferred if preferred.count() else options).first.check()
-        self.page.locator(f"#button-{kind}-method").click()
+        # The modal's confirm button can be clicked before its handler is bound
+        # (intermittent): click again only if it is enabled and nothing was chosen.
+        confirm = self.page.locator(f"#button-{kind}-method")
+        for attempt in range(3):
+            if confirm.is_enabled():
+                confirm.click()
+            try:
+                self.page.wait_for_function(
+                    "(id) => document.querySelector(id).value !== ''",
+                    arg=f"#input-{kind}-method",
+                    timeout=20000,
+                )
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+        self.page.locator(f"#modal-{kind}").wait_for(state="hidden")
         self.settle()
 
     def confirm_order(self):

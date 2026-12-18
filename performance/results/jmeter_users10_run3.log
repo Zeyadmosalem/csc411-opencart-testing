@@ -1,0 +1,35 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using C:\tmp\wt-abd\performance\opencart_performance.jmx
+Starting standalone test @ 2026 Dec 18 23:01:00 EET (1797627660893)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:01 =    0.8/s Avg:   102 Min:   102 Max:   102 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+summary +    131 in 00:00:28 =    4.7/s Avg:   112 Min:    19 Max:   320 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =    132 in 00:00:29 =    4.6/s Avg:   112 Min:    19 Max:   320 Err:     0 (0.00%)
+summary +    261 in 00:00:30 =    8.7/s Avg:   145 Min:    18 Max:   374 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =    393 in 00:00:59 =    6.7/s Avg:   134 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    267 in 00:00:30 =    8.9/s Avg:   109 Min:    61 Max:   352 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =    660 in 00:01:29 =    7.4/s Avg:   124 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    263 in 00:00:30 =    8.8/s Avg:   124 Min:    58 Max:   306 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =    923 in 00:01:59 =    7.8/s Avg:   124 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    268 in 00:00:30 =    8.9/s Avg:   117 Min:    58 Max:   305 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   1191 in 00:02:29 =    8.0/s Avg:   122 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    265 in 00:00:30 =    8.8/s Avg:   120 Min:    59 Max:   284 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   1456 in 00:02:59 =    8.1/s Avg:   122 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    270 in 00:00:30 =    9.0/s Avg:   109 Min:    58 Max:   296 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   1726 in 00:03:29 =    8.3/s Avg:   120 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    263 in 00:00:30 =    8.8/s Avg:   118 Min:    60 Max:   256 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   1989 in 00:03:59 =    8.3/s Avg:   120 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    270 in 00:00:30 =    8.9/s Avg:   111 Min:    57 Max:   300 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   2259 in 00:04:29 =    8.4/s Avg:   119 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    266 in 00:00:30 =    8.8/s Avg:   122 Min:    63 Max:   274 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   2525 in 00:04:59 =    8.4/s Avg:   119 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +    267 in 00:00:30 =    9.0/s Avg:   114 Min:    59 Max:   335 Err:     0 (0.00%) Active: 10 Started: 10 Finished: 0
+summary =   2792 in 00:05:29 =    8.5/s Avg:   119 Min:    18 Max:   374 Err:     0 (0.00%)
+summary +     12 in 00:00:01 =   10.1/s Avg:   113 Min:    65 Max:   170 Err:     0 (0.00%) Active: 0 Started: 10 Finished: 10
+summary =   2804 in 00:05:30 =    8.5/s Avg:   119 Min:    18 Max:   374 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 18 23:06:31 EET (1797627991209)
+... end of run
