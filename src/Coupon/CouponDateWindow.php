@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace CSC411\Coupon;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 
 /**
  * The coupon date rule of REQ-07(b) as the team decided it (6 Dec, review finding RR-05):
@@ -23,24 +24,38 @@ final class CouponDateWindow
     /**
      * @param string $dateStart Y-m-d, or NO_LIMIT
      * @param string $dateEnd   Y-m-d, or NO_LIMIT
+     *
+     * @throws InvalidArgumentException when a date is not NO_LIMIT or a real Y-m-d date
      */
     public static function contains(string $dateStart, string $dateEnd, DateTimeImmutable $now): bool
     {
-        foreach ([$dateStart, $dateEnd] as $date) {
-            if ($date === '') {
-                throw new \InvalidArgumentException('Coupon date is empty; use 0000-00-00 for no limit');
-            }
-            if ($date !== self::NO_LIMIT) {
-                $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
-                if ($parsed === false || $parsed->format('Y-m-d') !== $date) {
-                    throw new \InvalidArgumentException("Coupon date '$date' is not a Y-m-d calendar date");
-                }
-            }
-        }
+        self::assertDate($dateStart);
+        self::assertDate($dateEnd);
 
         $today = $now->format('Y-m-d');
 
         return !self::isBefore($today, $dateStart) && !self::isAfter($today, $dateEnd);
+    }
+
+    /**
+     * Days are compared as Y-m-d text, which is only correct for real, zero-padded dates
+     * ('2026-1-5' > '2026-12-18' as text), so anything else is refused.
+     */
+    private static function assertDate(string $date): void
+    {
+        if ($date === '') {
+            throw new InvalidArgumentException('Coupon date is empty; use ' . self::NO_LIMIT . ' for no limit');
+        }
+
+        if ($date === self::NO_LIMIT) {
+            return;
+        }
+
+        $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+
+        if ($parsed === false || $parsed->format('Y-m-d') !== $date) {
+            throw new InvalidArgumentException("Coupon date '$date' is not a Y-m-d calendar date");
+        }
     }
 
     /** True when $day comes before $limit; a missing limit is never passed. Dates are Y-m-d. */
