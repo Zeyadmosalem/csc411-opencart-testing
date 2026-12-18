@@ -4,6 +4,10 @@
 
 Test case ID format: `TC-F6-ST-<nn>`.
 
+![State model](state-model-diagram.png)
+
+Diagram file is added by the test-catalogue branch.
+
 ---
 
 ## 1. States and events
@@ -16,7 +20,7 @@ Test case ID format: `TC-F6-ST-<nn>`.
 | Complete | Finished | Yes | Yes |
 | Canceled | Stopped by the administrator | No | No |
 
-Start state: **Pending**. Final states: **Complete** and **Canceled** (no valid exit). Event: the administrator saves a new status with a comment and notify flag.
+Start state: **Pending**. Final states: **Complete** and **Canceled** (no valid exit). Event: the administrator saves a new status with a comment and notify flag. Status **Reversed** is out of scope for this model.
 
 ## 2. Valid transitions (REQ-13)
 
@@ -40,6 +44,8 @@ Of the 5 × 5 = 25 pairs, 5 are the same state (not a change), 6 are valid and 1
 | **Shipped** | Invalid | Invalid | – | Valid | Valid |
 | **Complete** | Invalid | Invalid | Invalid | – | Invalid |
 | **Canceled** | Invalid | Invalid | Invalid | Invalid | – |
+
+The 5 same-state pairs (for example Pending → Pending) are not tested as changes. REQ-13 does not define them, and OpenCart adds a history row when a status is saved again with the same value, so they are not state transitions in this model.
 
 ## 4. Observable results
 
@@ -76,13 +82,13 @@ Of the 5 × 5 = 25 pairs, 5 are the same state (not a change), 6 are valid and 1
 | TC-F6-ST-19 | Canceled → Shipped | Invalid | Rejected, status unchanged, no history row. Code accepts it today (RR-08): log a defect or accepted risk. Side effect if accepted: Stock reduced again; coupon use recorded again (not defined, risk) |
 | TC-F6-ST-20 | Canceled → Complete | Invalid | Rejected, status unchanged, no history row. Code accepts it today (RR-08): log a defect or accepted risk. Side effect if accepted: Stock reduced again; coupon use recorded again (not defined, risk) |
 
-## 6. Path tests (1-switch)
+## 6. Selected paths
 
 | ID | Path | Expected result |
 | --- | --- | --- |
 | TC-F6-ST-21 | Pending → Processing → Shipped → Complete | All three changes accepted; three history rows in order; stock unchanged after the order |
 | TC-F6-ST-22 | Pending → Processing → Canceled | Both accepted; stock restored and coupon history removed at the cancel |
-| TC-F6-ST-23 | Shipped → Canceled on a coupon order | Accepted; stock restored; coupon use not counted any more |
+| TC-F6-ST-23 | Pending, Processing, Shipped, Canceled on a coupon order | All three changes accepted; stock restored at the cancel; coupon use not counted any more |
 
 ## 7. Open questions
 
