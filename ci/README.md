@@ -11,7 +11,8 @@
 | Static analysis | PHPStan level 8 on the same files | Report only (uploaded as the `phpstan-level8` artifact); the 266 findings are triaged in [`docs/static-analysis/phpstan-triage.md`](../docs/static-analysis/phpstan-triage.md) |
 | Test tooling | Install `requirements.txt` (pytest, pytest-playwright, pytest-bdd, requests) and check they import | Must install cleanly |
 | PHPUnit stage | `scripts/run-all.sh --phpunit-only` (doubles, component, tdd, integration; known-defect report-only), runs when `ENABLE_PHPUNIT_STAGE=true` (set 18 Dec 2026) | Required stages must pass; see below |
-| System tests | Docker Compose + reset + pytest/Playwright EP/BVA suite | Must pass (strict xfail) |
+| System tests | Docker Compose + reset + pytest/Playwright EP/BVA suite (`tests/system`) | Must pass (strict xfail); 0 skipped |
+| Acceptance, HTTP integration, smoke | `tests/acceptance` (pytest-bdd), `tests/http_integration`, `tests/test_framework_smoke.py` on the same stack and reset, after `tests/system` | Each must pass |
 
 [`phpstan.neon`](phpstan.neon) reuses OpenCart's own `phpstan.neon` (level 6, registry extension, ignore list) and only turns off "unmatched ignore pattern" notices, which appear because we analyse a subset of the code (triage SA-06).
 
@@ -24,8 +25,9 @@ Job `system-tests` runs after `static-analysis` and `test-tooling` (`needs:`), s
 | Install | `pip install -r requirements.txt`, then `python -m playwright install --with-deps chromium` | Must install cleanly |
 | Start OpenCart | `docker compose up -d --build --wait --wait-timeout 300` (step timeout 15 min; first build ~3 min) | Both services healthy |
 | Reset | `scripts/reset-db.sh` | Exit 0 |
-| Run | `python -m pytest tests/system -o xfail_strict=true --junitxml=test-results/epbva.xml -q -rxs` with `OC_BASE_URL=http://localhost:8080`, `OC_ADMIN_PASSWORD=admin123` | Any failed test, error, or unexpectedly passing `xfail` fails the stage |
-| Artifacts (`if: always()`) | `system-test-results`: `test-results/epbva.xml`, `docker.log`, `opencart-error.log`, and `artifacts/` (failure screenshots) | — |
+| Run | `python -m pytest tests/system -o xfail_strict=true --junitxml=test-results/epbva.xml -q -rxs` with `OC_BASE_URL=http://localhost:8080`, `OC_ADMIN_PASSWORD=admin123` and the seed variables below | Any failed test, error, or unexpectedly passing `xfail` fails the stage |
+| Run | `python -m pytest tests/acceptance ...` (`acceptance.xml`), then `tests/http_integration` (`http-integration.xml`), then `tests/test_framework_smoke.py` (`smoke.xml`), each with `-o xfail_strict=true -q -rxs` | Each is a required step; the first failure fails the job |
+| Artifacts (`if: always()`) | `system-test-results`: `test-results/*.xml`, `docker.log`, `opencart-error.log`, and `artifacts/` (failure screenshots) | — |
 | Teardown (`if: always()`) | `docker compose down -v` | — |
 
 How known defects are shown without hiding anything:
@@ -51,22 +53,37 @@ Switch it on (done: variable set on 18 Dec 2026, first green run on all four job
 
 Results (`test-results/<UTC date_time>/`: console, JUnit XML and testdox per stage, `summary.txt`) are uploaded as the `phpunit-results` artifact. Running `scripts/run-all.sh` without the flag (locally) also runs the pytest system stage and prints one combined summary.
 
-The stage starts its own Docker stack because every job runs on a fresh runner. Acceptance tests (pytest-bdd) are added the same way after `system-tests`.
+The stage starts its own Docker stack because every job runs on a fresh runner.
+
+### Seed variables (why nothing is skipped)
+
+Four `tests/system` tests (`test_cart_system.py`, `test_coupon_system.py`) skip themselves when the id or code of a seeded record is not given. The job sets them from [`docker/db/initdb/02-seed.sql`](../docker/db/initdb/02-seed.sql) (table in [`docker/README.md`](../docker/README.md)):
+
+| Variable | Value | Seed record |
+| --- | --- | --- |
+| `OC_MIN_QTY_PRODUCT_ID` | `1001` | CSC411 Minimum Three Pack (minimum quantity 3) |
+| `OC_OUT_OF_STOCK_PRODUCT_ID` | `1004` | CSC411 Sold Out Gadget (stock 0) |
+| `OC_COUPON_VALID` | `TEST10P` | 10 % coupon, valid window, no restrictions |
+| `OC_COUPON_EXPIRED` | `TESTEXPIRED` | ended yesterday |
+
+If you change the seed ids, change them here and in `.github/workflows/ci.yml`. A skip in the run summary means one of these is missing again.
 
 ## Stages still to add
 
-| Stage | Needs | Owner of the tests |
-| --- | --- | --- |
-| Acceptance tests (pytest-bdd) and HTTP integration tests | The 3 BDD scenarios and 2 HTTP tests pass locally (`tests/results/abdelrahman-functional-summary.txt`) but no CI job runs them yet | Abdelrahman |
-| Seed variables for 4 system tests | `OC_MIN_QTY_PRODUCT_ID`, `OC_OUT_OF_STOCK_PRODUCT_ID`, `OC_COUPON_VALID`, `OC_COUPON_EXPIRED` are not set in `ci.yml`, so 4 tests skip in CI | Zeyad |
+None for pytest: acceptance (pytest-bdd), HTTP integration and smoke run in `system-tests` after `tests/system`.
 
 ## Run the system stage locally
 
 ```bash
 docker compose up -d --build --wait
 scripts/reset-db.sh
-OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 \
-  python -m pytest tests/system -o xfail_strict=true --junitxml=test-results/epbva.xml -q -rxs
+export OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 \
+  OC_MIN_QTY_PRODUCT_ID=1001 OC_OUT_OF_STOCK_PRODUCT_ID=1004 \
+  OC_COUPON_VALID=TEST10P OC_COUPON_EXPIRED=TESTEXPIRED
+python -m pytest tests/system -o xfail_strict=true --junitxml=test-results/epbva.xml -q -rxs
+python -m pytest tests/acceptance -o xfail_strict=true -q -rxs
+python -m pytest tests/http_integration -o xfail_strict=true -q -rxs
+python -m pytest tests/test_framework_smoke.py -o xfail_strict=true -q -rxs
 docker compose down -v
 ```
 
