@@ -21,7 +21,13 @@ The team acts as an independent test team. It evaluates OpenCart against numbere
 | `docs/planning/` | SUT documentation, test plan, risk register, requirements, architecture, review findings |
 | `docs/static-analysis/` | Static analysis output and triage |
 | `docs/test-design/` | EP/BVA tables, decision table, state model, test cases, traceability matrix |
+| `src/` | Code written by the team (e.g. `src/Coupon`, the TDD coupon date window) |
+| `scripts/` | Run, reset, coverage and confirmation scripts |
+| `patches/` | Proposed fixes for the SUT as patch files (e.g. DEF-001) |
+| `test-results/` | Logs of full suite runs and confirmation runs |
 | `tests/component/` | Component (unit) tests – PHPUnit |
+| `tests/doubles/` | Test doubles (fakes and stubs) and their self-tests |
+| `tests/tdd/` | TDD tests for the code in `src/` |
 | `tests/integration/` | Integration tests |
 | `tests/system/` | System tests – pytest + Playwright |
 | `tests/acceptance/` | ATDD cases, BDD feature files and steps |
@@ -37,13 +43,37 @@ The team acts as an independent test team. It evaluates OpenCart against numbere
 
 ```bash
 docker compose up -d --build --wait   # start: storefront http://localhost:8080/, admin /admin/ (admin / admin123)
-scripts/reset-db.sh                   # back to the baseline + seed data (Windows: scripts\reset-db.ps1)
+scripts/reset-db.sh                   # back to the baseline + seed data (Windows: see below)
 docker compose down                   # stop
 ```
 
 Seeded products, customers and coupons, and how the environment works, are described in [`docker/README.md`](docker/README.md).
 
-The single command that runs the whole functional suite will be added here once the first test stages exist.
+### Run the whole automated functional suite (one command)
+
+```bash
+scripts/run-all.sh                                              # Linux, macOS, Git Bash
+powershell -ExecutionPolicy Bypass -File scripts\run-all.ps1    # Windows PowerShell
+```
+
+It starts the Docker environment, resets the database, then runs the PHPUnit stages in a `tests` container (PHP 8.2 with Xdebug, so only Docker is needed): **doubles → component → tdd → integration**, stopping at the first failing stage. Tests that reproduce an open defect (`known-defect` group: DEF-001 and DEF-002) run after them and are reported as XFAIL without failing the suite. The pytest system and acceptance tests in `tests/system` and `tests/acceptance` run last when there are any. Logs go to `test-results/<UTC date_time>/` (console, JUnit XML and testdox per stage, plus `summary.txt`); the exit code is 0 only when every required stage passed.
+
+Windows PowerShell 5.1 blocks local `.ps1` scripts by default, hence `-ExecutionPolicy Bypass` (also for `scripts\reset-db.ps1`); PowerShell 7 can run `.\scripts\run-all.ps1` directly.
+
+Other commands: `composer test:component` (or `:doubles`, `:tdd`, `:integration`) with a local PHP 8.2, `scripts/coverage.sh initial|final` (white-box coverage, see [`coverage/README.md`](coverage/README.md)), `scripts/confirm-def-001.sh` (DEF-001 confirmation and regression run). Details of every PHP test level: [`tests/README.md`](tests/README.md).
+
+### Run only the system tests
+
+Run the system tests (`tests/system`, pytest + `requests`/Playwright) against the running stack. They reset the database themselves, so do not run them against data you want to keep. Install once with `pip install -r requirements.txt` and `python -m playwright install chromium`.
+
+```bash
+# Linux / macOS / Git Bash
+OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 python -m pytest tests/system
+# PowerShell
+$env:OC_BASE_URL='http://localhost:8080'; $env:OC_ADMIN_PASSWORD='admin123'; python -m pytest tests/system
+```
+
+Use the port your stack publishes (8080 by default; change `OC_BASE_URL` if you mapped another). Known defects are marked `xfail(strict=True)`, so the expected result is passes plus a few expected failures and no unexpected failures. The EP/BVA design behind these tests is `docs/test-design/ep-bva.md`.
 
 ## Conventions
 

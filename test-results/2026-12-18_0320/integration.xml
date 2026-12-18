@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/app/phpunit.xml" tests="7" assertions="40" errors="0" failures="0" skipped="0" time="1.029847">
+    <testsuite name="integration" tests="7" assertions="40" errors="0" failures="0" skipped="0" time="1.029847">
+      <testsuite name="CSC411\Tests\Integration\CartCouponIntegrationTest" file="/app/tests/integration/CartCouponIntegrationTest.php" tests="3" assertions="12" errors="0" failures="0" skipped="0" time="0.355095">
+        <testcase name="testCategoryCouponIncludesSubcategories" file="/app/tests/integration/CartCouponIntegrationTest.php" line="52" class="CSC411\Tests\Integration\CartCouponIntegrationTest" classname="CSC411.Tests.Integration.CartCouponIntegrationTest" assertions="3" time="0.302942"/>
+        <testcase name="testCustomerHistoryAndLoginComeFromTheDatabase" file="/app/tests/integration/CartCouponIntegrationTest.php" line="33" class="CSC411\Tests\Integration\CartCouponIntegrationTest" classname="CSC411.Tests.Integration.CartCouponIntegrationTest" assertions="6" time="0.040249"/>
+        <testcase name="testProductRestrictedCouponFollowsTheCart" file="/app/tests/integration/CartCouponIntegrationTest.php" line="18" class="CSC411\Tests\Integration\CartCouponIntegrationTest" classname="CSC411.Tests.Integration.CartCouponIntegrationTest" assertions="3" time="0.011904"/>
+      </testsuite>
+      <testsuite name="CSC411\Tests\Integration\CartOrderIntegrationTest" file="/app/tests/integration/CartOrderIntegrationTest.php" tests="2" assertions="14" errors="0" failures="0" skipped="0" time="0.576121">
+        <testcase name="testCancellingTheOrderRestocksAndRemovesTheCouponUse" file="/app/tests/integration/CartOrderIntegrationTest.php" line="39" class="CSC411\Tests\Integration\CartOrderIntegrationTest" classname="CSC411.Tests.Integration.CartOrderIntegrationTest" assertions="6" time="0.555360"/>
+        <testcase name="testPlacingAnOrderReducesStockAndRecordsTheCoupon" file="/app/tests/integration/CartOrderIntegrationTest.php" line="20" class="CSC411\Tests\Integration\CartOrderIntegrationTest" classname="CSC411.Tests.Integration.CartOrderIntegrationTest" assertions="8" time="0.020761"/>
+      </testsuite>
+      <testsuite name="CSC411\Tests\Integration\CatalogCartIntegrationTest" file="/app/tests/integration/CatalogCartIntegrationTest.php" tests="2" assertions="14" errors="0" failures="0" skipped="0" time="0.098631">
+        <testcase name="testCartShowsCatalogueData" file="/app/tests/integration/CatalogCartIntegrationTest.php" line="18" class="CSC411\Tests\Integration\CatalogCartIntegrationTest" classname="CSC411.Tests.Integration.CatalogCartIntegrationTest" assertions="7" time="0.039286"/>
+        <testcase name="testStockMinimumAndStatusComeFromTheCatalogue" file="/app/tests/integration/CatalogCartIntegrationTest.php" line="37" class="CSC411\Tests\Integration\CatalogCartIntegrationTest" classname="CSC411.Tests.Integration.CatalogCartIntegrationTest" assertions="7" time="0.059344"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

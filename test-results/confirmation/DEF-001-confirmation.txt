@@ -1,0 +1,44 @@
+DEF-001 confirmation and regression run – 2026-12-18 03:00 UTC
+SUT: OpenCart 4.1.0.4 (sut/), Docker web image csc411-opencart-web:4.1.0.4
+Test code: moustafa/tdd-coupon-dates at fc1f40a; fix: patches/DEF-001-coupon-end-date.patch
+TESTENDSTODAY ends 2026-12-18; server date 2026-12-18
+HTTP checks: guest cart = 1 x product 1003 (subtotal 100.00), POST route=extension/opencart/checkout/coupon.save.
+Apache is reloaded after every file swap so PHP OPcache cannot serve the previous code.
+
+== 1. Before the fix ==
+-- unit level: vendor/bin/phpunit --group known-defect
+ ✘ TC-F4-CT-15 (DT-12, BVA-06): a coupon whose end date is today is accepted [RR-05, expected to fail]
+Tests: 1, Assertions: 1, Failures: 1.
+-- system level:
+   TESTENDSTODAY -> {"error":"Warning: Coupon is either invalid, expired or reached its usage limit!"}
+   TEST10P -> {"success":"Success: Your coupon discount has been applied!"}
+
+== 2. Apply the fix ==
+patch applied to sut/
+patched file copied into the web container, Apache reloaded
+
+== 3. Confirmation test ==
+-- unit level: TC-F4-CT-15
+ ✔ TC-F4-CT-15 (DT-12, BVA-06): a coupon whose end date is today is accepted [RR-05, expected to fail]
+OK (1 test, 2 assertions)
+-- system level: ATDD cases (tests/acceptance/features/coupon_dates.feature)
+   TC-F4-ATDD-01 TESTENDSTODAY   (expect success) -> {"success":"Success: Your coupon discount has been applied!"}
+   TC-F4-ATDD-02 TESTSTARTSTODAY (expect success) -> {"success":"Success: Your coupon discount has been applied!"}
+   TC-F4-ATDD-03 TESTEXPIRED     (expect warning) -> {"error":"Warning: Coupon is either invalid, expired or reached its usage limit!"}
+   TC-F4-ATDD-04 TESTNODATES     (expect success) -> {"success":"Success: Your coupon discount has been applied!"}
+
+== 4. Regression run with the fix ==
+-- every PHPUnit suite:
+OK (80 tests, 221 assertions)
+-- other coupon rules over HTTP must be unchanged:
+   TESTFUTURE (expect warning) -> {"error":"Warning: Coupon is either invalid, expired or reached its usage limit!"}
+   TESTDISABLED (expect warning) -> {"error":"Warning: Coupon is either invalid, expired or reached its usage limit!"}
+   TESTUSEDUP (expect warning) -> {"error":"Warning: Coupon is either invalid, expired or reached its usage limit!"}
+   TESTLOGIN (expect warning) -> {"error":"Warning: Coupon is either invalid, expired or reached its usage limit!"}
+   TEST10P (expect success: 100.00 meets the minimum) -> {"success":"Success: Your coupon discount has been applied!"}
+   TESTMIN100 (expect success: 100.00 meets the minimum) -> {"success":"Success: Your coupon discount has been applied!"}
+
+== 5. Restore the unfixed release ==
+original file restored in the web container, Apache reloaded
+patch removed from sut/ (0 changed files)
+   TESTENDSTODAY -> {"error":"Warning: Coupon is either invalid, expired or reached its usage limit!"}   (the defect is back: 4.1.0.4 itself is unfixed)

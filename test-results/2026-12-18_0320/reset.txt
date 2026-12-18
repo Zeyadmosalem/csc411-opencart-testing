@@ -1,0 +1,5 @@
+==> Reloading the database
+  loading 01-opencart-base.sql
+  loading 02-seed.sql
+==> Clearing OpenCart cache, sessions and error log
+==> Reset done in 3s

@@ -1,0 +1,14 @@
+diff --git a/upload/catalog/model/marketing/coupon.php b/upload/catalog/model/marketing/coupon.php
+index 6cde424..ddfc659 100644
+--- a/upload/catalog/model/marketing/coupon.php
++++ b/upload/catalog/model/marketing/coupon.php
+@@ -26,7 +26,8 @@ class Coupon extends \Opencart\System\Engine\Model {
+ 
+ 		$coupon_info = $this->model_marketing_coupon->getCouponByCode($code);
+ 
+-		if ($coupon_info && ($coupon_info['date_start'] == '0000-00-00' || strtotime($coupon_info['date_start']) < strtotime(date('Y-m-d H:i:s'))) && ($coupon_info['date_end'] == '0000-00-00' || strtotime($coupon_info['date_end']) > strtotime(date('Y-m-d H:i:s')))) {
++		// DEF-001 fix: compare calendar days, so the coupon is valid on its start AND end date (REQ-07(b), RR-05)
++		if ($coupon_info && ($coupon_info['date_start'] == '0000-00-00' || $coupon_info['date_start'] <= date('Y-m-d')) && ($coupon_info['date_end'] == '0000-00-00' || $coupon_info['date_end'] >= date('Y-m-d'))) {
+ 			if ($coupon_info['total'] > $this->cart->getSubTotal()) {
+ 				$status = false;
+ 			}

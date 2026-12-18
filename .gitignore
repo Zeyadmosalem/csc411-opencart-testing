@@ -17,3 +17,6 @@ __pycache__/
 /vendor/
 .phpunit.cache/
 /coverage-html/
+
+# Raw coverage data (large, rebuilt by scripts/coverage.sh); the HTML and text reports are kept
+coverage/**/coverage.cov

@@ -37,7 +37,11 @@ VALUES
   -- 1004: out of stock (quantity 0)
   (1004, 0, 'CSC411-EMPTY',  '', '', '', 0,    5, '', 0, 1,  20.0000, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, NOW(), NOW()),
   -- 1005: disabled product, must never appear in search (REQ-01)
-  (1005, 0, 'CSC411-OFF',    '', '', '', 100,  7, '', 0, 1,  30.0000, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, NOW(), NOW());
+  (1005, 0, 'CSC411-OFF',    '', '', '', 100,  7, '', 0, 1,  30.0000, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, NOW(), NOW()),
+  -- 1006 and 1007: untaxed prices that make the coupon minimum-total boundaries reachable
+  -- (TESTMIN100, TC-F4-BVA-01..03): 1006 = 99.99, 1003 = 100.00, 1003 + 1007 = 100.01
+  (1006, 0, 'CSC411-9999',   '', '', '', 100,  7, '', 0, 1,  99.9900, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, NOW(), NOW()),
+  (1007, 0, 'CSC411-CENT',   '', '', '', 100,  7, '', 0, 1,   0.0100, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, NOW(), NOW());
 
 INSERT INTO `oc_product_description`
   (`product_id`, `language_id`, `name`, `description`, `tag`, `meta_title`, `meta_description`, `meta_keyword`)
@@ -47,14 +51,16 @@ VALUES
   (1002, 1, 'CSC411 Colour Option Shirt',  '&lt;p&gt;Pick a colour before adding.&lt;/p&gt;',   'csc411,shirt',          'CSC411 Colour Option Shirt',  '', ''),
   (1003, 1, 'CSC411 Plain Taxable Item',   '&lt;p&gt;A plain taxable product.&lt;/p&gt;',        'csc411,plain',          'CSC411 Plain Taxable Item',   '', ''),
   (1004, 1, 'CSC411 Sold Out Gadget',      '&lt;p&gt;Nothing left in stock.&lt;/p&gt;',          'csc411,gadget',         'CSC411 Sold Out Gadget',      '', ''),
-  (1005, 1, 'CSC411 Disabled Product',     '&lt;p&gt;Disabled; hidden from the shop.&lt;/p&gt;', 'csc411,disabled',       'CSC411 Disabled Product',     '', '');
+  (1005, 1, 'CSC411 Disabled Product',     '&lt;p&gt;Disabled; hidden from the shop.&lt;/p&gt;', 'csc411,disabled',       'CSC411 Disabled Product',     '', ''),
+  (1006, 1, 'CSC411 Ninety-Nine Item',     '&lt;p&gt;Costs 99.99 (coupon minimum boundary).&lt;/p&gt;', 'csc411,boundary', 'CSC411 Ninety-Nine Item', '', ''),
+  (1007, 1, 'CSC411 One Cent Item',        '&lt;p&gt;Costs 0.01 (coupon minimum boundary).&lt;/p&gt;',  'csc411,boundary', 'CSC411 One Cent Item',    '', '');
 
 INSERT INTO `oc_product_to_store` (`product_id`, `store_id`)
-VALUES (1000, 0), (1001, 0), (1002, 0), (1003, 0), (1004, 0), (1005, 0);
+VALUES (1000, 0), (1001, 0), (1002, 0), (1003, 0), (1004, 0), (1005, 0), (1006, 0), (1007, 0);
 
 -- Category 20 = Desktops, 25 = Components, 28 = Monitors (child of Components)
 INSERT INTO `oc_product_to_category` (`product_id`, `category_id`)
-VALUES (1000, 20), (1001, 20), (1002, 28), (1003, 20), (1004, 20), (1005, 20);
+VALUES (1000, 20), (1001, 20), (1002, 28), (1003, 20), (1004, 20), (1005, 20), (1006, 20), (1007, 20);
 
 -- Product 1002: required option 5 ("Select") with values Red (39) and Blue (40)
 INSERT INTO `oc_product_option` (`product_option_id`, `product_id`, `option_id`, `value`, `required`)
@@ -107,7 +113,7 @@ VALUES
   (1000, 'CSC411 10% off',            'TEST10P',         'P', 10.0000, 0, 0,   0.0000, @today - INTERVAL 30 DAY, @today + INTERVAL 30 DAY, 0, 0, 1, NOW()),
   (1001, 'CSC411 20.00 off',          'TESTFIXED20',     'F', 20.0000, 0, 0,   0.0000, @today - INTERVAL 30 DAY, @today + INTERVAL 30 DAY, 0, 0, 1, NOW()),
   (1002, 'CSC411 free shipping',      'TESTFREESHIP',    'P',  0.0000, 0, 1,   0.0000, @today - INTERVAL 30 DAY, @today + INTERVAL 30 DAY, 0, 0, 1, NOW()),
-  -- (c) minimum total 100.00 (BVA rows TC-F4-BVA-01..03: subtotal 99.99 / 100.00 / 100.01)
+  -- (c) minimum total 100.00 (BVA rows TC-F4-BVA-01..03: subtotal 99.99 = product 1006, 100.00 = 1003, 100.01 = 1003 + 1007)
   (1003, 'CSC411 min total 100',      'TESTMIN100',      'P', 10.0000, 0, 0, 100.0000, @today - INTERVAL 30 DAY, @today + INTERVAL 30 DAY, 0, 0, 1, NOW()),
   -- (a) disabled
   (1004, 'CSC411 disabled',           'TESTDISABLED',    'P', 10.0000, 0, 0,   0.0000, @today - INTERVAL 30 DAY, @today + INTERVAL 30 DAY, 0, 0, 0, NOW()),
