@@ -43,7 +43,16 @@ docker compose down                   # stop
 
 Seeded products, customers and coupons, and how the environment works, are described in [`docker/README.md`](docker/README.md).
 
-The single command that runs the whole functional suite will be added here once the first test stages exist.
+Run the system tests (`tests/system`, pytest + `requests`/Playwright) against the running stack. They reset the database themselves, so do not run them against data you want to keep. Install once with `pip install -r requirements.txt` and `python -m playwright install chromium`.
+
+```bash
+# Linux / macOS / Git Bash
+OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 python -m pytest tests/system
+# PowerShell
+$env:OC_BASE_URL='http://localhost:8080'; $env:OC_ADMIN_PASSWORD='admin123'; python -m pytest tests/system
+```
+
+Use the port your stack publishes (8080 by default; change `OC_BASE_URL` if you mapped another). Known defects are marked `xfail(strict=True)`, so the expected result is passes plus a few expected failures and no unexpected failures. The EP/BVA design behind these tests is `docs/test-design/ep-bva.md`. The PHPUnit suites and the single command that runs every stage arrive with PR #17 and will be added here then.
 
 ## Conventions
 

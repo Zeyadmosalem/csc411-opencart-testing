@@ -1,6 +1,6 @@
 # Equivalence Partitioning and Boundary Value Analysis
 
-**Designer:** Zeyad Mohamed Salem · **Version:** 1.1 (18 Dec 2026) · **Basis:** Requirements v1.1 (black-box: expected results come from the requirements, not from the code)
+**Designer:** Zeyad Mohamed Salem · **Version:** 1.2 (18 Dec 2026) · **Basis:** Requirements v1.1 (black-box: expected results come from the requirements, not from the code)
 
 Test data comes from the OpenCart 4.1.0.4 sample catalogue (e.g. *iPhone*, model `product 11`; *MacBook*, *MacBook Air*, *MacBook Pro*; *Samsung SyncMaster 941BW*, whose description contains "screen" but whose name does not; *Apple Cinema 30"*, minimum quantity 2). Confirm each item in the seeded environment before execution.
 
@@ -39,6 +39,32 @@ Test case ID format: `TC-<feature>-<EP|BVA>-<nn>`. Every row below becomes one p
 | TC-F1-EP-08 | EP1-I3 | `screen`, descriptions ☐ | *Samsung SyncMaster 941BW* **not** listed | Description search off |
 | TC-F1-EP-09 | EP1-I4 | `"   "` | No search performed, no product list, no error | Empty keyword (REQ-02) |
 | TC-F1-EP-10 | EP1-I5 | `' OR 1=1 --` | No products message, no database error, input shown escaped | Input treated as text |
+
+### 1b. Category-limited search (REQ-02; new in v1.2)
+
+REQ-02: a search can be limited to one category, optionally including its subcategories; no match shows the "no products" message; an empty keyword performs no search. Data: sample categories 18 *Laptops & Notebooks*, 20 *Desktops*, 25 *Components* and 28 *Monitors* (child of 25), and the seeded `CSC411` products (1000, 1001, 1003, 1004 in category 20; 1002 only in category 28; 1005 disabled). Sample products: *iPhone* in 20 and 24; *MacBook* and *MacBook Air* in 18 and 20; *MacBook Pro* only in 18. URL parameters `category_id` and `sub_category=1`.
+
+| Partition | Class | Description | Representative value |
+| --- | --- | --- | --- |
+| EP4-V1 | Valid | Keyword matches several products, all in the chosen category | `macbook` in 18 |
+| EP4-V2 | Valid | Keyword matches products in and out of the chosen category | `macbook` in 20 |
+| EP4-V3 | Valid | Product sits only in a child category, subcategories **on** | `csc411` in 25 + sub |
+| EP4-V4 | Valid | Product sits in the chosen child category itself | `csc411` in 28 |
+| EP4-I1 | Invalid (no match) | Keyword matches only products of another category | `iphone` in 18 |
+| EP4-I2 | Invalid (no match) | Product sits only in a child category, subcategories **off** | `csc411` in 25 |
+| EP4-I3 | Invalid (empty) | Empty keyword with a category | `""` in 20 |
+| EP4-I4 | Invalid (category) | Category id that does not exist | `csc411` in 99999 |
+
+| ID | Partition | Input | Expected result | Justification |
+| --- | --- | --- | --- | --- |
+| TC-F1-EP-11 | EP4-V1 | `macbook`, category 18 | *MacBook*, *MacBook Air*, *MacBook Pro* listed | Category contains all matches |
+| TC-F1-EP-12 | EP4-V2 | `macbook`, category 20 | *MacBook* and *MacBook Air* listed; *MacBook Pro* **not** listed | Category restricts the result |
+| TC-F1-EP-13 | EP4-I1 | `iphone`, category 18 | No products message; *iPhone* not listed | Matching product is in another category |
+| TC-F1-EP-14 | EP4-I2 | `csc411`, category 25, subcategories off | No products message | Product is only in the child category |
+| TC-F1-EP-15 | EP4-V3 | `csc411`, category 25, subcategories on | *CSC411 Colour Option Shirt* listed | Subcategories included |
+| TC-F1-EP-16 | EP4-V4 | `csc411`, category 28 | *CSC411 Colour Option Shirt* listed; *CSC411 Plain Taxable Item* and *Limited Stock Widget* not listed | Narrow category |
+| TC-F1-EP-17 | EP4-I3 | empty keyword, category 20 | No search: no product list, no error | REQ-02 "an empty keyword performs no search" |
+| TC-F1-EP-18 | EP4-I4 | `csc411`, category 99999 | No products message, no error | Unknown category is a no-match, not a failure |
 
 ---
 
@@ -120,7 +146,7 @@ Coupon `TESTMIN100` (10 %, minimum total 100.00). REQ-07c compares the **subtota
 | TC-F4-BVA-02 | Exactly on (0): subtotal 100.00, minimum 100.00 (as seeded) | Apply `TESTMIN100` | Accepted; discount −10.00 | REQ-07c uses "≥", so equality passes |
 | TC-F4-BVA-03 | Just above (+0.01): subtotal 100.00, minimum set to 99.99 | Apply `TESTMIN100` | Accepted; discount −10.00 | REQ-07c |
 
-Data gap: if the team prefers real prices 99.99 and 100.01, two products must be added to `02-seed.sql`. Whether the code compares the minimum with `>=` or `>` is not documented in the repo; case -02 checks it.
+Data gap: if the team prefers real prices 99.99 and 100.01, two products must be added to `02-seed.sql`. **Checked for v1.2 (18 Dec 2026): `docker/db/initdb/02-seed.sql` on `main` ends at product 1005, with no products 1006 (99.99) or 1007 (0.01), so these three rows are left unchanged.** Switch them to the seeded products if and when Moustafa's seed change reaches `main`. Whether the code compares the minimum with `>=` or `>` is not documented in the repo; case -02 checks it.
 
 ## 7. BVA – Coupon start and end dates (REQ-07b; defect DEF-001 = RR-05 / SA-07)
 
@@ -175,26 +201,38 @@ Setup: customer **1002** `lockout.customer@example.com` (password `Test@1234`) i
 | TC-F7-EP-07 | Counter cleared | 4 wrong, 1 correct (success), then 4 wrong, then the correct password | Final login succeeds (the counter restarted at the success, so 4 is below the limit); a total of 8 failures does not lock | REQ-10 last sentence |
 | TC-F7-EP-08 | Lock is per e-mail | Lock 1002 with 5 failures, then log in as 1000 `test.customer@example.com` with the correct password | Customer 1000 logs in normally | REQ-10 "for an e-mail address" |
 
-## 10. Additional BVA (still planned if time allows)
+## 10. BVA – Registration password and e-mail length (REQ-09)
 
-| ID range | Input | Boundaries | Requirement | Note |
+REQ-09: password 6–40 characters (`config_password_length` = 6, maximum 40); e-mail at most 96 characters. Password values keep upper case, lower case, a digit and a symbol (`Aa1!` + filler) so only length varies. E-mail values are well-formed addresses of exactly the stated length (local part at most 64 characters, so length is the only fault). Each case registers a fresh account; all other fields valid.
+
+| ID | Length | Input | Expected result | Justification |
 | --- | --- | --- | --- | --- |
-| TC-F7-BVA-15 ... 20 | Password length | 5, 6, 7, 39, 40, 41 | REQ-09 | Default minimum 6 |
-| TC-F7-BVA-21 ... 22 | E-mail length | 96, 97 | REQ-09 | Overlaps EP2-I5 |
+| TC-F7-BVA-15 | Password 5 (min − 1) | `Aa1!x` | Password error "between 6 and 40 characters"; no account | REQ-09 |
+| TC-F7-BVA-16 | Password 6 (min) | 6 characters | Account created | REQ-09 |
+| TC-F7-BVA-17 | Password 7 (min + 1) | 7 characters | Account created | REQ-09 |
+| TC-F7-BVA-18 | Password 39 (max − 1) | 39 characters | Account created | REQ-09 |
+| TC-F7-BVA-19 | Password 40 (max) | 40 characters | Account created | REQ-09 |
+| TC-F7-BVA-20 | Password 41 (max + 1) | 41 characters | Password error; no account | REQ-09 |
+| TC-F7-BVA-21 | E-mail 96 (max) | well-formed, 96 characters | Account created | REQ-09 |
+| TC-F7-BVA-22 | E-mail 97 (max + 1) | well-formed, 97 characters | E-mail error; no account | REQ-09. Unlike TC-F7-EP-06 this address has a valid local part, so length is the only cause |
+
+Result of the first run (18 Dec 2026, OpenCart 4.1.0.4, `tests/system/test_epbva_registration.py`): 8 of 8 passed, no defect. Observed messages: password 5 and 41: "Password must be between 6 and 40 characters!"; e-mail 97: "E-Mail Address does not appear to be valid!" (the same message as for a malformed address; the limits 6/40 and 96 in REQ-09 are confirmed by the run).
+
+Observation on TC-F7-EP-06: its 97-character address has an 85-character local part, which the format check also rejects, so that case cannot tell a length failure from a format failure. TC-F7-BVA-22 closes that.
 
 ## Coverage summary
 
 | Technique | Inputs | Partitions / boundaries | Test cases |
 | --- | --- | --- | --- |
-| EP | 4 (search keyword, registration e-mail, required option, login lockout) | 10 + 6 + 5 partitions, plus counter-clear and per-e-mail lock | 24 (16 from v1.0 + 6 REQ-04 + 2 REQ-10) |
+| EP | 5 (search keyword, category-limited search, registration e-mail, required option, login lockout) | 10 + 8 + 6 + 5 partitions, plus counter-clear and per-e-mail lock | 32 (16 from v1.0 + 8 REQ-02 + 6 REQ-04 + 2 REQ-10) |
 | BVA, v1.0 scope | 2 required (first name, review text) + 2 extra (last name, author) + rating | 6 values each + special cases | 30 (corrected from 26, see changelog) |
 | BVA, specified in v1.1 | cart quantity, coupon minimum total, coupon dates, failed-login count and lockout time | 7 + 3 + 4 + 6 | 20 (7 cart quantity, 3 minimum total, 4 dates, 6 lockout) |
-| BVA, still planned | password, e-mail length | 8 values | 8 |
-| **Total** | | | **82** (74 fully specified, 8 planned) |
+| BVA, specified in v1.2 | password length, e-mail length | 6 + 2 | 8 |
+| **Total** | | | **90** (all fully specified) |
 
-Requirement coverage by this file: REQ-01, 02 (EP), REQ-03, 05, 06 (BVA quantity), REQ-04 (EP), REQ-07b/c (BVA), REQ-09 (EP, BVA), REQ-10 (EP, BVA), REQ-14 (BVA). Not covered here (other techniques): REQ-07 decision table, REQ-08, REQ-11 to REQ-13.
+Requirement coverage by this file: REQ-01, 02 (EP, including category-limited search), REQ-03, 05, 06 (BVA quantity), REQ-04 (EP), REQ-07b/c (BVA), REQ-09 (EP, BVA), REQ-10 (EP, BVA), REQ-14 (BVA). Not covered here (other techniques): REQ-07 decision table, REQ-08, REQ-12, REQ-13. **REQ-11 (checkout conditions) has no case in this file or elsewhere yet; it is a known coverage gap (risk register R-06).**
 
-Execution notes: expected FAIL on purpose: TC-F4-BVA-06 (known defect). Open or unverified: TC-F3-BVA-01 (actual behaviour unknown), TC-F2-EP-05 (not in the requirements), TC-F7-BVA-27 (instant not defined). Blocked: TC-F2-EP-06 (needs seed data).
+Execution notes: expected FAIL on purpose: TC-F4-BVA-06 (known defect). Open or unverified: TC-F7-BVA-27 (instant not defined). Resolved since v1.1: TC-F3-BVA-01 (quantity -1 removes the line, invariant holds); TC-F2-EP-05 is a confirmed defect (xfail, see `pending-defects-sa04-sa05.md`). Blocked: TC-F2-EP-06 (needs seed data).
 
 ## Changelog
 
@@ -202,3 +240,4 @@ Execution notes: expected FAIL on purpose: TC-F4-BVA-06 (known defect). Open or 
 | --- | --- | --- |
 | 1.0 | 6 Dec 2026 | First version: EP for search and e-mail, BVA for names and review fields, planned list of extra BVA |
 | 1.1 | 18 Dec 2026 | Moved TC-F3-BVA-01 ... 06 (cart quantity) and TC-F4-BVA-01 ... 07 (coupon minimum total and start/end dates, incl. defect DEF-001 = RR-05 / SA-07) from planned to fully specified. Cart quantity now uses seeded products 1001 (minimum 3) and 1000 (stock 5) instead of *Apple Cinema 30"*, with values -1, 0, 2, 3, 4 and 6 in place of -1, 0, 1, 2, 3, stock+1; added TC-F3-BVA-07 (quantity = stock). Added TC-F2-EP-01 ... 06 closing the REQ-04 gap and TC-F7-BVA-23 ... 28, TC-F7-EP-07 ... 08 closing the REQ-10 gap. Corrected the v1.0 BVA count (26 to 30). Summary and counts updated; password and e-mail-length BVA remain planned |
+| 1.2 | 18 Dec 2026 | Added section 1b: category-limited search, TC-F1-EP-11 ... 18 (REQ-02). Specified and ran TC-F7-BVA-15 ... 22 (password 5/6/7/39/40/41, e-mail 96/97; section 10): 8 of 8 pass, no defect. Noted that TC-F7-EP-06 cannot isolate length from format (85-character local part). Coupon-minimum rows TC-F4-BVA-01 ... 03 left unchanged: seed products 1006/1007 are not in `02-seed.sql` on `main`. Execution notes refreshed; REQ-11 named as an uncovered requirement. Counts: 90 cases, all specified |
