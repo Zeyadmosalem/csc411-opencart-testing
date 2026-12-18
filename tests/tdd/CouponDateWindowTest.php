@@ -39,4 +39,16 @@ final class CouponDateWindowTest extends TestCase
     {
         self::assertFalse(CouponDateWindow::contains(self::NO_DATE, '2026-12-17', new DateTimeImmutable('2026-12-18 00:00:00')));
     }
+
+    #[TestDox('TC-F4-TDD-04: a coupon is valid from the first second of its start date')]
+    public function testValidFromItsStartDate(): void
+    {
+        self::assertTrue(CouponDateWindow::contains('2026-12-18', self::NO_DATE, new DateTimeImmutable('2026-12-18 00:00:00')));
+    }
+
+    #[TestDox('TC-F4-TDD-05: a coupon is not valid the day before its start date')]
+    public function testNotValidBeforeItsStartDate(): void
+    {
+        self::assertFalse(CouponDateWindow::contains('2026-12-19', self::NO_DATE, new DateTimeImmutable('2026-12-18 23:59:59')));
+    }
 }
