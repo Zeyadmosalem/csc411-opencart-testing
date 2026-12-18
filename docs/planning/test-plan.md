@@ -39,7 +39,7 @@ Real payment gateways and e-mail delivery; third-party extensions and themes; mu
 | System | End-to-end storefront and admin flows | pytest + Playwright | 5 | 10+ | Abdelrahman, Zeyad |
 | Acceptance | ATDD cases + BDD scenarios | pytest-bdd + Playwright | 3 | 3+ | Abdelrahman |
 | White-box | Statement + branch coverage of 2 functions | PHPUnit + Xdebug/PCOV | 2 functions | `Coupon::getCoupon()`, `Cart::getProducts()` | Moustafa |
-| Performance | Home, search, product page, add-to-cart | Apache JMeter | 3 load levels, repeated | 1/10/30 users × 3 runs | Abdelrahman |
+| Performance | Home, category, product, search, cart, checkout (page load; see 3.1) | Apache JMeter | 3 load levels, repeated | 1/10/30 users × 3 runs | Abdelrahman |
 | Defect management | Register, root cause, confirmation, regression | GitHub Issues / register | All genuine defects; RCA ≤ 3 | — | Osama (RCA: Moustafa) |
 | CI | Install, static analysis, test stages on each push | GitHub Actions | Green + controlled red run | — | Zeyad |
 | Test-first | One small new rule by TDD | PHPUnit + Git | 3 cycles | 3+ cycles | Moustafa |
