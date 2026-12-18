@@ -73,6 +73,8 @@ OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 python -m pytest te
 $env:OC_BASE_URL='http://localhost:8080'; $env:OC_ADMIN_PASSWORD='admin123'; python -m pytest tests/system
 ```
 
+Four cart and coupon tests skip unless the seeded ids are given. Set `OC_MIN_QTY_PRODUCT_ID=1001 OC_OUT_OF_STOCK_PRODUCT_ID=1004 OC_COUPON_VALID=TEST10P OC_COUPON_EXPIRED=TESTEXPIRED` (the values CI uses, see [`ci/README.md`](ci/README.md)) to run them. The other pytest suites run the same way: `python -m pytest tests/acceptance`, `tests/http_integration` and `tests/test_framework_smoke.py`; CI runs all four after one reset.
+
 Use the port your stack publishes (8080 by default; change `OC_BASE_URL` if you mapped another). Known defects are marked `xfail(strict=True)`, so the expected result is passes plus a few expected failures and no unexpected failures. The EP/BVA design behind these tests is `docs/test-design/ep-bva.md`.
 
 ## Conventions

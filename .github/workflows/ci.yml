@@ -4,7 +4,8 @@
 #   2. phpunit-stage                    doubles/component/tdd/integration (PHPUnit). OFF until the repo
 #                                       variable ENABLE_PHPUNIT_STAGE is "true"; see ci/README.md
 #   3. system-tests                     OpenCart in Docker Compose + pytest/Playwright (EP/BVA)
-# Acceptance (pytest-bdd) is added when those tests are merged.
+#                                       The same job then runs acceptance (pytest-bdd), http_integration
+#                                       and the framework smoke tests against the same stack.
 name: CI
 
 on:
@@ -141,7 +142,7 @@ jobs:
         run: docker compose down -v
 
   system-tests:
-    name: System tests (pytest + Playwright, EP/BVA)
+    name: System, acceptance and integration tests (pytest + Playwright)
     # Runs after static analysis and tooling, and after the PHPUnit stage when that is enabled
     # (a skipped optional stage does not block this one; a failed or cancelled one does).
     needs: [static-analysis, test-tooling, phpunit-stage]
@@ -151,6 +152,12 @@ jobs:
     env:
       OC_BASE_URL: http://localhost:8080
       OC_ADMIN_PASSWORD: admin123   # local test environment only (docker/README.md)
+      # Seeded ids and codes (docker/db/initdb/02-seed.sql, docker/README.md) that the
+      # tests/system cart and coupon tests need; without them those tests skip.
+      OC_MIN_QTY_PRODUCT_ID: "1001"     # CSC411 Minimum Three Pack (minimum quantity 3)
+      OC_OUT_OF_STOCK_PRODUCT_ID: "1004" # CSC411 Sold Out Gadget (stock 0)
+      OC_COUPON_VALID: TEST10P          # 10 % coupon, valid window, no restrictions
+      OC_COUPON_EXPIRED: TESTEXPIRED    # ended yesterday
     steps:
       - name: Check out test repository
         uses: actions/checkout@v4
@@ -181,6 +188,23 @@ jobs:
           mkdir -p test-results
           python -m pytest tests/system -o xfail_strict=true \
             --junitxml=test-results/epbva.xml -q -rxs
+
+      # Acceptance, HTTP integration and smoke run on the same stack and the same reset,
+      # after tests/system. Each is a required stage; a failure stops the job.
+      - name: Run acceptance tests (pytest-bdd)
+        run: |
+          python -m pytest tests/acceptance -o xfail_strict=true \
+            --junitxml=test-results/acceptance.xml -q -rxs
+
+      - name: Run HTTP integration tests
+        run: |
+          python -m pytest tests/http_integration -o xfail_strict=true \
+            --junitxml=test-results/http-integration.xml -q -rxs
+
+      - name: Run framework smoke tests
+        run: |
+          python -m pytest tests/test_framework_smoke.py -o xfail_strict=true \
+            --junitxml=test-results/smoke.xml -q -rxs
 
       - name: Save Docker logs
         if: always()
