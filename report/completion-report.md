@@ -2,6 +2,8 @@
 
 **Project:** CSC411 Term Project · **Author:** Zeyad Mohamed Salem (test lead) · **Status:** final draft for team review, written 19 Dec 2026 · **Evidence frozen at:** `main` commit `3339b6b` (PR #20 merge, 18 Dec 2026 22:22 UTC) · **Inputs from:** Moustafa (environment, PHPUnit, coverage, root cause), Abdelrahman (system, acceptance, performance), Osama (decision table, state model, catalogue, defects, traceability)
 
+> **Update of 19 Dec 2026 (decisions).** The test lead decided D1 to D4 on 19 Dec 2026 and D5 stays open; see section 8, "Decisions of the test lead". Where this report says DEF-002, Complete to Canceled, stock on cancel or the guest coupon were open, the decisions now apply.
+
 > **How to read this report.** Every number points to a file path on `main` or to a GitHub Actions run id (repository `Zeyadmosalem/csc411-opencart-testing`). Nothing is estimated. `TODO(owner): ...` marks a gap where the evidence does not exist yet; it is not filled with a guess. Numbers marked "(sum)" or "(derived)" are simple arithmetic on cited numbers. The recommendation in section 8 is **proposed, pending team approval**.
 
 ## 1. Summary
@@ -11,7 +13,7 @@
 | System under test | OpenCart 4.1.0.4 in Docker Compose (PHP 8.2 + Apache, MySQL 8.0.40), seeded test data (`README.md`, `docker/README.md`) |
 | Test period | 6 Dec – 19 Dec 2026 (first merged work PR #1 on 6 Dec; last evidence, the JMeter runs, finished 18 Dec 23:25 per `performance/results/run_info.txt`). The plan allowed execution until 26 Dec (`docs/planning/test-plan.md` section 7) |
 | State of `main` | All 21 pull requests merged (PRs #1 to #21); no open pull request when this was written (`gh pr list`). CI on `main` is green on all four jobs: run 50400939092 |
-| Defects | 3 in the register: DEF-001 Major, DEF-002 Major, DEF-003 Minor (`defects/defect-register.md` v1.0). 0 Critical. SA-04 and SA-05 were checked at run time and are false positives |
+| Defects | 3 in the register: DEF-001 Major, DEF-002 Major (**Accepted risk**, decided by the test lead on 19 Dec 2026), DEF-003 Minor (`defects/defect-register.md` v1.1). 0 Critical. SA-04 and SA-05 were checked at run time and are false positives |
 | Not yet executed | 17 designed cases: TC-F4-DT-15 to 19, TC-F5-EP-01 to 10, TC-F6-ST-22 and 23 (section 3) |
 | Performance | All three load levels met every criterion of test plan section 3.1 in all 9 runs, on a laptop that was not idle (section 7) |
 | Proposed recommendation | **NO-GO for the unmodified release; GO once the conditions in section 8 are met.** Proposed, pending team approval |
@@ -34,7 +36,7 @@
 | --- | --- | --- |
 | All planned test cases executed; results recorded with evidence | **No.** 17 designed cases have no execution: TC-F4-DT-15 to 19 (fixed and free-shipping coupons, REQ-08), TC-F5-EP-01 to 10 (checkout conditions, REQ-11), TC-F6-ST-22 and 23 (cancel paths). Derived from the 19 "Not run" rows of catalogue v1.0, minus the 2 password and e-mail length rows that ran in PR #19 (8 of 8 pass, `docs/test-design/ep-bva.md` changelog v1.2; tests in `tests/system/test_epbva_registration.py`, passing in run 50400939092). 4 of Abdelrahman's system tests skipped in run 50400939092 because their seed variables were unset; PR #23 sets them in `ci.yml` (`OC_MIN_QTY_PRODUCT_ID=1001`, `OC_OUT_OF_STOCK_PRODUCT_ID=1004`, `OC_COUPON_VALID=TEST10P`, `OC_COUPON_EXPIRED=TESTEXPIRED`) and CI run 50404548791 shows 0 skipped | `docs/test-design/test-case-catalogue.md` (summary and "Not run" note); run 50400939092 log (4 SKIPPED lines) and run 50404548791 (0 skipped); `tests/results/abdelrahman-functional-summary.txt`. TODO(osama): manual runs of these 17 cases |
 | Spec minimums: 10 component, 5 integration, 5 system, 3 acceptance automated | **Yes.** Component 63, integration 7 (PHPUnit) + 2 (HTTP), system 118 tests in the latest CI run (116 passed, 2 xfailed, 0 skipped; run 50404548791), acceptance 3 BDD scenarios (CI) + 4 ATDD cases | Section 4 |
-| All EP partitions, selected boundaries, feasible decision rules and valid transitions covered | **Yes, with the exceptions in the line above.** All 90 EP/BVA cases of `ep-bva.md` v1.2 are specified and run (2 expected failures). Decision table: 14 cases run. State model: all 7 valid transitions pass; 14 invalid transitions run (all accepted, DEF-002); TC-F6-ST-22 and 23 not run. Not designed as a decision-table case: free-shipping coupon (DT-15 to 19 designed, not run) | `docs/test-design/ep-bva.md` coverage summary; `docs/traceability/traceability-matrix.md` section 1; `defects/defect-register.md` |
+| All EP partitions, selected boundaries, feasible decision rules and valid transitions covered | **Yes, with the exceptions in the line above.** All 90 EP/BVA cases of `ep-bva.md` v1.2 are specified and run (2 expected failures). Decision table: 15 cases run (the 14 of 17 Dec and TC-F4-DT-20, automated, run 19 Dec 2026). State model: all 7 valid transitions pass; 14 invalid transitions run (all accepted, DEF-002); TC-F6-ST-22 and 23 not run. Not designed as a decision-table case: free-shipping coupon (DT-15 to 19 designed, not run) | `docs/test-design/ep-bva.md` coverage summary; `docs/traceability/traceability-matrix.md` section 1; `defects/defect-register.md` |
 | White-box coverage measured before and after for 2 functions, gaps explained | **Yes** | `coverage/initial/summary.txt`, `coverage/final/summary.txt`, `coverage/README.md` (section 5) |
 | No open Critical defect; every High defect has a root cause or an accepted risk | **Yes.** No Critical defect was found. The register uses Critical / Major / Minor / Trivial, not "High"; both Major defects have a root cause. DEF-003 (Minor) has no separate root-cause write-up (not required: the plan asks for up to 3) | `defects/defect-register.md`, `defects/root-cause-analysis.md` |
 | Performance criteria evaluated at all three load levels | **Yes.** 9 runs, all criteria met (caveat on machine load) | `performance/results/evaluation.md` (section 7) |
@@ -87,7 +89,7 @@ Source: `docs/test-design/ep-bva.md` v1.2, `docs/traceability/traceability-matri
 | REQ-10 (lockout) | TC-F7-BVA-23 to 28, TC-F7-EP-07, 08 pass (8 tests) | TC-F7-BVA-27 (exactly 60 minutes) uses the code as oracle: REQ-10 does not define the instant (RR-10) |
 | REQ-11 (checkout conditions) | **Partly.** Abdelrahman's `test_checkout_with_empty_cart_redirects_to_cart` and `test_guest_checkout_places_order_and_empties_cart` pass (run 50400939092, marker `REQ-11`); TC-F3-BVA-03 and 06 show checkout blocked below the minimum and above the stock | **TC-F5-EP-01 to 10 are designed and not run**: no negative case for missing addresses, shipping method, payment method or accepted terms. These two system tests have no TC-ID yet (TODO(osama)) |
 | REQ-12 (order created) | Manual TC-F6-ST-00 (stock 5 to 4, cart emptied); integration TC-F5-IT-05 (order Pending, stock 5 to 4, one coupon use recorded); system `test_new_order_has_pending_status_in_admin` | The coupon use after two real orders in a row (R-03) is not tested |
-| REQ-13 (status workflow) | 7 valid transitions pass; 14 invalid accepted (DEF-002); integration TC-F6-IT-06 passes (cancel restocks 4 to 5 and removes the coupon use), TC-F6-IT-08 expected failure; 3 system workflow tests pass | TC-F6-ST-22, 23 not run; TC-F6-ST-16 (Complete to Canceled for refunds) is an open team decision |
+| REQ-13 (status workflow) | 7 valid transitions pass; 14 invalid accepted (DEF-002); integration TC-F6-IT-06 passes (cancel restocks 4 to 5 and removes the coupon use), TC-F6-IT-08 expected failure; 3 system workflow tests pass | TC-F6-ST-22, 23 not run; TC-F6-ST-16 (Complete to Canceled) stays invalid by decision D4 of 19 Dec 2026 and the code accepts it (DEF-002, accepted risk); stock subtracted again on un-cancel is the expected behaviour (D3) and matches the observed 5 to 4. REQ-07(e) guest case: TC-F4-DT-20 passes (D2) |
 | REQ-14 (reviews) | TC-CAT-BVA-01 to 16 pass (16 tests); 2 further review system tests pass | None known |
 
 **Result:** 14 of 14 requirements have designed cases (matrix section 2). All 14 now have at least one executed result; REQ-11 has only its positive path and the empty-cart check, and REQ-08 lacks the free-shipping case. The matrix v1.0 says 13 of 14 because it predates Abdelrahman's checkout tests.
@@ -105,12 +107,12 @@ Reading: `getCoupon()` was already at 100 % before any white-box test and still 
 
 ## 6. Defects
 
-Severity scale in the register: Critical / Major / Minor / Trivial (`defects/defect-register.md` v1.0).
+Severity scale in the register: Critical / Major / Minor / Trivial (`defects/defect-register.md` v1.1).
 
 | Severity | Found | Fixed / confirmed | Open | Accepted risk |
 | --- | --- | --- | --- | --- |
 | Critical | 0 | 0 | 0 | 0 |
-| Major | 2 (DEF-001, DEF-002) | DEF-001: fix patch confirmed, **not applied in the 4.1.0.4 release** | DEF-001 (release unfixed), DEF-002 (no fix chosen) | None decided. TODO(team): is DEF-002 (admin-only) an accepted risk? |
+| Major | 2 (DEF-001, DEF-002) | DEF-001: fix patch confirmed, **not applied in the 4.1.0.4 release** | DEF-001 (release unfixed), DEF-002 (no fix chosen) | DEF-002: accepted risk, decided by the test lead on 19 Dec 2026 (D1) |
 | Minor | 1 (DEF-003) | 0 | 1 | 0 |
 | Trivial | 0 | – | – | – |
 
@@ -162,12 +164,12 @@ In total 30,306 requests (derived: sum of the nine `ALL` rows of `summary_per_ru
 
 ## 8. Residual risks and go/no-go
 
-Source: `docs/planning/risk-register.md` v1.3 (18 Dec, written before PRs #17 to #21 landed). The "Status now" column is read from the evidence in this report; the register file still carries the older text. TODO(zeyad): publish register v1.4 with these statuses.
+Source: `docs/planning/risk-register.md` v1.4 (19 Dec 2026), which now carries these statuses (v1.3 was written before PRs #17 to #21 landed). The "Status now" column below is the report's reading of the evidence; where it differs from the register, the register v1.4 is newer.
 
 | Risk | Level (L×I) | Status now | Why it remains | Mitigation for release |
 | --- | --- | --- | --- | --- |
 | R-02 Invalid coupon accepted or valid one rejected | 9 High | Occurred (DEF-001) | Release 4.1.0.4 rejects a coupon on its last day | Apply `patches/DEF-001-coupon-end-date.patch` (confirmed), or tell shop owners to set the end date one day late |
-| R-07 Order status moves to an illogical state | 6 Medium | Occurred (DEF-002) | No transition rule; stock changes with it | Allowed-transition check proposed in the RCA, or the team accepts the risk (admin rights needed) |
+| R-07 Order status moves to an illogical state | 6 Medium | **Accepted** (DEF-002, D1, 19 Dec 2026) | No transition rule; stock changes with it | Accepted by the test lead: standard OpenCart design, admin-only, no customer-facing exploit; revisit if status changes are ever exposed to non-admins. The allowed-transition check proposed in the RCA stays optional |
 | R-01 Wrong coupon discount | 6 Medium | Open | Free-shipping coupon has no test; fixed-amount and percentage covered at component level | Run TC-F4-DT-15 to 19 (TODO(osama)) |
 | R-03 Coupon reuse until order confirmed | 6 Medium | Partly covered | TC-F5-IT-05 and TC-F6-IT-06 pass (use recorded, removed on cancel); two real orders in a row not tested | One system case (TODO(osama)) |
 | R-06 Checkout conditions | 4 Medium | Open for REQ-11 | TC-F5-EP-01 to 10 not run; only the empty cart, success path, minimum and stock are tested | Run TC-F5-EP-01 to 10 (TODO(osama)) |
@@ -178,8 +180,8 @@ Source: `docs/planning/risk-register.md` v1.3 (18 Dec, written before PRs #17 to
 | R-16 Docker fails on a team machine | 6 Medium | Open, unverified | The problem was reported by the team; no log is in the repository | TODO(team): affected member confirms the suite runs |
 | R-17 Stacked PRs landed on the wrong base | 9 High | Occurred, resolved | All work is on `main` now (PRs #17, #21); three commits needed a follow-up PR | None needed; lesson in section 10 |
 | R-19 Nested upload clashes with repo layout | 4 Medium | Resolved | Flattened by PR #20 | None |
-| R-20 Design documents drift | 6 Medium | Occurred | Catalogue, matrix, register older than the latest runs (section 2) | TODO(osama) |
-| R-21 Submission date unconfirmed | 6 Medium | Open | "Assumed Wed 30 Dec" in `docs/planning/team-brief.md` and test plan section 7; no written confirmation | TODO(zeyad): ask the TA |
+| R-20 Design documents drift | 6 Medium | Closed (v1.4) | Catalogue, matrix, register v1.1 regenerated or updated on 19 Dec 2026; `python scripts/md-to-xlsx.py --check` passes | Keep the check in the PR routine |
+| R-21 Submission date unconfirmed | 6 Medium | Open | "Assumed Wed 30 Dec" in `docs/planning/team-brief.md` and test plan section 7; no written confirmation (D5) | TODO(zeyad): send the question below to the TA |
 | Not in the register | – | – | 4 Abdelrahman tests skip in CI, and BDD and HTTP-integration tests are not in a CI job, so a regression there would not turn CI red | Set the seed variables in `ci.yml` and add the stages (follow-up, not done) |
 
 ### Proposed recommendation (proposed, pending team approval)
@@ -189,7 +191,7 @@ Source: `docs/planning/risk-register.md` v1.3 (18 Dec, written before PRs #17 to
 Reasons for withholding GO on the unmodified release:
 
 1. **DEF-001 (Major, High priority) affects revenue directly.** Any customer using a coupon on its last day is refused. It reproduces in the release (manual run, CI strict xfail, component test), has a root cause, and a patch exists and was confirmed. It is not fixed in 4.1.0.4 itself.
-2. **DEF-002 (Major, Medium priority)** lets an administrator re-open a canceled order or move a completed one back to Pending, and stock changes with it. It needs admin rights, so it can be accepted as a risk, but the team has not decided that.
+2. **DEF-002 (Major, Medium priority)** lets an administrator re-open a canceled order or move a completed one back to Pending, and stock changes with it. It needs admin rights. **The test lead accepted it as a risk on 19 Dec 2026 (D1)**, so it no longer blocks a GO.
 3. **17 designed cases are unexecuted**, including all negative checkout cases (REQ-11) and the free-shipping coupon (REQ-08). Two requirements are therefore only partly verified. The exit criterion "all planned test cases executed" is not met.
 
 Evidence in favour of GO once those are handled: no Critical defect; both Major defects have a root cause; all 14 requirements have executed results; white-box coverage of both target functions is 100 % lines and branches; all PHPUnit stages and 112 system tests pass in CI with only the 2 known-defect expected failures; all performance criteria are met up to 30 users.
@@ -197,10 +199,26 @@ Evidence in favour of GO once those are handled: no Critical defect; both Major 
 Conditions for a GO:
 
 - **C1.** Apply the DEF-001 patch (or document the end-date workaround for shop owners) and repeat the coupon system tests on the patched build.
-- **C2.** The team records a decision on DEF-002: fix it with an allowed-transition rule, or accept it as an administrator-only risk.
+- **C2. Recorded (DEF-002 accepted risk).** The test lead accepted DEF-002 as an administrator-only risk on 19 Dec 2026 (D1); the register and the risk register v1.4 carry it. Condition met.
 - **C3.** Run the 17 unexecuted cases (TC-F4-DT-15 to 19, TC-F5-EP-01 to 10, TC-F6-ST-22, 23) and record any defect they find; or the team accepts the risk of REQ-08 free shipping and REQ-11 negative paths in writing.
 
 A new Critical or Major defect from C3 would change this proposal.
+
+### Decisions of the test lead (19 Dec 2026)
+
+Decided by the test lead on 19 Dec 2026 and recorded as team decisions in `defects/defect-register.md` v1.1 section 4, `docs/test-design/state-model.md` v1.1 section 7, `docs/test-design/decision-table.md` v1.2 section 6 and `docs/planning/requirements.md` v1.2.
+
+| ID | Decision | Effect | Status |
+| --- | --- | --- | --- |
+| D1 | **DEF-002 (any order status transition accepted, RR-08) is an accepted risk.** Rationale: standard OpenCart design, admin-only action, no customer-facing exploit. Residual risk documented; revisit if the shop ever exposes status changes to non-admins | Register status Accepted risk, severity Major kept; R-07 Accepted; go/no-go condition C2 recorded | Resolved |
+| D2 | **Guest on a per-customer coupon (REQ-07e):** the per-customer limit does not apply to a guest, who has no uses; the coupon is accepted | TC-F4-DT-20 added, automated (`tests/system/test_dt_guest_coupon.py`) and run on 19 Dec 2026 on a private Docker stack: actual behaviour **accepted, discount -10.00 on 100.00**, equal to the decision. Not a defect. Observation: a guest can reuse such a coupon without limit | Resolved |
+| D3 | **Stock on cancel, then un-cancel:** expected behaviour is that the stock is subtracted again when an order returns from Canceled to a processing status | DEF-002 evidence (stock 5 to 4 on Canceled to Pending, Processing, Shipped, Complete) shows OpenCart does this, so the behaviour is consistent with the decision; REQ-13 note in `requirements.md` v1.2 | Resolved |
+| D4 | **Complete to Canceled stays invalid** per REQ-13 (Canceled only from Pending, Processing, Shipped) | TC-F6-ST-16 expects "rejected"; that OpenCart accepts it is covered by DEF-002 (accepted risk) | Resolved |
+| D5 | **Submission date:** unconfirmed, cannot be decided here. Assumed Wed 30 Dec 2026 | TODO(zeyad): ask the TA (text below) | Open |
+
+**Ready-to-send question for the TA (D5):** "Could you please confirm the exact submission date and time for the CSC411 term project? Our plan assumes Wednesday 30 December 2026."
+
+**Counts for TC-F4-DT-20 (run of 19 Dec 2026, own Docker stack, OpenCart 4.1.0.4, seed baseline):** the new test passes alone (1 passed); `tests/system` with the CI seed variables: 117 passed, 2 xfailed, 0 failed, 0 xpassed, 0 skipped (the 116 passed and 2 xfailed of CI run 50406663793 plus TC-F4-DT-20). A first full local run gave 114 passed, 2 xfailed and 3 errors in `test_order_workflow_system.py`; the same file passed 3 of 3 when run alone and the full run was repeated with 0 errors, so the errors were not reproduced and are noted here rather than explained.
 
 ## 9. CI evidence
 
@@ -220,7 +238,7 @@ Run 50400803789 (merge of PR #21) was cancelled by the next push to `main`, not 
 - **Environment.** All runs are on one laptop or one GitHub runner, Chromium only, default settings, no real payment or e-mail. Performance used the laptop while it was shared (section 7).
 - **Manual evidence.** The decision-table and state-model runs and the DEF-001/DEF-002 reproductions are by one person with screenshots. EX-07 in the exploratory notes was run by an AI assistant and says so; Osama repeated the other checks by hand (`docs/exploratory/exploratory-session-01.md`).
 - **Oracles.** TC-F7-BVA-27 uses the code as oracle because REQ-10 does not define the instant.
-- **Documents lag the runs.** Catalogue, matrix and register are v1.0 of 18 Dec and do not include PRs #19 to #21; the risk register statuses in section 8 are newer than the file.
+- **Documents lag the runs.** Catalogue, matrix and register were v1.0 of 18 Dec; v1.1 of 19 Dec adds the decisions D1 to D4 and TC-F4-DT-20 but still does not list every run of PRs #19 to #21 (see section 2). The risk register is v1.4.
 - **AI assistance.** The test lead used an AI assistant (Claude) to draft tests, notes and this report; the commit history shows it. Numbers were checked against run logs and files before use.
 - **What was not verified here.** The R-16 Docker start problem (no log); a full local `scripts/run-all.sh` run including the pytest stage (no log on `main`); the exact submission date.
 - **Lessons.** (1) Boundary analysis found DEF-001 where 100 % coverage did not. (2) Verify a static-analysis "genuine" finding at run time before logging a defect (SA-04, SA-05). (3) Strict `xfail` shows a known defect in CI without hiding it. (4) Merge stacked PRs bottom-up and check that the branch is an ancestor of `main` afterwards (R-17). (5) Fix numeric criteria before measuring (done, R-18). (6) Set the seed variables of environment-dependent tests in CI, or they skip silently (4 tests did).
