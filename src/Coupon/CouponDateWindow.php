@@ -5,20 +5,36 @@ namespace CSC411\Coupon;
 
 use DateTimeImmutable;
 
+/**
+ * The coupon date rule of REQ-07(b) as the team decided it (6 Dec, review finding RR-05):
+ * a coupon is valid on every calendar day from its start date to its end date, BOTH
+ * included, at any time of day. OpenCart stores a missing date as '0000-00-00' (no limit).
+ *
+ * OpenCart 4.1.0.4 compares the end date as a moment (strtotime(date_end) > now), so a
+ * coupon stops at 00:00 at the START of its end date (defect DEF-001). This class compares
+ * calendar days instead; patches/DEF-001-coupon-end-date.patch applies the same rule to
+ * OpenCart's Coupon::getCoupon().
+ */
 final class CouponDateWindow
 {
     /** OpenCart stores an empty coupon date as a zero DATE. */
     public const NO_LIMIT = '0000-00-00';
 
+    /**
+     * @param string $dateStart Y-m-d, or NO_LIMIT
+     * @param string $dateEnd   Y-m-d, or NO_LIMIT
+     */
     public static function contains(string $dateStart, string $dateEnd, DateTimeImmutable $now): bool
     {
         $today = $now->format('Y-m-d');
 
-        if ($dateStart !== self::NO_LIMIT && $today < $dateStart) {
-            return false;
-        }
+        return !self::isBefore($today, $dateStart) && !self::isAfter($today, $dateEnd);
+    }
 
-        return !self::isAfter($today, $dateEnd);
+    /** True when $day comes before $limit; a missing limit is never passed. Dates are Y-m-d. */
+    private static function isBefore(string $day, string $limit): bool
+    {
+        return $limit !== self::NO_LIMIT && $day < $limit;
     }
 
     /** True when $day comes after $limit; a missing limit is never passed. Dates are Y-m-d. */
