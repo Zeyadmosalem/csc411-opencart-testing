@@ -75,6 +75,28 @@ $env:OC_BASE_URL='http://localhost:8080'; $env:OC_ADMIN_PASSWORD='admin123'; pyt
 
 Use the port your stack publishes (8080 by default; change `OC_BASE_URL` if you mapped another). Known defects are marked `xfail(strict=True)`, so the expected result is passes plus a few expected failures and no unexpected failures. The EP/BVA design behind these tests is `docs/test-design/ep-bva.md`.
 
+### Run the acceptance, HTTP integration and smoke tests
+
+These pytest folders are also run by `scripts/run-all.sh` (the acceptance folder) but are **not** part of the CI jobs, which run `tests/system` only. Same set-up and variables as above:
+
+```bash
+OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 python -m pytest tests/acceptance tests/http_integration tests/test_framework_smoke.py
+```
+
+Four of Abdelrahman's system tests skip unless these seed variables are set (values from `docker/README.md`): `OC_MIN_QTY_PRODUCT_ID=1001 OC_OUT_OF_STOCK_PRODUCT_ID=1004 OC_COUPON_VALID=TEST10P OC_COUPON_EXPIRED=TESTEXPIRED`. CI does not set them, so those four show as skipped there (see `report/completion-report.md`).
+
+### Run the performance tests
+
+Needs Apache JMeter 5.6.3 and Java 17+. Six pages, 1 / 10 / 30 users, 3 runs each, about 9 x 6 minutes; criteria in `docs/planning/test-plan.md` section 3.1. Commands and options: [`performance/README.md`](performance/README.md); results and their evaluation: `performance/results/`.
+
+### Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`, described in [`ci/README.md`](ci/README.md)) runs on every push and pull request: PHPStan level 6 (must pass) and level 8 (report only), Python tooling, the PHPUnit stages (`scripts/run-all.sh --phpunit-only`, enabled by the repository variable `ENABLE_PHPUNIT_STAGE=true`) and the Docker system tests (`pytest tests/system`, strict xfail). Evidence of a green and a deliberately red run is in [`ci/evidence/`](ci/evidence/README.md).
+
+## Results and report
+
+The completion report is [`report/completion-report.md`](report/completion-report.md); every number in it names the file or CI run it comes from. Defects: `defects/defect-register.md`; traceability: `docs/traceability/traceability-matrix.md`.
+
 ## Conventions
 
 - IDs: requirements `REQ-nn`, test cases `TC-<feature>-<technique>-<nn>` (e.g. `TC-F4-DT-03`), defects `DEF-nnn`.
