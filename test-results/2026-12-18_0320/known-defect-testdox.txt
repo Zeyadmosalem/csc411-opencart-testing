@@ -1,0 +1,6 @@
+Cart Order Integration (CSC411\Tests\Integration\CartOrderIntegration)
+ [ ] TC-F6-IT-08 (REQ-13, DEF-002): a forbidden status change (Canceled → Processing) is refused and leaves stock alone [expected to fail]
+
+Coupon Validity (CSC411\Tests\Component\Coupon\CouponValidity)
+ [ ] TC-F4-CT-15 (DT-12, BVA-06): a coupon whose end date is today is accepted [RR-05, expected to fail]
+

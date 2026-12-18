@@ -1,0 +1,75 @@
+Cart Products (CSC411\Tests\Component\Cart\CartProducts)
+ [x] TC-F3-CT-01 (REQ-05): line total is price x quantity and the subtotal adds the lines
+ [x] TC-F3-CT-02 (REQ-06): quantity 6 of a product with stock 5 flags the line and the cart as out of stock
+ [x] TC-F3-CT-03 (REQ-06): quantity equal to the stock (5 of 5) is in stock
+ [x] TC-F2-CT-01 (REQ-03): quantity 2 of a minimum-3 product is added but fails the minimum
+ [x] TC-F2-CT-02 (REQ-03): quantity 3 of a minimum-3 product meets the minimum
+ [x] TC-F3-CT-04 (REQ-06): two cart lines of the same product (different option keys) count together against its stock
+ [x] TC-F3-CT-05 (REQ-05): a select option priced "+5.00" adds 5.00 to the unit price and the line total
+ [x] TC-F3-CT-06 (REQ-05): a product that is no longer available is removed from the cart and its totals
+
+Cart White Box (CSC411\Tests\Component\Cart\CartWhiteBox)
+ [x] TC-F3-WB-01 (lines 97-111): a variant takes its fixed option from the variant data and its options from the master product
+ [x] TC-F3-WB-02 (lines 117-147): a radio option with "-" price, points and weight prefixes, and too little option stock
+ [x] TC-F3-WB-03 (lines 150-178): a checkbox option adds every ticked value, with "+" and "-" prefixes, and an out-of-stock value
+ [x] TC-F3-WB-04 (lines 183-198): a textarea option keeps the typed value and does not change price or stock
+ [x] TC-F3-WB-04 (lines 183-198): a file option keeps the typed value and does not change price or stock
+ [x] TC-F3-WB-04 (lines 183-198): a date option keeps the typed value and does not change price or stock
+ [x] TC-F3-WB-04 (lines 183-198): a datetime option keeps the typed value and does not change price or stock
+ [x] TC-F3-WB-04 (lines 183-198): a time option keeps the typed value and does not change price or stock
+ [x] TC-F3-WB-04 (lines 183-198): a text option keeps the typed value and does not change price or stock
+ [x] TC-F3-WB-09 (line 184, all conditions false): an option of an unknown type is ignored
+ [x] TC-F3-WB-10 (line 173, second condition): a ticked checkbox value with 1 left is out of stock for a quantity of 2
+ [x] TC-F3-WB-11 (line 93, empty option field): a cart row stored without an option value still loads the product
+ [x] TC-F3-WB-05 (lines 216-226): a subscription product is priced by its plan (no trial: plan price)
+ [x] TC-F3-WB-05 (lines 216-226): a subscription product is priced by its plan (trial running: trial price)
+ [x] TC-F3-WB-06 (lines 229-243): a quantity discount changes the price (F: fixed price)
+ [x] TC-F3-WB-06 (lines 229-243): a quantity discount changes the price (P: percentage off)
+ [x] TC-F3-WB-06 (lines 229-243): a quantity discount changes the price (S: amount subtracted)
+ [x] TC-F3-WB-07 (lines 256-287): reward points, product points and downloads are attached to the line
+ [x] TC-F3-WB-08 (lines 291-300): an override stored on the cart row replaces the computed values
+
+Coupon Discount (CSC411\Tests\Component\Coupon\CouponDiscount)
+ [x] TC-F4-CT-16 (DT-01, REQ-08): 10 % on a 120.00 eligible product gives 12.00 off
+ [x] TC-F4-CT-17 (DT-14, REQ-08): with an eligible and a non-eligible product, only the eligible one is discounted
+ [x] TC-F4-CT-18 (REQ-08, RR-15): a fixed 20.00 coupon never discounts more than the eligible products cost (15.00)
+ [x] TC-F4-CT-19 (REQ-07/08): a rejected coupon adds no discount line and leaves the total unchanged
+
+Coupon Validity (CSC411\Tests\Component\Coupon\CouponValidity)
+ [x] TC-F4-CT-01 (DT-01, R1): every condition true with every limit set is accepted
+ [x] TC-F4-CT-02 (DT-02, R1): no dates, no minimum, no limits, no restriction, guest is accepted
+ [x] TC-F4-CT-03 (DT-03, R2): a code that does not exist is rejected
+ [x] TC-F4-CT-04 (DT-04, R2): a disabled coupon is rejected, and the lookup asks for enabled coupons only
+ [x] TC-F4-CT-05 (DT-05, R3; BVA-04): a coupon that starts tomorrow is rejected
+ [x] TC-F4-CT-06 (DT-06, R3; BVA-07): a coupon that ended yesterday is rejected
+ [x] TC-F4-CT-07 (DT-07, R4; BVA-01): subtotal 99.99 below the minimum 100.00 is rejected
+ [x] TC-F4-CT-08 (BVA-02): subtotal exactly 100.00 meets the minimum and is accepted
+ [x] TC-F4-CT-20 (BVA-03): subtotal 100.01, one cent above the minimum 100.00, is accepted
+ [x] TC-F4-CT-09 (DT-08, R5): uses per coupon 2, already used twice by others, is rejected
+ [x] TC-F4-CT-10 (DT-09, R6): this customer already used it once (limit 1) is rejected
+ [x] TC-F4-CT-11 (DT-10, R7): a guest cannot use a login-only coupon
+ [x] TC-F4-CT-12 (DT-11, R8): a cart with no eligible product is rejected
+ [x] TC-F4-CT-13 (DT-13, R1): a product in any category the coupon-category lookup returns (here a subcategory) is accepted
+ [x] TC-F4-CT-14 (BVA-05): a coupon that starts today is accepted
+
+Coupon White Box (CSC411\Tests\Component\Coupon\CouponWhiteBox)
+ [x] TC-F4-WB-01 (lines 63-67): a product on the coupon's product list is accepted without any category lookup
+ [x] TC-F4-WB-02 (lines 70-77, SA-08): a product in two eligible categories is listed twice, but the shopper is still discounted once
+
+Validation Helpers (CSC411\Tests\Component\Validation\ValidationHelpers)
+ [x] TC-F7-CT-01 (REQ-09): oc_validate_length(name, 1, 32) – the first-name limits register.php uses – trims and counts characters: TC-F7-BVA-02 length 1 (min)
+ [x] TC-F7-CT-01 (REQ-09): oc_validate_length(name, 1, 32) – the first-name limits register.php uses – trims and counts characters: TC-F7-BVA-05 length 32 (max)
+ [x] TC-F7-CT-01 (REQ-09): oc_validate_length(name, 1, 32) – the first-name limits register.php uses – trims and counts characters: TC-F7-BVA-07 spaces only
+ [x] TC-F7-CT-01 (REQ-09): oc_validate_length(name, 1, 32) – the first-name limits register.php uses – trims and counts characters: TC-F7-BVA-08 32 multibyte letters
+ [x] TC-F7-CT-01 (REQ-09): oc_validate_length(name, 1, 32) – the first-name limits register.php uses – trims and counts characters: TC-F7-BVA-01 length 0
+ [x] TC-F7-CT-01 (REQ-09): oc_validate_length(name, 1, 32) – the first-name limits register.php uses – trims and counts characters: TC-F7-BVA-03 length 2
+ [x] TC-F7-CT-01 (REQ-09): oc_validate_length(name, 1, 32) – the first-name limits register.php uses – trims and counts characters: TC-F7-BVA-04 length 31
+ [x] TC-F7-CT-01 (REQ-09): oc_validate_length(name, 1, 32) – the first-name limits register.php uses – trims and counts characters: TC-F7-BVA-06 length 33
+ [x] TC-F7-CT-02 (REQ-09): leading and trailing spaces are not counted
+ [x] TC-F7-CT-03 (REQ-09): e-mail must be valid and at most 96 characters: TC-F7-BVA-22 length 97
+ [x] TC-F7-CT-03 (REQ-09): e-mail must be valid and at most 96 characters: TC-F7-EP-03 no @
+ [x] TC-F7-CT-03 (REQ-09): e-mail must be valid and at most 96 characters: TC-F7-EP-04 no domain
+ [x] TC-F7-CT-03 (REQ-09): e-mail must be valid and at most 96 characters: TC-F7-EP-05 empty
+ [x] TC-F7-CT-03 (REQ-09): e-mail must be valid and at most 96 characters: TC-F7-BVA-21 length 96 (max)
+ [x] TC-F7-CT-03 (REQ-09): e-mail must be valid and at most 96 characters: TC-F7-EP-01 valid
+

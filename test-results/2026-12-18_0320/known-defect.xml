@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/app/phpunit.xml" tests="2" assertions="6" errors="0" failures="2" skipped="0" time="0.565914">
+    <testsuite name="component" tests="1" assertions="1" errors="0" failures="1" skipped="0" time="0.356153">
+      <testsuite name="CSC411\Tests\Component\Coupon\CouponValidityTest" file="/app/tests/component/Coupon/CouponValidityTest.php" tests="1" assertions="1" errors="0" failures="1" skipped="0" time="0.356153">
+        <testcase name="testEndsTodayIsAccepted" file="/app/tests/component/Coupon/CouponValidityTest.php" line="174" class="CSC411\Tests\Component\Coupon\CouponValidityTest" classname="CSC411.Tests.Component.Coupon.CouponValidityTest" assertions="1" time="0.356153">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">CSC411\Tests\Component\Coupon\CouponValidityTest::testEndsTodayIsAccepted
+RR-05: end date must be inclusive
+Failed asserting that two arrays are not identical.
+
+/app/tests/component/Coupon/CouponTestCase.php:112
+/app/tests/component/Coupon/CouponValidityTest.php:178</failure>
+        </testcase>
+      </testsuite>
+    </testsuite>
+    <testsuite name="integration" tests="1" assertions="5" errors="0" failures="1" skipped="0" time="0.209761">
+      <testsuite name="CSC411\Tests\Integration\CartOrderIntegrationTest" file="/app/tests/integration/CartOrderIntegrationTest.php" tests="1" assertions="5" errors="0" failures="1" skipped="0" time="0.209761">
+        <testcase name="testForbiddenTransitionIsRefused" file="/app/tests/integration/CartOrderIntegrationTest.php" line="61" class="CSC411\Tests\Integration\CartOrderIntegrationTest" classname="CSC411.Tests.Integration.CartOrderIntegrationTest" assertions="5" time="0.209761">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">CSC411\Tests\Integration\CartOrderIntegrationTest::testForbiddenTransitionIsRefused
+DEF-002: a final state must not be left
+Failed asserting that 2 is identical to 7.
+
+/app/tests/integration/CartOrderIntegrationTest.php:70</failure>
+        </testcase>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

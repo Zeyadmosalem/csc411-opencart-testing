@@ -1,0 +1,8 @@
+Coupon Date Window (CSC411\Tests\Tdd\CouponDateWindow)
+ [x] TC-F4-TDD-01: a coupon with no start and no end date is valid on any day
+ [x] TC-F4-TDD-02: a coupon is still valid on its end date, up to the last second of that day (DEF-001)
+ [x] TC-F4-TDD-03: a coupon is not valid the day after its end date
+ [x] TC-F4-TDD-04: a coupon is valid from the first second of its start date
+ [x] TC-F4-TDD-05: a coupon is not valid the day before its start date
+ [x] TC-F4-TDD-06: a date that is not a real Y-m-d calendar date is refused, so days are never compared wrongly
+

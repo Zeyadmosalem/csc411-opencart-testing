@@ -1,0 +1,6 @@
+doubles       PASS  OK (25 tests, 103 assertions)
+component     PASS  OK (63 tests, 146 assertions)
+tdd           PASS  OK (6 tests, 10 assertions)
+integration   PASS  OK (7 tests, 40 assertions)
+known-defect  XFAIL Tests: 2, Assertions: 6, Failures: 2.
+system/acceptance  SKIP  no pytest tests in tests/system or tests/acceptance yet
