@@ -1,6 +1,6 @@
 # State Transition Model – Order Status
 
-**Designer:** Osama Rafat Saad · **Version:** 0.1 draft (10 Dec 2026) · **Basis:** Requirements v1.1, REQ-12 and REQ-13, and RR-08 (the code accepts any status change, so the team defines the valid transitions)
+**Designer:** Osama Rafat Saad · **Version:** 1.0 (18 Dec 2026) · **Basis:** Requirements v1.1, REQ-12 and REQ-13, and RR-08 (the code accepts any status change, so the team defines the valid transitions)
 
 Test case ID format: `TC-F6-ST-<nn>`.
 
@@ -106,3 +106,10 @@ The 5 same-state pairs (for example Pending → Pending) are not tested as chang
 | Valid transitions | 6 of 6 |
 | Invalid transitions | 14 of 14 |
 | Test cases | 24 (1 start, 6 valid, 14 invalid, 3 paths) |
+
+## Changelog
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 0.1 | 10 Dec 2026 | First draft |
+| 1.0 | 18 Dec 2026 | Review fixes: same-state pairs excluded with reason, "Selected paths" rename, Reversed out of scope, diagram link. Open questions in section 7 remain team decisions. |
