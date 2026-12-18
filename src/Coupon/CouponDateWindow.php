@@ -14,6 +14,10 @@ final class CouponDateWindow
     {
         $today = $now->format('Y-m-d');
 
+        if ($dateStart !== self::NO_LIMIT && $today < $dateStart) {
+            return false;
+        }
+
         return !self::isAfter($today, $dateEnd);
     }
 
