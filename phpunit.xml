@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PHPUnit set-up for the CSC411 OpenCart project. Run from the repo root: vendor/bin/phpunit -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         executionOrder="depends,defects"
+         failOnRisky="true"
+         failOnWarning="true"
+         beStrictAboutOutputDuringTests="true">
+    <testsuites>
+        <!-- Checks that the shared test doubles behave like the OpenCart classes they replace. -->
+        <testsuite name="doubles">
+            <directory suffix="Test.php">tests/doubles</directory>
+        </testsuite>
+        <!-- One OpenCart class at a time, every collaborator replaced by a double. No database. -->
+        <testsuite name="component">
+            <directory suffix="Test.php">tests/component</directory>
+        </testsuite>
+        <!-- Real OpenCart classes together against the Docker database (docker compose up first). -->
+        <testsuite name="integration">
+            <directory suffix="Test.php">tests/integration</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <file>sut/upload/catalog/model/marketing/coupon.php</file>
+            <file>sut/upload/system/library/cart/cart.php</file>
+        </include>
+    </source>
+
+    <php>
+        <ini name="date.timezone" value="UTC"/>
+        <ini name="error_reporting" value="-1"/>
+    </php>
+</phpunit>
