@@ -54,3 +54,43 @@ def test_search_sql_text_is_treated_as_text(search_page, keyword):
     assert NO_MATCH in content
     assert "SQL" not in content and "mysqli" not in content.lower() and "Fatal error" not in content
     assert search_page.page.locator("#input-search").input_value() == keyword
+
+
+# ---------------------------------------------------- category-limited search
+# ep-bva.md section 1b (v1.2; REQ-02). Categories: 18 Laptops, 20 Desktops, 25 Components,
+# 28 Monitors (child of 25). (keyword, category id, include subcategories, listed, not listed)
+CATEGORY_CASES = [
+    pytest.param("macbook", 18, False, ["MacBook", "MacBook Air", "MacBook Pro"], [], id="TC-F1-EP-11"),
+    pytest.param("macbook", 20, False, ["MacBook", "MacBook Air"], ["MacBook Pro"], id="TC-F1-EP-12"),
+    pytest.param("iphone", 18, False, [], ["iPhone"], id="TC-F1-EP-13"),
+    pytest.param("csc411", 25, False, [], ["CSC411 Colour Option Shirt"], id="TC-F1-EP-14"),
+    pytest.param("csc411", 25, True, ["CSC411 Colour Option Shirt"], [], id="TC-F1-EP-15"),
+    pytest.param("csc411", 28, False, ["CSC411 Colour Option Shirt"],
+                 ["CSC411 Plain Taxable Item", "CSC411 Limited Stock Widget"], id="TC-F1-EP-16"),
+    pytest.param("csc411", 99999, False, [], ["CSC411 Colour Option Shirt"], id="TC-F1-EP-18"),
+]
+
+
+@pytest.mark.parametrize("keyword,category,subcategories,listed,not_listed", CATEGORY_CASES)
+def test_search_limited_to_category(search_page, keyword, category, subcategories, listed, not_listed):
+    params = {"search": keyword, "category_id": str(category)}
+    if subcategories:
+        params["sub_category"] = "1"
+    search_page.open_route("product/search", **params)
+    names = search_page.product_names()
+    for name in listed:
+        assert name in names, f"{name!r} should be listed, got {names}"
+    for name in not_listed:
+        assert name not in names, f"{name!r} must not be listed, got {names}"
+    if not listed:
+        assert names == []
+        assert NO_MATCH in search_page.page.content()
+
+
+@pytest.mark.parametrize("keyword", [pytest.param("", id="TC-F1-EP-17")])
+def test_search_empty_keyword_with_category_performs_no_search(search_page, keyword):
+    """REQ-02: an empty keyword performs no search, even with a category chosen."""
+    search_page.open_route("product/search", search=keyword, category_id="20")
+    assert search_page.product_names() == []
+    assert search_page.error_alert().count() == 0
+    assert "Fatal error" not in search_page.page.content()
