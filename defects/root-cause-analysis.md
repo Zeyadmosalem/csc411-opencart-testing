@@ -33,7 +33,7 @@ Both Major defects found so far are analysed. The defect register (owner Osama) 
 ($coupon_info['date_end'] == '0000-00-00' || $coupon_info['date_end'] >= date('Y-m-d'))
 ```
 
-**Confirmation and regression** (`scripts/confirm-def-001.sh`, log `test-results/confirmation/DEF-001-confirmation.txt`): with the patch, TC-F4-CT-15 passes. Over HTTP, ATDD-01 (last day) and ATDD-02 (first day) are accepted, ATDD-03 (day after the end) is rejected and ATDD-04 (no dates) is accepted. All 80 PHPUnit tests still pass, and the other coupon rules (future, disabled, used up, login, minimum total) give the same answers as before. The released 4.1.0.4 is unchanged, so the defect stays open in the SUT. The patch is the proposed fix.
+**Confirmation and regression** (`scripts/confirm-def-001.sh`, log `test-results/confirmation/DEF-001-confirmation.txt`): with the patch, TC-F4-CT-15 passes. Over HTTP, ATDD-01 (last day) and ATDD-02 (first day) are accepted, ATDD-03 (day after the end) is rejected and ATDD-04 (no dates) is accepted. All 80 PHPUnit tests still pass (at fc1f40a), and the other coupon rules (future, disabled, used up, login, minimum total) give the same answers as before. The released 4.1.0.4 is unchanged, so the defect stays open in the SUT. The patch is the proposed fix.
 
 ## DEF-002 – the admin can move an order to any status
 
@@ -46,7 +46,7 @@ Both Major defects found so far are analysed. The defect register (owner Osama) 
 
 1. *Why is a forbidden change saved?* The admin order page sends the new status to the catalog API `api/order.addHistory`, which checks only that the **order exists** (`if (!$order_info)`) and then calls the model.
 2. *Why does the model accept it?* `Order::addHistory()` has no list of allowed transitions. It compares the old and new status only against two configurable **status groups**, `config_processing_status` and `config_complete_status`, to decide side effects: take stock, restock, record or remove coupon use. Then it always writes the new status and a history row.
-3. *Why is there no list?* In OpenCart an order status is a free label that shop owners create in the admin (15 statuses exist in the seed, e.g. Refunded, Voided). Allowed transitions were never part of the product; the requirement only listed a "normal flow" (RR-08).
+3. *Why is there no list?* In OpenCart an order status is a free label that shop owners create in the admin (14 statuses in the base install, e.g. Refunded, Voided). Allowed transitions were never part of the product; the requirement only listed a "normal flow" (RR-08).
 4. *Why does it matter?* The side effects follow the groups, not the meaning. Canceled → Processing moves the order back into the processing group, so the stock is **taken again** (5 → 4 in Osama's run). Complete → Pending re-opens a finished order. Reports and stock can be corrupted by one wrong click.
 
 **Root cause:** a missing rule, in both the requirements and the code. There is no state-transition table, and the only checks are status-group membership for side effects. Category: requirement gap (design).

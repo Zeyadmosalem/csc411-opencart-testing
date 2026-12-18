@@ -21,7 +21,13 @@ The team acts as an independent test team. It evaluates OpenCart against numbere
 | `docs/planning/` | SUT documentation, test plan, risk register, requirements, architecture, review findings |
 | `docs/static-analysis/` | Static analysis output and triage |
 | `docs/test-design/` | EP/BVA tables, decision table, state model, test cases, traceability matrix |
+| `src/` | Code written by the team (e.g. `src/Coupon`, the TDD coupon date window) |
+| `scripts/` | Run, reset, coverage and confirmation scripts |
+| `patches/` | Proposed fixes for the SUT as patch files (e.g. DEF-001) |
+| `test-results/` | Logs of full suite runs and confirmation runs |
 | `tests/component/` | Component (unit) tests – PHPUnit |
+| `tests/doubles/` | Test doubles (fakes and stubs) and their self-tests |
+| `tests/tdd/` | TDD tests for the code in `src/` |
 | `tests/integration/` | Integration tests |
 | `tests/system/` | System tests – pytest + Playwright |
 | `tests/acceptance/` | ATDD cases, BDD feature files and steps |

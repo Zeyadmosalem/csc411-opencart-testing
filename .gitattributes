@@ -5,3 +5,6 @@ docker/** text eol=lf
 *.ps1  text eol=crlf
 # Patches for sut/ must keep LF so git apply works on every platform
 *.patch text eol=lf
+
+# Generated coverage HTML: collapse in diffs and language stats
+coverage/**/html/** linguist-generated -diff

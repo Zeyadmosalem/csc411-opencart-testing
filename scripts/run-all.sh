@@ -16,7 +16,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 export MSYS_NO_PATHCONV=1
 
-STAMP=$(date -u +%Y-%m-%d_%H%M)
+STAMP=$(date -u +%Y-%m-%d_%H%M%S)
 OUT=test-results/$STAMP
 mkdir -p "$OUT"
 echo "Logs: $OUT"
@@ -37,7 +37,7 @@ echo "==> 4. System and acceptance tests (pytest)"
 if [ $status -ne 0 ]; then
     echo "system/acceptance  SKIP  a required PHPUnit stage failed" | tee -a "$OUT/summary.txt"
 elif find tests/system tests/acceptance -name 'test_*.py' 2>/dev/null | grep -q .; then
-    PY=$(command -v python3 || command -v python)
+    if python3 -c '' >/dev/null 2>&1; then PY=python3; else PY=python; fi
     if "$PY" -m pytest tests/system tests/acceptance --junitxml="$OUT/system-acceptance.xml" > "$OUT/system-acceptance.txt" 2>&1; then
         echo "system/acceptance  PASS  $(tail -1 "$OUT/system-acceptance.txt")" | tee -a "$OUT/summary.txt"
     else

@@ -61,7 +61,7 @@ final class CouponValidityTest extends CouponTestCase
         self::assertCount(1, $this->f->db->queriesMatching("/FROM `oc_coupon` WHERE `code` = 'DTBASE' AND `status` = '1'/"));
     }
 
-    #[TestDox('TC-F4-CT-05 (DT-05, R3; BVA-04): a coupon that starts tomorrow is rejected')]
+    #[TestDox('TC-F4-CT-05 (DT-05, R3; TC-F4-BVA-04): a coupon that starts tomorrow is rejected')]
     public function testNotStartedIsRejected(): void
     {
         $this->coupon['date_start'] = Rows::day(1);
@@ -69,7 +69,7 @@ final class CouponValidityTest extends CouponTestCase
         $this->assertRejected($this->couponModel()->getCoupon(self::CODE));
     }
 
-    #[TestDox('TC-F4-CT-06 (DT-06, R3; BVA-07): a coupon that ended yesterday is rejected')]
+    #[TestDox('TC-F4-CT-06 (DT-06, R3; TC-F4-BVA-07): a coupon that ended yesterday is rejected')]
     public function testExpiredIsRejected(): void
     {
         $this->coupon['date_end'] = Rows::day(-1);
@@ -77,7 +77,7 @@ final class CouponValidityTest extends CouponTestCase
         $this->assertRejected($this->couponModel()->getCoupon(self::CODE));
     }
 
-    #[TestDox('TC-F4-CT-07 (DT-07, R4; BVA-01): subtotal 99.99 below the minimum 100.00 is rejected')]
+    #[TestDox('TC-F4-CT-07 (DT-07, R4; TC-F4-BVA-01): subtotal 99.99 below the minimum 100.00 is rejected')]
     public function testBelowMinimumTotalIsRejected(): void
     {
         $this->f->cart->clear();
@@ -86,7 +86,7 @@ final class CouponValidityTest extends CouponTestCase
         $this->assertRejected($this->couponModel()->getCoupon(self::CODE));
     }
 
-    #[TestDox('TC-F4-CT-08 (BVA-02): subtotal exactly 100.00 meets the minimum and is accepted')]
+    #[TestDox('TC-F4-CT-08 (TC-F4-BVA-02): subtotal exactly 100.00 meets the minimum and is accepted')]
     public function testExactlyMinimumTotalIsAccepted(): void
     {
         $this->f->cart->clear();
@@ -95,7 +95,7 @@ final class CouponValidityTest extends CouponTestCase
         $this->assertAccepted($this->couponModel()->getCoupon(self::CODE));
     }
 
-    #[TestDox('TC-F4-CT-20 (BVA-03): subtotal 100.01, one cent above the minimum 100.00, is accepted')]
+    #[TestDox('TC-F4-CT-20 (TC-F4-BVA-03): subtotal 100.01, one cent above the minimum 100.00, is accepted')]
     public function testJustAboveMinimumTotalIsAccepted(): void
     {
         $this->f->cart->clear();
@@ -154,7 +154,7 @@ final class CouponValidityTest extends CouponTestCase
         self::assertSame(['catalog/product'], $this->f->load->loadedModels());
     }
 
-    #[TestDox('TC-F4-CT-14 (BVA-05): a coupon that starts today is accepted')]
+    #[TestDox('TC-F4-CT-14 (TC-F4-BVA-05): a coupon that starts today is accepted')]
     public function testStartsTodayIsAccepted(): void
     {
         $this->coupon['date_start'] = Rows::day(0);
@@ -170,7 +170,7 @@ final class CouponValidityTest extends CouponTestCase
      *   vendor/bin/phpunit --group known-defect
      */
     #[Group('known-defect')]
-    #[TestDox('TC-F4-CT-15 (DT-12, BVA-06): a coupon whose end date is today is accepted [RR-05, expected to fail]')]
+    #[TestDox('TC-F4-CT-15 (DT-12, TC-F4-BVA-06): a coupon whose end date is today is accepted [RR-05, expected to fail]')]
     public function testEndsTodayIsAccepted(): void
     {
         $this->coupon['date_end'] = Rows::day(0);

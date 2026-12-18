@@ -52,6 +52,8 @@ The coupon tests use the base coupon and base situation of the decision table (`
 
 Real OpenCart classes working together on the **real Docker database** (start it first: `docker compose up -d --wait`). `IntegrationTestCase` wires the storefront the way `system/framework.php` and `startup/setting.php` do: real `Config` (settings read from `oc_setting`), `Event`, `Factory`, `Loader`, `Cache`, `DB`, `Request`, `Customer`, `Tax`, `Weight` and `Cart`. Only the HTTP session storage is an in-memory `FakeSession`, because it is not one of the modules under test.
 
+Integration test-case IDs (`TC-Fn-IT-nn`) are numbered globally across all files, not per file or per feature, so the numbers are not consecutive within one file.
+
 Every test runs inside a database **transaction that is rolled back** in `tearDown()`, so the seed data (`docker/db/initdb/02-seed.sql`) is identical for every test and nothing has to be reset afterwards. Connection: `CSC411_DB_HOST` (default `127.0.0.1`) and `CSC411_DB_PORT` (default `3307`).
 
 | File | Modules | Requirement | Test-case IDs |

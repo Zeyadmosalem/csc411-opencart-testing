@@ -12,7 +12,7 @@
 $ErrorActionPreference = 'Continue'
 Set-Location (Join-Path $PSScriptRoot '..')
 
-$stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd_HHmm')
+$stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd_HHmmss')
 $out = "test-results/$stamp"
 New-Item -ItemType Directory -Force $out | Out-Null
 Write-Host "Logs: $out"
@@ -21,14 +21,16 @@ $dirty = if ($LASTEXITCODE -ne 0) { ' + uncommitted changes' } else { '' }
 "Run $stamp UTC on $(git rev-parse --abbrev-ref HEAD) at $(git rev-parse --short HEAD)$dirty" | Set-Content "$out/run-info.txt"
 
 Write-Host '==> 1. Docker environment'
-docker compose up -d --build --wait *> "$out/docker.txt"
+cmd /c "docker compose up -d --build --wait > $out/docker.txt 2>&1"
 if ($LASTEXITCODE -ne 0) { Write-Host "Docker environment did not start (see $out/docker.txt)"; exit 1 }
-docker compose --profile tools build tests *>> "$out/docker.txt"
+cmd /c "docker compose --profile tools build tests >> $out/docker.txt 2>&1"
 if ($LASTEXITCODE -ne 0) { Write-Host "tests image did not build (see $out/docker.txt)"; exit 1 }
 
 Write-Host '==> 2. Reset the database'
-& (Join-Path $PSScriptRoot 'reset-db.ps1') *> "$out/reset.txt"
-if (-not $?) { Write-Host "Reset failed (see $out/reset.txt)"; exit 1 }
+$resetLog = & (Join-Path $PSScriptRoot 'reset-db.ps1') *>&1
+$resetOk = $?
+$resetLog | Out-File -Encoding utf8 "$out/reset.txt"
+if (-not $resetOk) { Write-Host "Reset failed (see $out/reset.txt)"; exit 1 }
 
 Write-Host '==> 3. PHPUnit stages'
 docker compose run --rm -T tests bash scripts/phpunit-stages.sh $out
@@ -39,7 +41,7 @@ $pyTests = Get-ChildItem -Path tests/system, tests/acceptance -Recurse -Filter '
 if ($status -ne 0) {
     $line = 'system/acceptance  SKIP  a required PHPUnit stage failed'
 } elseif ($pyTests) {
-    python -m pytest tests/system tests/acceptance "--junitxml=$out/system-acceptance.xml" *> "$out/system-acceptance.txt"
+    cmd /c "python -m pytest tests/system tests/acceptance --junitxml=$out/system-acceptance.xml > $out/system-acceptance.txt 2>&1"
     $last = (Get-Content "$out/system-acceptance.txt" -Tail 1)
     if ($LASTEXITCODE -eq 0) { $line = "system/acceptance  PASS  $last" } else { $line = "system/acceptance  FAIL  $last"; $status = 1 }
 } else {

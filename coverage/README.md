@@ -14,7 +14,7 @@ scripts/coverage.sh initial   # black-box component tests only (group "white-box
 scripts/coverage.sh final     # all component tests, including the white-box gap tests
 ```
 
-Order, as the spec requires: the black-box tables (EP/BVA, decision table) were designed first and automated as component tests; then the initial coverage was measured; then the gaps were read from the report and closed with tests written from the code (group `white-box`); then the final coverage was measured. Each folder holds `html/` (open `html/index.html`), `summary.txt` (the two functions, with the lines and branches never run), `coverage.txt`, `junit.xml` and `phpunit.txt`.
+Initial coverage = black-box tests only (EP/BVA and decision-table component tests, group `white-box` excluded), reproducible with `scripts/coverage.sh initial`. The gaps were read from that report and closed with tests written from the code (group `white-box`); final coverage includes them. Each folder holds `html/` (open `html/index.html`), `summary.txt` (the two functions, with the lines and branches never run), `coverage.txt`, `junit.xml` and `phpunit.txt`.
 
 ## Results
 
@@ -44,7 +44,7 @@ Order, as the spec requires: the black-box tables (EP/BVA, decision table) were 
 ## What is still not covered, and why
 
 - **Paths.** Xdebug lists at most 4 096 paths per function. Both functions have loops over cart lines, options and categories, so the number of paths is far larger and most listed paths are infeasible (e.g. a checkbox option that is also a radio option). The path figure (≈ 0 %) is therefore reported but not used as a target.
-- **Equivalent conditions.** Some conditions cannot be told apart by any test with day-level dates: `strtotime(date_start) < now` and `<= now` give the same result for a DATE column (a mutation test confirmed it survives), so no test can "kill" that difference.
+- **Equivalent conditions.** Some conditions cannot be told apart by any test with day-level dates: `strtotime(date_start) < now` and `<= now` give the same result for a DATE column, so no test can "kill" that difference.
 - **Other functions in the same files** (e.g. `Cart::add()`, `Coupon::addHistory()`) are outside the two white-box targets; they are exercised by the integration tests instead.
 
 ## 100 % coverage does not prove correctness
