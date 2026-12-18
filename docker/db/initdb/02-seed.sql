@@ -41,7 +41,9 @@ VALUES
   -- 1006 and 1007: untaxed prices that make the coupon minimum-total boundaries reachable
   -- (TESTMIN100, TC-F4-BVA-01..03): 1006 = 99.99, 1003 = 100.00, 1003 + 1007 = 100.01
   (1006, 0, 'CSC411-9999',   '', '', '', 100,  7, '', 0, 1,  99.9900, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, NOW(), NOW()),
-  (1007, 0, 'CSC411-CENT',   '', '', '', 100,  7, '', 0, 1,   0.0100, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, NOW(), NOW());
+  (1007, 0, 'CSC411-CENT',   '', '', '', 100,  7, '', 0, 1,   0.0100, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, NOW(), NOW()),
+  -- 1008: required TEXT option with a validation pattern (TC-F2-EP-06, ep-bva.md EP3-V2/I4)
+  (1008, 0, 'CSC411-TEXTOPT', '', '', '', 100, 7, '', 0, 1,  15.0000, 0, 0, @today - INTERVAL 1 DAY, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, NOW(), NOW());
 
 INSERT INTO `oc_product_description`
   (`product_id`, `language_id`, `name`, `description`, `tag`, `meta_title`, `meta_description`, `meta_keyword`)
@@ -53,14 +55,15 @@ VALUES
   (1004, 1, 'CSC411 Sold Out Gadget',      '&lt;p&gt;Nothing left in stock.&lt;/p&gt;',          'csc411,gadget',         'CSC411 Sold Out Gadget',      '', ''),
   (1005, 1, 'CSC411 Disabled Product',     '&lt;p&gt;Disabled; hidden from the shop.&lt;/p&gt;', 'csc411,disabled',       'CSC411 Disabled Product',     '', ''),
   (1006, 1, 'CSC411 Ninety-Nine Item',     '&lt;p&gt;Costs 99.99 (coupon minimum boundary).&lt;/p&gt;', 'csc411,boundary', 'CSC411 Ninety-Nine Item', '', ''),
-  (1007, 1, 'CSC411 One Cent Item',        '&lt;p&gt;Costs 0.01 (coupon minimum boundary).&lt;/p&gt;',  'csc411,boundary', 'CSC411 One Cent Item',    '', '');
+  (1007, 1, 'CSC411 One Cent Item',        '&lt;p&gt;Costs 0.01 (coupon minimum boundary).&lt;/p&gt;',  'csc411,boundary', 'CSC411 One Cent Item',    '', ''),
+  (1008, 1, 'CSC411 Engraved Mug',         '&lt;p&gt;Engraving code required: three capital letters, a dash, four digits (ABC-1234).&lt;/p&gt;', 'csc411,mug', 'CSC411 Engraved Mug', '', '');
 
 INSERT INTO `oc_product_to_store` (`product_id`, `store_id`)
-VALUES (1000, 0), (1001, 0), (1002, 0), (1003, 0), (1004, 0), (1005, 0), (1006, 0), (1007, 0);
+VALUES (1000, 0), (1001, 0), (1002, 0), (1003, 0), (1004, 0), (1005, 0), (1006, 0), (1007, 0), (1008, 0);
 
 -- Category 20 = Desktops, 25 = Components, 28 = Monitors (child of Components)
 INSERT INTO `oc_product_to_category` (`product_id`, `category_id`)
-VALUES (1000, 20), (1001, 20), (1002, 28), (1003, 20), (1004, 20), (1005, 20), (1006, 20), (1007, 20);
+VALUES (1000, 20), (1001, 20), (1002, 28), (1003, 20), (1004, 20), (1005, 20), (1006, 20), (1007, 20), (1008, 20);
 
 -- Product 1002: required option 5 ("Select") with values Red (39) and Blue (40)
 INSERT INTO `oc_product_option` (`product_option_id`, `product_id`, `option_id`, `value`, `required`)
@@ -72,6 +75,15 @@ INSERT INTO `oc_product_option_value`
 VALUES
   (1000, 1000, 1002, 5, 39, 100, 0, 0.0000, '+', 0, '+', 0.00000000, '+'),
   (1001, 1000, 1002, 5, 40, 100, 0, 0.0000, '+', 0, '+', 0.00000000, '+');
+
+-- Product 1008: new text option 1000 ("Engraving code") that must match /^[A-Z]{3}-[0-9]{4}$/ (TC-F2-EP-06).
+-- Own option id, so the sample "Text" option (4) is left untouched.
+INSERT INTO `oc_option` (`option_id`, `type`, `validation`, `sort_order`)
+VALUES (1000, 'text', '/^[A-Z]{3}-[0-9]{4}$/', 20);
+INSERT INTO `oc_option_description` (`option_id`, `language_id`, `name`)
+VALUES (1000, 1, 'Engraving code');
+INSERT INTO `oc_product_option` (`product_option_id`, `product_id`, `option_id`, `value`, `required`)
+VALUES (1001, 1008, 1000, '', 1);
 
 -- ---------------------------------------------------------------------
 -- Customers (REQ-07e/f coupons, REQ-09 duplicate e-mail, REQ-10 lockout)

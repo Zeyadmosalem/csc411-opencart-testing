@@ -58,8 +58,9 @@ All IDs start at 1000 so they never clash with the sample data. Dates are set re
 | 1005 | CSC411 Disabled Product | 30.00 | 100 | 1 | Disabled: must never appear in search (REQ-01) |
 | 1006 | CSC411 Ninety-Nine Item | 99.99 | 100 | 1 | `TESTMIN100` boundary: subtotal 99.99 (TC-F4-BVA-01) |
 | 1007 | CSC411 One Cent Item | 0.01 | 100 | 1 | With 1003: subtotal 100.01 (TC-F4-BVA-03) |
+| 1008 | CSC411 Engraved Mug | 15.00 | 100 | 1 | REQ-04 second sentence (TC-F2-EP-06): required text option 1000 "Engraving code", pattern `/^[A-Z]{3}-[0-9]{4}$/` (e.g. `ABC-1234` valid, `n/a` invalid) |
 
-The other products are untaxed, so expected totals are simple. All have the tag `csc411`, so searching `csc411` returns every enabled one (1000–1004, 1006, 1007).
+The other products are untaxed, so expected totals are simple. All have the tag `csc411`, so searching `csc411` returns every enabled one (1000–1004, 1006–1008).
 
 **Tax depends on the address.** Tax class 9 is charged by **shipping address**, and its rates (VAT 20 % + eco tax 2.00) belong to the UK tax zone. A guest sees product 1003 as $122.00 (the store's default UK address). The seeded shoppers 1000 and 1001 have a Cairo (Egypt) address, so for them the cart shows 100.00 with **no tax**. Use a guest, or add a UK address, when a test needs tax.
 

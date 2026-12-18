@@ -1,7 +1,7 @@
 # CI pipeline for the CSC411 OpenCart testing project.
 # Stages, in order; each needs the previous one, so the pipeline stops at the first failure:
 #   1. static-analysis + test-tooling   PHPStan level 6 (must pass), Python tooling imports
-#   2. phpunit-stage                    component + integration (PHPUnit). OFF until the repo
+#   2. phpunit-stage                    doubles/component/tdd/integration (PHPUnit). OFF until the repo
 #                                       variable ENABLE_PHPUNIT_STAGE is "true"; see ci/README.md
 #   3. system-tests                     OpenCart in Docker Compose + pytest/Playwright (EP/BVA)
 # Acceptance (pytest-bdd) is added when those tests are merged.
@@ -95,45 +95,32 @@ jobs:
         run: |
           python -c "import pytest, pytest_bdd, playwright, requests; print('pytest', pytest.__version__)"
 
-  # Placeholder for Moustafa's PHPUnit component + integration suites. Skipped until the repo
-  # variable ENABLE_PHPUNIT_STAGE is "true" (Settings > Secrets and variables > Actions >
-  # Variables). Switch-on steps are in ci/README.md. When enabled it is a required stage:
-  # if scripts/run-all.sh is missing the job fails loudly instead of passing silently.
+  # PHPUnit stages (doubles -> component -> tdd -> integration, then the report-only known-defect
+  # group). Skipped until the repo variable ENABLE_PHPUNIT_STAGE is "true" (Settings > Secrets and
+  # variables > Actions > Variables); switch-on steps are in ci/README.md. When enabled it is a
+  # required stage. scripts/run-all.sh starts Docker, resets the database and runs the stages in
+  # the "tests" container (PHP 8.2 + Xdebug, composer install inside it); --phpunit-only leaves
+  # the pytest system tests to the system-tests job below.
   phpunit-stage:
-    name: Component + integration (PHPUnit)
+    name: PHPUnit stages (component, tdd, integration)
     if: ${{ vars.ENABLE_PHPUNIT_STAGE == 'true' }}
     needs: [static-analysis, test-tooling]
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      OC_BASE_URL: http://localhost:8080
     steps:
       - name: Check out test repository
         uses: actions/checkout@v4
 
       - name: Check the PHPUnit entry point exists
         run: |
-          if [ ! -f scripts/run-all.sh ]; then
-            echo "::error::ENABLE_PHPUNIT_STAGE is true but scripts/run-all.sh is missing. Merge Moustafa's PRs first (see ci/README.md)."
+          if [ ! -f scripts/run-all.sh ] || [ ! -f scripts/phpunit-stages.sh ]; then
+            echo "::error::ENABLE_PHPUNIT_STAGE is true but scripts/run-all.sh or scripts/phpunit-stages.sh is missing (see ci/README.md)."
             exit 1
           fi
 
-      - name: Set up PHP ${{ env.PHP_VERSION }}
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ env.PHP_VERSION }}
-          tools: composer:v2
-          coverage: none
-
-      - name: Start OpenCart (Docker Compose)
-        timeout-minutes: 15
-        run: docker compose up -d --build --wait --wait-timeout 300
-
-      - name: Reset the database to the baseline
-        run: bash scripts/reset-db.sh
-
-      - name: Run PHPUnit component + integration suites
-        run: bash scripts/run-all.sh
+      - name: Run the PHPUnit stages (Docker up, reset, doubles/component/tdd/integration, known-defect)
+        timeout-minutes: 25
+        run: bash scripts/run-all.sh --phpunit-only
 
       - name: Save Docker logs
         if: always()

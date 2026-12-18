@@ -1,14 +1,15 @@
 # ONE COMMAND for the whole automated functional suite (spec part G), Windows version of
 # scripts/run-all.sh. Run from any folder:
 #
-#   powershell -ExecutionPolicy Bypass -File scripts\run-all.ps1
+#   powershell -ExecutionPolicy Bypass -File scripts\run-all.ps1 [-PhpunitOnly]
 #
 # (-ExecutionPolicy Bypass is needed in Windows PowerShell 5.1, whose default policy blocks
 # local scripts; PowerShell 7 can run .\scripts\run-all.ps1 directly.)
 #
 # Same steps as run-all.sh: Docker up, database reset, PHPUnit stages in the "tests"
 # container (doubles -> component -> tdd -> integration, then known-defect report-only),
-# then pytest system/acceptance tests if there are any. Logs: test-results\<UTC date_time>\.
+# then pytest system/acceptance tests (OC_BASE_URL, default http://localhost:8080). Logs: test-results\<UTC date_time>\.
+param([switch]$PhpunitOnly)
 $ErrorActionPreference = 'Continue'
 Set-Location (Join-Path $PSScriptRoot '..')
 
@@ -38,17 +39,25 @@ $status = $LASTEXITCODE
 
 Write-Host '==> 4. System and acceptance tests (pytest)'
 $pyTests = Get-ChildItem -Path tests/system, tests/acceptance -Recurse -Filter 'test_*.py' -ErrorAction SilentlyContinue
-if ($status -ne 0) {
+$xfails = @()
+if ($PhpunitOnly) {
+    $line = 'system/acceptance  SKIP  -PhpunitOnly'
+} elseif ($status -ne 0) {
     $line = 'system/acceptance  SKIP  a required PHPUnit stage failed'
 } elseif ($pyTests) {
-    cmd /c "python -m pytest tests/system tests/acceptance --junitxml=$out/system-acceptance.xml > $out/system-acceptance.txt 2>&1"
+    if (-not $env:OC_BASE_URL) { $env:OC_BASE_URL = 'http://localhost:8080' }
+    if (-not $env:OC_ADMIN_PASSWORD) { $env:OC_ADMIN_PASSWORD = 'admin123' }
+    cmd /c "python -m pytest tests/system tests/acceptance -o xfail_strict=true -rxs --junitxml=$out/system-acceptance.xml > $out/system-acceptance.txt 2>&1"
+    $pyExit = $LASTEXITCODE
     $last = (Get-Content "$out/system-acceptance.txt" -Tail 1)
-    if ($LASTEXITCODE -eq 0) { $line = "system/acceptance  PASS  $last" } else { $line = "system/acceptance  FAIL  $last"; $status = 1 }
+    if ($pyExit -eq 0) { $line = "system/acceptance  PASS  $last" } else { $line = "system/acceptance  FAIL  $last"; $status = 1 }
+    $xfails = Get-Content "$out/system-acceptance.txt" | Where-Object { $_ -like 'XFAIL *' } | ForEach-Object { '  ' + $_.Substring(0, [Math]::Min(110, $_.Length)) }
 } else {
     $line = 'system/acceptance  SKIP  no pytest tests in tests/system or tests/acceptance yet'
 }
 Write-Host $line
 Add-Content "$out/summary.txt" $line
+if ($xfails) { $xfails | ForEach-Object { Write-Host $_; Add-Content "$out/summary.txt" $_ } }
 
 Write-Host ''
 Write-Host "Summary ($out/summary.txt):"
