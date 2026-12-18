@@ -19,6 +19,8 @@ composer install                                                                
 | `composer test:doubles` | the test doubles' own checks (`tests/doubles/Selftest`) |
 | `composer test:component` | component tests (`tests/component`): one OpenCart class, every collaborator a double, no database |
 | `composer test:integration` | integration tests (`tests/integration`): real classes against the Docker database (start it first, see `docker/README.md`) |
+| `composer test:tdd` | the code written test-first (`tests/tdd`, `src/`) |
+| `scripts/coverage.sh initial` / `final` | white-box coverage with Xdebug (see `coverage/README.md`) |
 | `vendor/bin/phpunit --testdox` | same, listing every test by its test-case ID |
 | `vendor/bin/phpunit --group known-defect` | only the tests that reproduce a logged defect; these fail on purpose and are left out of the normal run |
 
@@ -36,6 +38,14 @@ Test files end in `Test.php`. Put the test-case ID at the start of each test's `
 The coupon tests use the base coupon and base situation of the decision table (`docs/test-design/decision-table.md`, section 4) and make exactly one condition false per rejection test.
 
 **Known defect:** TC-F4-CT-15 (end date = today) fails because the coupon is read as ending at 00:00 on its end date, against the team's decision that the end date is inclusive (RR-05). This is DEF-001. The fix, written test-first (`src/Coupon/CouponDateWindow.php`, `tests/tdd/`), is `patches/DEF-001-coupon-end-date.patch`; `scripts/confirm-def-001.sh` applies it, runs the confirmation and regression tests, and restores the unfixed release (log: `test-results/confirmation/DEF-001-confirmation.txt`).
+
+## White-box gap tests (group `white-box`)
+
+`Cart/CartWhiteBoxTest.php` (TC-F3-WB-01 … 11) and `Coupon/CouponWhiteBoxTest.php` (TC-F4-WB-01, 02) were written **from the code**, after the initial coverage of `Cart::getProducts()` and `Coupon::getCoupon()` showed which lines, branches and paths the black-box tests never ran. They live in the component suite but carry `#[Group('white-box')]`, so `scripts/coverage.sh initial` can leave them out and measure the black-box coverage on its own. Results and the remaining gaps: `coverage/README.md`.
+
+## Test-first code (`tests/tdd`, `src/`)
+
+`CouponDateWindow` (`src/Coupon/`) is the coupon date rule of REQ-07(b) with an inclusive end date, written by TDD in four red-green-refactor cycles (one commit per step, each message quotes the PHPUnit result). Its acceptance cases were written first: `tests/acceptance/features/coupon_dates.feature` (TC-F4-ATDD-01 … 04). Tests: TC-F4-TDD-01 … 06. The same rule fixes DEF-001 through `patches/DEF-001-coupon-end-date.patch`.
 
 ## Integration tests (`tests/integration`)
 

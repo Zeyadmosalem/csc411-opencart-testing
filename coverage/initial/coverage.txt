@@ -1,0 +1,18 @@
+
+
+Code Coverage Report:
+  2026-12-18 03:12:25
+
+ Summary:
+  Classes:  0.00% (0/4)
+  Methods: 11.76% (4/34)
+  Paths:    0.08% (10/12533)
+  Branches:   45.35% (161/355)
+  Lines:   43.78% (162/370)
+
+Opencart\Catalog\Model\Extension\Opencart\Total\Coupon
+  Methods:   0.00% ( 0/ 3)   Paths:   0.00% (  0/4269)   Branches:  40.79% ( 31/ 76)   Lines:  45.57% ( 36/ 79)
+Opencart\Catalog\Model\Marketing\Coupon
+  Methods:  12.50% ( 1/ 8)   Paths:   0.02% (  1/4107)   Branches:  77.19% ( 44/ 57)   Lines:  65.38% ( 34/ 52)
+Opencart\System\Library\Cart\Cart
+  Methods:  15.79% ( 3/19)   Paths:   0.12% (  5/4148)   Branches:  37.91% ( 80/211)   Lines:  40.74% ( 88/216)
