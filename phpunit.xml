@@ -18,6 +18,10 @@
         <testsuite name="component">
             <directory suffix="Test.php">tests/component</directory>
         </testsuite>
+        <!-- Code written test-first (src/), one red-green-refactor cycle per commit. -->
+        <testsuite name="tdd">
+            <directory suffix="Test.php">tests/tdd</directory>
+        </testsuite>
         <!-- Real OpenCart classes together against the Docker database (docker compose up first). -->
         <testsuite name="integration">
             <directory suffix="Test.php">tests/integration</directory>
@@ -38,6 +42,7 @@
             <file>sut/upload/system/helper/validation.php</file>
             <file>sut/upload/catalog/model/marketing/coupon.php</file>
             <file>sut/upload/system/library/cart/cart.php</file>
+            <directory suffix=".php">src</directory>
         </include>
     </source>
 
