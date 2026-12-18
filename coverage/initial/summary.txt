@@ -1,0 +1,14 @@
+Coupon::getCoupon()   (catalog/model/marketing/coupon.php, lines 24-94)
+  statements (lines):  34 of  34 covered  100.0 %
+  branches:            44 of  44 covered  100.0 %
+  paths:                1 of 4096 covered    0.0 %
+  lines never run:    none
+  branches never run: none
+
+Cart::getProducts()   (system/library/cart/cart.php, lines 75-308)
+  statements (lines):  76 of 140 covered   54.3 %
+  branches:            64 of 135 covered   47.4 %
+  paths:                0 of 4096 covered    0.0 %
+  lines never run:    99, 100, 101, 102, 111, 124, 125, 130, 131, 136, 137, 141, 150, 151, 152, 154, 155, 156, 157, 158, 161, 162, 163, 164, 167, 168, 169, 170, 173, 174, 177, 178, 179, 180, 181, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 219, 222, 224, 225, 233, 235, 236, 238, 239, 241, 261, 272, 293, 299
+  branches never run: #101 (lines 93-93), #113 (lines 95-95), #128 (lines 96-96), #139 (lines 99-99), #141 (lines 99-99), #142 (lines 99-100), #147 (lines 101-101), #151 (lines 102-99), #154 (lines 99-99), #155 (lines 99-108), #165 (lines 111-114), #209 (lines 118-118), #255 (lines 124-124), #260 (lines 125-128), #274 (lines 130-130), #279 (lines 131-134), #293 (lines 136-136), #298 (lines 137-140), #317 (lines 141-145), #332 (lines 150-150), #337 (lines 150-150), #341 (lines 150-150), #342 (lines 151-151), #344 (lines 151-151), #345 (lines 152-154), #373 (lines 155-155), #378 (lines 156-155), #383 (lines 157-157), #388 (lines 158-161), #392 (lines 161-161), #397 (lines 162-161), #402 (lines 163-163), #407 (lines 164-167), #411 (lines 167-167), #416 (lines 168-167), #421 (lines 169-169), #426 (lines 170-173), #430 (lines 173-173), #434 (lines 173-173), #438 (lines 173-173), #443 (lines 173-173), #444 (lines 173-173), #445 (lines 174-178), #447 (lines 178-151), #459 (lines 151-151), #460 (lines 151-150), #462 (lines 184-184), #467 (lines 184-184), #471 (lines 184-184), #472 (lines 184-184), #476 (lines 184-184), #477 (lines 184-184), #481 (lines 184-184), #482 (lines 184-184), #486 (lines 184-184), #487 (lines 184-184), #491 (lines 184-184), #492 (lines 186-114), #574 (lines 219-224), #589 (lines 225-230), #619 (lines 233-233), #624 (lines 235-233), #630 (lines 236-236), #635 (lines 238-236), #642 (lines 239-239), #647 (lines 241-246), #696 (lines 261-260), #735 (lines 272-271), #762 (lines 287-287), #785 (lines 293-292), #798 (lines 298-298)
+

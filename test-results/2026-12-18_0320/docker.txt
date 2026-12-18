@@ -1,0 +1,112 @@
+ Image csc411-opencart-web:4.1.0.4 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 597B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.23kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php:8.2-apache-bookworm
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/php:8.2-apache-bookworm@sha256:99b80b577965e736785ac4ee2ee331473a051b106cef2bdffc940c8d43a225fa
+#5 resolve docker.io/library/php:8.2-apache-bookworm@sha256:99b80b577965e736785ac4ee2ee331473a051b106cef2bdffc940c8d43a225fa 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 95B done
+#6 DONE 0.0s
+
+#7 [6/7] COPY php.ini /usr/local/etc/php/conf.d/opencart.ini
+#7 CACHED
+
+#8 [3/7] RUN curl -fsSL -o /tmp/opencart.zip       "https://github.com/opencart/opencart/releases/download/4.1.0.4/opencart-4.1.0.4.zip"  && echo "cdef537f5a0a7e1b4ddbe16f589dd2e80b10150a09bfbe93ce76ef2d5c3218c0  /tmp/opencart.zip" | sha256sum -c -  && unzip -q /tmp/opencart.zip 'upload/*' -d /tmp/opencart  && cp -a /tmp/opencart/upload/. /var/www/html/  && mv /var/www/html/system/storage /var/www/storage  && mv /var/www/html/install /opt/opencart-install  && rm -f /var/www/html/config-dist.php /var/www/html/admin/config-dist.php  && rm -rf /tmp/opencart /tmp/opencart.zip
+#8 CACHED
+
+#9 [2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       libfreetype6-dev libjpeg62-turbo-dev libpng-dev libzip-dev unzip  && docker-php-ext-configure gd --with-freetype --with-jpeg  && docker-php-ext-install -j"$(nproc)" gd zip mysqli  && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/7] COPY config.php /var/www/html/config.php
+#10 CACHED
+
+#11 [5/7] COPY admin-config.php /var/www/html/admin/config.php
+#11 CACHED
+
+#12 [7/7] RUN a2enmod rewrite  && chown -R www-data:www-data /var/www/html /var/www/storage
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:c055d34fcae3a1e25df060c37d255c457e0bf124d82b7239e91ccfe5b79b5fc4 done
+#13 exporting config sha256:94ed58e2c9942e87eb49b2bc44a53e4f00307b03dc7c2ebdf37dbb101360e509 done
+#13 exporting attestation manifest sha256:7479e14d9a4717bee932a919dd1ba85424a4f02d95a545a6b10e2e03333e712d 0.0s done
+#13 exporting manifest list sha256:257742adc011f94d70f48d1cfdab895a0cf491f48a49ab4915448d70b6774bcd 0.0s done
+#13 naming to docker.io/library/csc411-opencart-web:4.1.0.4 done
+#13 unpacking to docker.io/library/csc411-opencart-web:4.1.0.4 done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image csc411-opencart-web:4.1.0.4 Built 
+ Container csc411-opencart-db-1 Running 
+ Container csc411-opencart-web-1 Running 
+ Container csc411-opencart-db-1 Waiting 
+ Container csc411-opencart-db-1 Healthy 
+ Container csc411-opencart-db-1 Waiting 
+ Container csc411-opencart-web-1 Waiting 
+ Container csc411-opencart-db-1 Healthy 
+ Container csc411-opencart-web-1 Healthy 
+ Image csc411-opencart-tests:php8.2 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 608B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 882B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/php:8.2-cli-bookworm
+#3 DONE 0.3s
+
+#4 [internal] load metadata for docker.io/library/composer:2.9
+#4 DONE 0.6s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-0 1/4] FROM docker.io/library/php:8.2-cli-bookworm@sha256:d636017fd3dac7dd213d451f3f354cf400b72741557495d4a2800686f3f64315
+#6 resolve docker.io/library/php:8.2-cli-bookworm@sha256:d636017fd3dac7dd213d451f3f354cf400b72741557495d4a2800686f3f64315 0.0s done
+#6 DONE 0.0s
+
+#7 FROM docker.io/library/composer:2.9@sha256:b09bccd91a78fe8a9ab4b33d707b862e8fe54fec17782e32683ad2a69c46867d
+#7 resolve docker.io/library/composer:2.9@sha256:b09bccd91a78fe8a9ab4b33d707b862e8fe54fec17782e32683ad2a69c46867d 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-0 2/4] RUN apt-get update  && apt-get install -y --no-install-recommends git unzip  && docker-php-ext-install -j"$(nproc)" mysqli  && pecl install xdebug-3.4.2  && docker-php-ext-enable xdebug  && rm -rf /var/lib/apt/lists/* /tmp/pear
+#8 CACHED
+
+#9 [stage-0 3/4] COPY --from=composer:2.9 /usr/bin/composer /usr/bin/composer
+#9 CACHED
+
+#10 [stage-0 4/4] WORKDIR /app
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:a1e323f06c955d847455a7a0c964055b1157ae4e55268ba8c0f07962f1513a4a done
+#11 exporting config sha256:c7b16e7227340178d17192b5f5d16b3e7d469a5f8254177922cc5cf5143ed294 done
+#11 exporting attestation manifest sha256:1aadd65c13461e3f5b93f3e495ff557806dcda729f95e27ca9ba38970f8791c6 0.0s done
+#11 exporting manifest list sha256:a2babbe56842a3c38dab17b1d1038a34704143fb78d83192694969d171b314ff 0.0s done
+#11 naming to docker.io/library/csc411-opencart-tests:php8.2 done
+#11 unpacking to docker.io/library/csc411-opencart-tests:php8.2 done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image csc411-opencart-tests:php8.2 Built 

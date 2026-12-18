@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/app/phpunit.xml" tests="6" assertions="10" errors="0" failures="0" skipped="0" time="0.362136">
+    <testsuite name="tdd" tests="6" assertions="10" errors="0" failures="0" skipped="0" time="0.362136">
+      <testsuite name="CSC411\Tests\Tdd\CouponDateWindowTest" file="/app/tests/tdd/CouponDateWindowTest.php" tests="6" assertions="10" errors="0" failures="0" skipped="0" time="0.362136">
+        <testcase name="testNoDatesIsAlwaysValid" file="/app/tests/tdd/CouponDateWindowTest.php" line="23" class="CSC411\Tests\Tdd\CouponDateWindowTest" classname="CSC411.Tests.Tdd.CouponDateWindowTest" assertions="1" time="0.336286"/>
+        <testcase name="testNotValidBeforeItsStartDate" file="/app/tests/tdd/CouponDateWindowTest.php" line="50" class="CSC411\Tests\Tdd\CouponDateWindowTest" classname="CSC411.Tests.Tdd.CouponDateWindowTest" assertions="1" time="0.010351"/>
+        <testcase name="testNotValidAfterItsEndDate" file="/app/tests/tdd/CouponDateWindowTest.php" line="38" class="CSC411\Tests\Tdd\CouponDateWindowTest" classname="CSC411.Tests.Tdd.CouponDateWindowTest" assertions="1" time="0.000233"/>
+        <testcase name="testMalformedDateIsRefused" file="/app/tests/tdd/CouponDateWindowTest.php" line="56" class="CSC411\Tests\Tdd\CouponDateWindowTest" classname="CSC411.Tests.Tdd.CouponDateWindowTest" assertions="4" time="0.014907"/>
+        <testcase name="testValidOnItsEndDate" file="/app/tests/tdd/CouponDateWindowTest.php" line="31" class="CSC411\Tests\Tdd\CouponDateWindowTest" classname="CSC411.Tests.Tdd.CouponDateWindowTest" assertions="2" time="0.000198"/>
+        <testcase name="testValidFromItsStartDate" file="/app/tests/tdd/CouponDateWindowTest.php" line="44" class="CSC411\Tests\Tdd\CouponDateWindowTest" classname="CSC411.Tests.Tdd.CouponDateWindowTest" assertions="1" time="0.000161"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

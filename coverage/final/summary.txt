@@ -1,0 +1,14 @@
+Coupon::getCoupon()   (catalog/model/marketing/coupon.php, lines 24-94)
+  statements (lines):  34 of  34 covered  100.0 %
+  branches:            44 of  44 covered  100.0 %
+  paths:                1 of 4096 covered    0.0 %
+  lines never run:    none
+  branches never run: none
+
+Cart::getProducts()   (system/library/cart/cart.php, lines 75-308)
+  statements (lines): 140 of 140 covered  100.0 %
+  branches:           135 of 135 covered  100.0 %
+  paths:                0 of 4096 covered    0.0 %
+  lines never run:    none
+  branches never run: none
+

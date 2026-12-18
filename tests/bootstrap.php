@@ -42,3 +42,5 @@ $autoloader->register('Opencart\Catalog', DIR_CATALOG);
 $autoloader->register('Opencart\Admin', $upload . 'admin/');
 $autoloader->register('Opencart\Extension', DIR_EXTENSION);
 $autoloader->register('Opencart\System', DIR_SYSTEM);
+// Bundled "opencart" extension (order totals such as the coupon), as catalog/controller/startup/extension.php does.
+$autoloader->register('Opencart\Catalog\Model\Extension\Opencart', DIR_EXTENSION . 'opencart/catalog/model/');

@@ -1,0 +1,33 @@
+Doubles Drive Real Open Cart (CSC411\Tests\Doubles\Selftest\DoublesDriveRealOpenCart)
+ [x] Real coupon model runs on the doubles
+ [x] Real coupon model sees the fake customer
+ [x] Real cart reads its lines from fake db
+
+Fake Cart (CSC411\Tests\Doubles\Selftest\FakeCart)
+ [x] Totals use the same arithmetic as the real cart
+ [x] Lines have every key the real get products returns
+ [x] Stock minimum shipping and download flags
+ [x] Add update remove clear
+
+Fake Collaborators (CSC411\Tests\Doubles\Selftest\FakeCollaborators)
+ [x] Guest and logged in customer
+ [x] Logged in needs a positive id
+ [x] Login only with accepted credentials
+ [x] Loader puts the provided model under open carts registry key
+ [x] Loader fails loudly for a model the test did not provide
+ [x] Stub model answers and records
+ [x] Loader stores provided strings in the language with prefix
+ [x] Session keeps data
+ [x] Fixture wires every double into a real registry
+
+Fake Db (CSC411\Tests\Doubles\Selftest\FakeDb)
+ [x] Select result has the mysqli adaptor shape
+ [x] Unmatched select is an empty table
+ [x] Unmatched count returns zero like mysql
+ [x] Table rule matches only the exact from table
+ [x] Last registered rule wins
+ [x] Closure rule receives sql and match groups
+ [x] Writes return true and are logged
+ [x] Escape matches mysqli real escape string
+ [x] Invalid regex is rejected at set up
+
