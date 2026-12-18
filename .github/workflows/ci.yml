@@ -130,7 +130,7 @@ jobs:
         run: docker compose up -d --build --wait --wait-timeout 300
 
       - name: Reset the database to the baseline
-        run: scripts/reset-db.sh
+        run: bash scripts/reset-db.sh
 
       - name: Run PHPUnit component + integration suites
         run: bash scripts/run-all.sh
@@ -185,7 +185,7 @@ jobs:
         run: docker compose up -d --build --wait --wait-timeout 300
 
       - name: Reset the database to the baseline
-        run: scripts/reset-db.sh
+        run: bash scripts/reset-db.sh
 
       # xfail_strict=true: an xfail that unexpectedly passes fails the run, and the
       # tests/system/conftest.py summary prints how many were xfailed. Nothing is hidden.
