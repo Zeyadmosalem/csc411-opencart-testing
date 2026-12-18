@@ -1,6 +1,6 @@
 # Decision Table – Coupon Validity
 
-**Designer:** Osama Rafat Saad · **Version:** 1.0 (18 Dec 2026) · **Basis:** Requirements v1.1, REQ-07 and REQ-08 (black-box: expected results come from the requirements, not from the code)
+**Designer:** Osama Rafat Saad · **Version:** 1.2 (19 Dec 2026) · **Basis:** Requirements v1.1, REQ-07 and REQ-08 (black-box: expected results come from the requirements, not from the code)
 
 Test case ID format: `TC-F4-DT-<nn>`. Every row in section 5 becomes one parameterized automated case.
 
@@ -72,8 +72,9 @@ Mapping of each DT case to the seeded coupon and cart used in the run. Source: `
 | TC-F4-DT-12 | End date = today | – | Accepted (end date inclusive); run result: rejected (DEF-001) |
 | TC-F4-DT-13 | TESTCATEGORY | 25.00 (Colour Option Shirt, Red) | 2.50 (10 % of 25.00) |
 | TC-F4-DT-14 | TESTPRODUCT | Eligible Plain item + non-eligible Widget | 10.00 (eligible item only), not 15.00 |
+| TC-F4-DT-20 | TESTONCEPERCUST (**guest**) | Product 1003 x 1, sub-total 100.00 | 10.00 (10 % of 100.00); accepted, a guest has no uses (test lead decision D2, 19 Dec 2026) |
 
-Run results on the test-catalogue branch: TC-F4-DT-01 to 11 and 13 to 14 pass; TC-F4-DT-12 fails (DEF-001).
+Run results on the test-catalogue branch: TC-F4-DT-01 to 11 and 13 to 14 pass; TC-F4-DT-12 fails (DEF-001). TC-F4-DT-20 is automated (`tests/system/test_dt_guest_coupon.py`) and passes on the run of 19 Dec 2026 (see section 6).
 
 ## 5. Test cases
 
@@ -95,6 +96,7 @@ Each case uses the seeded coupon and cart listed in section 4; the change column
 | TC-F4-DT-12 | R1 | End date = **today** | Accepted (discount: see section 4) | End date is inclusive (equivalent to TC-F4-BVA-06). Run result: fails, DEF-001 (see RR-05) |
 | TC-F4-DT-13 | R1 | Restriction = category only (TESTCATEGORY); cart = Colour Option Shirt, Red (25.00) | Accepted; discount 2.50 | Subcategories count (REQ-07g) |
 | TC-F4-DT-14 | R1 | TESTPRODUCT; cart = eligible Plain item + non-eligible Widget | Accepted; discount 10.00 (eligible item only), not 15.00 | One eligible product is enough; only it is discounted (REQ-08) |
+| TC-F4-DT-20 | R1 | **Guest** shopper on a per-customer coupon: TESTONCEPERCUST (1 use per customer, login not required, customer 1000 has used it once); cart = product 1003 x 1 (100.00) | Accepted; discount 10.00 (10 % of 100.00) | C5 is true for a guest: REQ-07(e) counts the uses of "the customer" and a guest has no account, so no uses. Decision D2 of the test lead, 19 Dec 2026. Actual result of the run of 19 Dec 2026 equals this oracle |
 
 Cases marked "equivalent to" are executed once and traced to both IDs.
 
@@ -103,7 +105,7 @@ Cases marked "equivalent to" are executed once and traced to both IDs.
 | Item | Detail | Action |
 | --- | --- | --- |
 | RR-05 | The code stops the coupon at 00:00 at the start of its end date | If TC-F4-DT-12 fails when run, log a defect with evidence |
-| Guest and "Uses Per Customer" | REQ-07(e) does not say what happens when a **guest** uses a coupon that has a customer limit but does not require login | Ask the test lead; add a case once decided |
+| Guest and "Uses Per Customer" | REQ-07(e) does not say what happens when a **guest** uses a coupon that has a customer limit but does not require login | **Decided by the test lead on 19 Dec 2026 (D2):** the per-customer limit does not apply to a guest (a guest has no uses), so the coupon is accepted. Case TC-F4-DT-20 added and automated. Actual behaviour of OpenCart 4.1.0.4 (run of 19 Dec 2026, own Docker stack): accepted, discount -10.00 on a sub-total of 100.00, so the shop matches the decision. Not a defect. Observation: because a guest cannot be identified, the limit "1 use per customer" cannot stop a guest from using the code again; a shop that needs the limit must set "Customer Login" (TESTLOGIN, TC-F4-DT-10). Residual risk accepted with D2 |
 
 ## Coverage summary
 
@@ -111,7 +113,7 @@ Cases marked "equivalent to" are executed once and traced to both IDs.
 | --- | --- |
 | Collapsed rules | 8 of 8 |
 | Conditions tested as the only false condition | 7 of 7 |
-| Test cases | 14 (5 accepted, 9 rejected) |
+| Test cases | 15 (6 accepted, 9 rejected); TC-F4-DT-15 to 19 (REQ-08 amounts) are in the catalogue only |
 
 ## Changelog
 
@@ -120,6 +122,7 @@ Cases marked "equivalent to" are executed once and traced to both IDs.
 | 0.1 | 10 Dec 2026 | First draft: conditions, collapsed table, test cases, invented test data |
 | 1.0 | 18 Dec 2026 | Section 4 replaced by a mapping of each DT case to the seeded coupon and cart from the test catalogue run; image link added; "same check" wording changed to "equivalent to"; open guest / "Uses Per Customer" question left open |
 | 1.1 | 18 Dec 2026 | Section 5 aligned with section 4 (seeded coupons, carts and discounts from the run) |
+| 1.2 | 19 Dec 2026 | Test lead decision D2 (19 Dec 2026): guest on a per-customer coupon is accepted; TC-F4-DT-20 added to sections 4 and 5, automated and run, open question in section 6 closed |
 
 ## Appendix – Full decision table (128 rules)
 

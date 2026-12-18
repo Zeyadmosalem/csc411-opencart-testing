@@ -1,6 +1,6 @@
 # Defect Register
 
-**Owner:** Osama Rafat Saad · **Version:** 1.0 (18 Dec 2026) · **SUT:** OpenCart 4.1.0.4 (Docker test environment, PR #6)
+**Owner:** Osama Rafat Saad · **Version:** 1.1 (19 Dec 2026) · **SUT:** OpenCart 4.1.0.4 (Docker test environment, PR #6)
 
 Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: High / Medium / Low. Status: New, Confirmed, Fixed, Closed, Accepted risk. Evidence comes from our own runs only (manual runs, or automated tests run by our CI). Severity scale: Critical = data loss, security breach or the feature unusable for most users; Major = a requirement broken for normal users, with a workaround or limited reach; Minor = a requirement broken only through an unusual path or with a small effect; Trivial = cosmetic.
 
@@ -10,6 +10,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 | --- | --- | --- |
 | 0.1 draft | 17 Dec 2026 | DEF-001 and DEF-002 registered with manual evidence |
 | 0.1 addendum | 18 Dec 2026 | DEF-001 confirmation and regression on the patched build recorded |
+| 1.1 | 19 Dec 2026 | Test lead decisions of 19 Dec 2026 recorded (section 4): DEF-002 status Confirmed -> Accepted risk (D1), severity and priority kept; stock on re-open (D3) and Complete -> Canceled (D4) decided; guest coupon per customer (D2) decided and tested (TC-F4-DT-20, accepted, no defect) |
 | 1.0 | 18 Dec 2026 | DEF-003 added (found by TC-F2-EP-05, CI run 50365841970); SA-04 and SA-05 recorded as verified false positives; DEF-001 cart note reconciled (both runs and products stated); team decisions listed in section 4; SA-09 candidate updated with the TC-F3-BVA-01 result |
 
 ## 1. Register
@@ -17,7 +18,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 | ID | Title | Requirement | Test case | Severity | Priority | Status | Found by | Date | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DEF-001 | Coupon is rejected on its end date | REQ-07(b) (SA-07, RR-05) | TC-F4-DT-12; TC-F4-BVA-06 (automated, Fail (expected)); TC-F4-CT-15 (pending #8) | Major | High | Confirmed | Osama | 17 Dec 2026 | [DEF-001-endstoday-rejected.png](evidence/DEF-001-endstoday-rejected.png); automated: `tests/system/test_epbva_coupon_dates.py` TC-F4-BVA-06, CI run 50365841970 |
-| DEF-002 | The admin can move an order to any status; all 14 invalid transitions are accepted | REQ-13 (RR-08) | TC-F6-ST-07 to 20 | Major | Medium | Confirmed | Osama | 17 Dec 2026 | [history page 1](evidence/DEF-002-order1-history-page1.png), [page 2](evidence/DEF-002-order1-history-page2.png), [page 3](evidence/DEF-002-order1-history-page3.png), [Complete to Shipped](evidence/DEF-002-complete-to-shipped-accepted.png) |
+| DEF-002 | The admin can move an order to any status; all 14 invalid transitions are accepted | REQ-13 (RR-08) | TC-F6-ST-07 to 20 | Major | Medium | Accepted risk (decided by the test lead, 19 Dec 2026, D1) | Osama | 17 Dec 2026 | [history page 1](evidence/DEF-002-order1-history-page1.png), [page 2](evidence/DEF-002-order1-history-page2.png), [page 3](evidence/DEF-002-order1-history-page3.png), [Complete to Shipped](evidence/DEF-002-complete-to-shipped-accepted.png) |
 | DEF-003 | Add to cart accepts an option value that does not belong to the product | REQ-04 (exploratory case, finding F2-EP-05) | TC-F2-EP-05 (automated, Fail (expected)) | Minor | Medium | New (reproduced by automated test; manual reproduction open) | Zeyad (automated test) | 18 Dec 2026 | `tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05]` (strict xfail), GitHub Actions run 50365841970; draft: `docs/test-design/pending-defects-sa04-sa05.md` |
 
 ## 2. Defect details
@@ -88,14 +89,16 @@ So 100.00 is the Plain Taxable Item cart and 101.00 is the iPhone cart; -10.00 a
 | TC-F6-ST-18 | Canceled > Processing | accepted, stock 5 > 4 |
 | TC-F6-ST-19 | Canceled > Shipped | accepted, stock 5 > 4 |
 | TC-F6-ST-20 | Canceled > Complete | accepted, stock 5 > 4 |
-| TC-F6-ST-16 | Complete > Canceled | accepted, stock 4 > 5 (open question: refunds may make this valid) |
+| TC-F6-ST-16 | Complete > Canceled | accepted, stock 4 > 5 (invalid by decision D4; the code accepts it) |
 | TC-F6-ST-17 | Canceled > Pending | accepted, stock 5 > 4 |
 
 **Stock check (product 1000, stock 5 before the order):** 4 after the order; 5 after Pending > Canceled (TC-F6-ST-04); 4 after Canceled > Processing; 5 after Processing > Canceled (TC-F6-ST-05); 4 after Canceled > Shipped; 5 after Shipped > Canceled (TC-F6-ST-06); 4 after Canceled > Complete; 5 after Complete > Canceled; 4 after Canceled > Pending. The valid cancellations restore the stock as required; re-opening a canceled order takes it again.
 
+**Status: Accepted risk** (decided by the test lead on 19 Dec 2026, D1). Rationale: standard OpenCart design, admin-only action, no customer-facing exploit. Residual risk: an administrator can put an order in an illogical state, and the stock moves with it (see the stock check above). The defect is documented, not fixed; revisit if the shop ever exposes status changes to non-admins. Severity (Major) and priority (Medium) are kept as recorded.
+
 **Severity reasoning:** Major. A staff member can put a completed or shipped order back to Pending, or re-open a canceled order, and the stock changes with it. No data is lost and it needs admin rights, so not Critical. Medium priority because the team may decide it is accepted behaviour (RR-08).
 
-**Notes:** The seven valid transitions (TC-F6-ST-01 to 06 and the path TC-F6-ST-21) all passed. TC-F6-ST-16 depends on the open question to Zeyad (Complete > Canceled for refunds). The coupon use count was not checked in this run.
+**Notes:** The seven valid transitions (TC-F6-ST-01 to 06 and the path TC-F6-ST-21) all passed. TC-F6-ST-16 (Complete > Canceled) stays invalid by decision D4 of 19 Dec 2026; that the shop accepts it is covered by this defect. The coupon use count was not checked in this run.
 
 ### DEF-003 - Add to cart accepts an option value that does not belong to the product
 
@@ -133,14 +136,14 @@ So 100.00 is the Plain Taxable Item cart and 101.00 is the iPhone cart; -10.00 a
 
 Candidates move to the register only after a run of ours produces evidence.
 
-## 4. Team decisions (open, not taken here)
+## 4. Team decisions
 
 | Decision | Question | Related |
 | --- | --- | --- |
-| DEF-002 accepted risk? | Is "the admin can set any status" accepted behaviour, or must the 14 invalid transitions be blocked? Left open: the register keeps DEF-002 as Confirmed, Major, priority Medium (RR-08) | DEF-002, TC-F6-ST-07 to 20 |
-| Complete to Canceled | Should a completed order be cancellable (refunds)? If yes, TC-F6-ST-16 is valid and leaves DEF-002 | TC-F6-ST-16 |
-| Stock on cancel and re-open | Should re-opening a canceled order take the stock again? | DEF-002; listed as open in register 0.1 |
-| Guest coupon per customer | How should "uses per customer" apply to a guest? | listed as open in register 0.1; no test case yet |
+| D1. DEF-002 accepted risk | **Decided by the test lead, 19 Dec 2026: accepted risk.** Rationale: standard OpenCart design, admin-only action, no customer-facing exploit; residual risk documented; revisit if the shop ever exposes status changes to non-admins. Status Accepted risk, severity kept as recorded | DEF-002, TC-F6-ST-07 to 20 |
+| D4. Complete to Canceled | **Decided by the test lead, 19 Dec 2026: stays invalid** per REQ-13 (Canceled only from Pending, Processing, Shipped). That OpenCart allows it is covered by DEF-002 (accepted risk). TC-F6-ST-16 expects "rejected" | TC-F6-ST-16 |
+| D3. Stock on cancel and re-open | **Decided by the test lead, 19 Dec 2026: expected behaviour = the stock is subtracted again** when an order returns from Canceled to a processing status. The DEF-002 evidence (5 to 4) shows OpenCart does this, consistent with the decision | DEF-002; TC-F6-ST-17 to 20 |
+| D2. Guest coupon per customer | **Decided by the test lead, 19 Dec 2026:** the per-customer limit does not apply to a guest (a guest has no uses); accepted. Case TC-F4-DT-20 run on 19 Dec 2026 (own Docker stack): the shop accepted the coupon and applied -10.00 on a sub-total of 100.00, so it matches the decision. **No defect.** Observation: a guest can reuse a "1 use per customer" coupon without limit; the shop only enforces it with "Customer Login" | TC-F4-DT-20, REQ-07(e) |
 | DEF-003 severity | Minor (proposed here) or Major | DEF-003 |
 | EX-05, EX-07 | Is `%` listing the whole catalogue, and add-to-cart with quantity 0 or `abc` answering "Success" while adding nothing, a defect or accepted? | EX-05, EX-07 (`docs/exploratory/exploratory-session-01.md`) |
 | SA-04, SA-05 hardening | Add `JSON_THROW_ON_ERROR` as a cheap hardening change, or leave as is (not test-visible)? | section 3 |

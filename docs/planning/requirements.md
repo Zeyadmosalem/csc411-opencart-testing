@@ -1,6 +1,6 @@
 # Numbered Requirements – OpenCart 4.1.0.4
 
-**Owner:** Zeyad Mohamed Salem · **Status:** v1.1 (checked against source code, 6 Dec 2026)
+**Owner:** Zeyad Mohamed Salem · **Status:** v1.2 (decision notes of the test lead added 19 Dec 2026; the rules are unchanged from v1.1, checked against source code on 6 Dec 2026)
 
 v1.0 was the version first submitted in the SUT document; the SUT document (`CSC411_SUT_Documentation_OpenCart.pdf`) now carries v1.1. v1.1 keeps the same IDs and makes each rule precise after reading the 4.1.0.4 source and the default settings in `install/opencart-en-gb.sql`. Changes are listed at the end and are also logged as review findings in `docs/static-analysis/requirements-review.md`.
 
@@ -58,3 +58,10 @@ Default settings assumed (fresh install, sample data): `config_product_search = 
 | REQ-10 | Lockout period = 1 hour after last failure | v1.0 said "a set period" (untestable) |
 | REQ-12 | Stock is reduced at Pending; cart emptied; coupon use recorded | Precision |
 | REQ-13 | Allowed transitions defined by the team; restock on cancel | Code allows any transition; see RR-08 |
+
+v1.2 (19 Dec 2026) adds clarifying notes only; no rule of v1.1 is changed. Decided by the test lead on 19 Dec 2026:
+
+| ID | Clarification | Reason |
+| --- | --- | --- |
+| REQ-07(e) | A guest has no customer account and so no uses: the per-customer limit does not apply to a guest (decision D2). Case TC-F4-DT-20 | The wording "the customer's uses" did not say what a guest is |
+| REQ-13 | **Stock on re-opening:** when an order moves from Canceled back into the processing group, the stock of its products is subtracted again (decision D3), otherwise the stock would be wrong. **Complete to Canceled stays invalid** (decision D4): Canceled is reachable only from Pending, Processing or Shipped. That OpenCart accepts every change is DEF-002, an **accepted risk** (decision D1: standard OpenCart design, admin-only action, no customer-facing exploit; revisit if status changes are ever exposed to non-admins) | Questions left open in `defects/defect-register.md` v1.0 section 4 |
