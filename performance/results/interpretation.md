@@ -27,8 +27,8 @@ Every page met its p95 limit in every one of the 9 runs; no criterion missed. Pe
 - Response times stay far below the limits: the worst p95 is about 23 % of its limit at 1 user, 14 % at 10 users and 20 % at 30 users. The limits were deliberately loose for a laptop, so the margin says the storefront is not near saturation at 30 users on this set-up; it does not say where saturation starts, because higher loads were not tested.
 - p95 grows from about 130-230 ms at 1 user to about 200-280 ms at 10 users and 430-710 ms at 30 users, so load costs time but not steeply. Run-to-run spread is largest at 30 users (up to 224 ms on Category), still small against the limits.
 - Throughput tracks the think-time model (about 0.9 req/s per user at 1 user; 24 req/s at 30 users, about 0.8 per user), so the system was not queueing.
-- No HTTP error or failed assertion occurred in about 20,000 requests across the 9 runs. The response assertions check page content (for example the cart shows the product and checkout is not redirected to the cart), so zero errors also means the checkout page loaded with a non-empty cart throughout.
-- The first run of each level was not systematically slower than later ones, so cold caches did not distort the results visibly.
+- No HTTP error or failed assertion occurred in about 30,000 requests (steady period) across the 9 runs. The response assertions check page content (for example the cart shows the product and checkout is not redirected to the cart), so zero errors also means the checkout page loaded with a non-empty cart throughout.
+- At 30 users the first run was the slowest on every page (for example Home p95 583, 494, 433 ms in runs 1 to 3), which may point to warm-up effects or to other load on the laptop; it was not seen at 1 or 10 users. The cause was not investigated.
 
 ## Limits of this evidence
 
