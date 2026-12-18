@@ -1,7 +1,13 @@
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-LABELS = ["Search", "Product page", "Add to cart", "Cart page"]
+# The six page loads of test-plan.md section 3.1 (measured separately) and the
+# add-to-cart request that puts one product in each user's cart once, so that
+# the cart and checkout pages have something to show. Add to cart is a set-up
+# step: it counts towards the overall error rate and throughput only.
+PAGES = ["Home", "Category", "Product", "Search", "Cart", "Checkout"]
+SETUP = "Add to cart (set-up)"
+LABELS = PAGES + [SETUP]
 
 
 def _argument(name, value):
@@ -53,45 +59,53 @@ def _sampler(label, method, path, arguments, assertion):
 
 def build_plan():
     language = "${__P(language,en-gb)}"
-    samplers = [
-        _sampler(
-            LABELS[0],
-            "GET",
-            "/index.php",
-            [
-                ("route", "product/search"),
-                ("language", language),
-                ("search", "${__P(search_term,iphone)}"),
-            ],
-            _contains("Result lists product", "${__P(product_name,iPhone)}"),
-        ),
-        _sampler(
-            LABELS[1],
-            "GET",
-            "/index.php",
-            [
-                ("route", "product/product"),
-                ("language", language),
-                ("product_id", "${__P(product_id,40)}"),
-            ],
-            _contains("Page shows product", "${__P(product_name,iPhone)}"),
-        ),
-        _sampler(
-            LABELS[2],
-            "POST",
-            "/index.php?route=${__P(cart_add_route,checkout/cart.add)}&language="
-            "${__P(language,en-gb)}",
-            [("product_id", "${__P(product_id,40)}"), ("quantity", "1")],
-            _contains("Response reports success", "success"),
-        ),
-        _sampler(
-            LABELS[3],
-            "GET",
-            "/index.php",
-            [("route", "checkout/cart"), ("language", language)],
-            _contains("Cart lists product", "${__P(product_name,iPhone)}"),
-        ),
-    ]
+    home = _sampler(
+        "Home", "GET", "/index.php",
+        [("route", "common/home"), ("language", language)],
+        _contains("Home page shows featured products", "Featured"),
+    )
+    category = _sampler(
+        "Category", "GET", "/index.php",
+        [("route", "product/category"), ("language", language),
+         ("path", "${__P(category_path,20)}")],
+        _contains("Category page shows its heading", "${__P(category_name,Desktops)}"),
+    )
+    product = _sampler(
+        "Product", "GET", "/index.php",
+        [("route", "product/product"), ("language", language),
+         ("product_id", "${__P(product_id,40)}")],
+        _contains("Page shows product", "${__P(product_name,iPhone)}"),
+    )
+    search = _sampler(
+        "Search", "GET", "/index.php",
+        [("route", "product/search"), ("language", language),
+         ("search", "${__P(search_term,iphone)}")],
+        _contains("Result lists product", "${__P(product_name,iPhone)}"),
+    )
+    add = _sampler(
+        SETUP, "POST",
+        "/index.php?route=${__P(cart_add_route,checkout/cart.add)}&language="
+        "${__P(language,en-gb)}",
+        [("product_id", "${__P(product_id,40)}"), ("quantity", "1")],
+        _contains("Response reports success", "success"),
+    )
+    once = (
+        '<OnceOnlyController guiclass="OnceOnlyControllerGui" '
+        'testclass="OnceOnlyController" testname="Add to cart once per user" '
+        'enabled="true"/>'
+        f"<hashTree>{add}</hashTree>"
+    )
+    cart = _sampler(
+        "Cart", "GET", "/index.php",
+        [("route", "checkout/cart"), ("language", language)],
+        _contains("Cart lists product", "${__P(product_name,iPhone)}"),
+    )
+    checkout = _sampler(
+        "Checkout", "GET", "/index.php",
+        [("route", "checkout/checkout"), ("language", language)],
+        _contains("Checkout page (not redirected to cart)", "Checkout</h1>"),
+    )
+    samplers = [home, category, product, search, once, cart, checkout]
     defaults = (
         '<ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" '
         'testname="HTTP Request Defaults" enabled="true">'
@@ -115,7 +129,7 @@ def build_plan():
     timer = (
         '<ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" '
         'testname="Think time" enabled="true">'
-        '<stringProp name="ConstantTimer.delay">${__P(think,300)}</stringProp>'
+        '<stringProp name="ConstantTimer.delay">${__P(think,1000)}</stringProp>'
         "</ConstantTimer><hashTree/>"
     )
     thread_group = (
@@ -126,12 +140,12 @@ def build_plan():
         'guiclass="LoopControlPanel" testclass="LoopController" '
         'testname="Loop Controller" enabled="true">'
         '<boolProp name="LoopController.continue_forever">false</boolProp>'
-        '<stringProp name="LoopController.loops">${__P(loops,20)}</stringProp>'
+        '<stringProp name="LoopController.loops">-1</stringProp>'
         "</elementProp>"
         '<stringProp name="ThreadGroup.num_threads">${__P(users,1)}</stringProp>'
-        '<stringProp name="ThreadGroup.ramp_time">${__P(ramp,1)}</stringProp>'
-        '<boolProp name="ThreadGroup.scheduler">false</boolProp>'
-        '<stringProp name="ThreadGroup.duration"></stringProp>'
+        '<stringProp name="ThreadGroup.ramp_time">${__P(ramp,30)}</stringProp>'
+        '<boolProp name="ThreadGroup.scheduler">true</boolProp>'
+        '<stringProp name="ThreadGroup.duration">${__P(duration,330)}</stringProp>'
         '<stringProp name="ThreadGroup.delay"></stringProp>'
         '<boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>'
         "</ThreadGroup>"
