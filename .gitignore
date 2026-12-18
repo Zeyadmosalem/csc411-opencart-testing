@@ -8,3 +8,7 @@ phpstan-level8.txt
 __pycache__/
 .pytest_cache/
 .venv/
+
+# Test run output
+/test-results/
+/artifacts/

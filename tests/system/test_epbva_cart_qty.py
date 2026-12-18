@@ -5,6 +5,8 @@ for the stock boundary. Quantity is changed through the cart edit request.
 """
 import pytest
 
+from tests.support.epbva import tc
+
 MIN3 = ("CSC411 Minimum Three Pack", 1001)
 WIDGET = ("CSC411 Limited Stock Widget", 1000)
 
@@ -20,7 +22,8 @@ def _cart_at(shop, product, quantity, first=None):
     return cart, cart.line(name)
 
 
-def test_negative_quantity_never_leaves_negative_totals(shop):
+@tc("TC-F3-BVA-01")
+def test_negative_quantity_never_leaves_negative_totals(shop, tc_id):
     """TC-F3-BVA-01: invariant oracle (no negative quantity or total); the outcome is recorded."""
     cart, line = _cart_at(shop, MIN3, 3)
     shop.edit(line.key, -1)
@@ -34,7 +37,8 @@ def test_negative_quantity_never_leaves_negative_totals(shop):
     print(f"TC-F3-BVA-01 actual: line {'kept at ' + str(after.quantity) if after else 'removed'}")
 
 
-def test_zero_quantity_removes_line(shop):
+@tc("TC-F3-BVA-02")
+def test_zero_quantity_removes_line(shop, tc_id):
     """TC-F3-BVA-02"""
     cart, line = _cart_at(shop, MIN3, 3)
     shop.edit(line.key, 0)

@@ -1,7 +1,7 @@
 """EP e-mail and BVA first/last name length for registration (ep-bva.md sections 2, 3; REQ-09). HTTP."""
 import pytest
 
-from tests.support.epbva import sql_value, unique_email
+from tests.support.epbva import sql_value, tc, unique_email
 
 SEEDED_EMAIL = "test.customer@example.com"
 
@@ -31,12 +31,14 @@ def _assert_rejected(shop, field, **fields):
 
 
 # ------------------------------------------------------------- e-mail (EP)
-def test_email_valid_creates_account(shop):
+@tc("TC-F7-EP-01")
+def test_email_valid_creates_account(shop, tc_id):
     """TC-F7-EP-01"""
     _assert_created(shop, email="new.user01@example.com")
 
 
-def test_email_already_registered_warns(shop):
+@tc("TC-F7-EP-02")
+def test_email_already_registered_warns(shop, tc_id):
     """TC-F7-EP-02"""
     before = _accounts(SEEDED_EMAIL)
     response = shop.register(email=SEEDED_EMAIL)

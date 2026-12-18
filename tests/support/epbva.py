@@ -172,3 +172,9 @@ class Shop:
     def cart_item_count(self):
         """Number of lines in the cart."""
         return len(self.cart().lines)
+
+
+def tc(case_id):
+    """Parametrize a single-case test with its TC id, so `pytest -k TC-F4` finds it."""
+    import pytest
+    return pytest.mark.parametrize("tc_id", [pytest.param(case_id, id=case_id)])
