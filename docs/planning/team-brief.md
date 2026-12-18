@@ -27,7 +27,7 @@ Read this first, then the documents it links. It should take about 30 minutes.
 | --- | --- |
 | [`requirements.md`](requirements.md) | The rules to test, with the code location of each |
 | [`../static-analysis/requirements-review.md`](../static-analysis/requirements-review.md) | 15 review findings; RR-05 and RR-08 shape the decision table and the state model |
-| [`../static-analysis/phpstan-triage.md`](../static-analysis/phpstan-triage.md) | PHPStan results; SA-04 and SA-05 are genuine and need a test |
+| [`../static-analysis/phpstan-triage.md`](../static-analysis/phpstan-triage.md) | PHPStan results; SA-04 and SA-05 were verified as false positives on 18 Dec 2026 (pinned by a test) |
 | [`../test-design/ep-bva.md`](../test-design/ep-bva.md) | 42 EP/BVA cases; shows the table format and test ID style to reuse |
 | [`../../ci/README.md`](../../ci/README.md) | What CI runs today and which stages come next |
 
@@ -50,7 +50,7 @@ Read this first, then the documents it links. It should take about 30 minutes.
 ### Defect register
 
 - IDs `DEF-nnn`; one row per defect with: title, requirement, test case ID, steps, expected, actual, severity, priority, status, evidence link, found by, date.
-- Candidates already known: RR-05 (coupon end date), SA-04 and SA-05 (silent `json_encode` failures), RR-08 (any status change allowed).
+- Candidates already known: RR-05 (coupon end date), RR-08 (any status change allowed).
 
 ### Environment, component and white-box
 

@@ -62,6 +62,19 @@ Windows PowerShell 5.1 blocks local `.ps1` scripts by default, hence `-Execution
 
 Other commands: `composer test:component` (or `:doubles`, `:tdd`, `:integration`) with a local PHP 8.2, `scripts/coverage.sh initial|final` (white-box coverage, see [`coverage/README.md`](coverage/README.md)), `scripts/confirm-def-001.sh` (DEF-001 confirmation and regression run). Details of every PHP test level: [`tests/README.md`](tests/README.md).
 
+### Run only the system tests
+
+Run the system tests (`tests/system`, pytest + `requests`/Playwright) against the running stack. They reset the database themselves, so do not run them against data you want to keep. Install once with `pip install -r requirements.txt` and `python -m playwright install chromium`.
+
+```bash
+# Linux / macOS / Git Bash
+OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 python -m pytest tests/system
+# PowerShell
+$env:OC_BASE_URL='http://localhost:8080'; $env:OC_ADMIN_PASSWORD='admin123'; python -m pytest tests/system
+```
+
+Use the port your stack publishes (8080 by default; change `OC_BASE_URL` if you mapped another). Known defects are marked `xfail(strict=True)`, so the expected result is passes plus a few expected failures and no unexpected failures. The EP/BVA design behind these tests is `docs/test-design/ep-bva.md`.
+
 ## Conventions
 
 - IDs: requirements `REQ-nn`, test cases `TC-<feature>-<technique>-<nn>` (e.g. `TC-F4-DT-03`), defects `DEF-nnn`.
