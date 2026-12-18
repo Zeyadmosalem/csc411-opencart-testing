@@ -40,16 +40,21 @@ docker compose run --rm -T tests bash scripts/phpunit-stages.sh "$OUT"
 status=$?
 
 echo "==> 4. System and acceptance tests (pytest)"
+# first interpreter that has the test dependencies (on Windows python3 may be a different install)
+PY=""
+for cand in python3 python; do
+    if "$cand" -c 'import pytest, pytest_bdd, playwright, requests' >/dev/null 2>&1; then PY=$cand; break; fi
+done
 if [ $PHPUNIT_ONLY -eq 1 ]; then
     echo "system/acceptance  SKIP  --phpunit-only" | tee -a "$OUT/summary.txt"
 elif [ $status -ne 0 ]; then
     echo "system/acceptance  SKIP  a required PHPUnit stage failed" | tee -a "$OUT/summary.txt"
-elif find tests/system tests/acceptance -name 'test_*.py' 2>/dev/null | grep -q .; then
-    # first interpreter that has the test dependencies (on Windows python3 may be a different install)
-    PY=python
-    for cand in python3 python; do
-        if "$cand" -c 'import pytest, playwright, requests' >/dev/null 2>&1; then PY=$cand; break; fi
-    done
+elif ! find tests/system tests/acceptance -name 'test_*.py' 2>/dev/null | grep -q .; then
+    echo "system/acceptance  SKIP  no pytest tests in tests/system or tests/acceptance yet" | tee -a "$OUT/summary.txt"
+elif [ -z "$PY" ]; then
+    echo "system/acceptance  FAIL  Python test packages missing: pip install -r requirements.txt, then python -m playwright install chromium (or run with --phpunit-only)" | tee -a "$OUT/summary.txt"
+    status=1
+else
     export OC_BASE_URL="${OC_BASE_URL:-http://localhost:8080}" OC_ADMIN_PASSWORD="${OC_ADMIN_PASSWORD:-admin123}"
     if "$PY" -m pytest tests/system tests/acceptance -o xfail_strict=true -rxs --junitxml="$OUT/system-acceptance.xml" > "$OUT/system-acceptance.txt" 2>&1; then
         echo "system/acceptance  PASS  $(tail -1 "$OUT/system-acceptance.txt")" | tee -a "$OUT/summary.txt"
@@ -58,8 +63,6 @@ elif find tests/system tests/acceptance -name 'test_*.py' 2>/dev/null | grep -q 
         status=1
     fi
     grep '^XFAIL ' "$OUT/system-acceptance.txt" | cut -c1-110 | sed 's/^/  /' | tee -a "$OUT/summary.txt" || true
-else
-    echo "system/acceptance  SKIP  no pytest tests in tests/system or tests/acceptance yet" | tee -a "$OUT/summary.txt"
 fi
 
 echo

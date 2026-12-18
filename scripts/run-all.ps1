@@ -40,10 +40,15 @@ $status = $LASTEXITCODE
 Write-Host '==> 4. System and acceptance tests (pytest)'
 $pyTests = Get-ChildItem -Path tests/system, tests/acceptance -Recurse -Filter 'test_*.py' -ErrorAction SilentlyContinue
 $xfails = @()
+cmd /c "python -c ""import pytest, pytest_bdd, playwright, requests"" >nul 2>&1"
+$hasPyDeps = ($LASTEXITCODE -eq 0)
 if ($PhpunitOnly) {
     $line = 'system/acceptance  SKIP  -PhpunitOnly'
 } elseif ($status -ne 0) {
     $line = 'system/acceptance  SKIP  a required PHPUnit stage failed'
+} elseif ($pyTests -and -not $hasPyDeps) {
+    $line = 'system/acceptance  FAIL  Python test packages missing: pip install -r requirements.txt, then python -m playwright install chromium (or run with -PhpunitOnly)'
+    $status = 1
 } elseif ($pyTests) {
     if (-not $env:OC_BASE_URL) { $env:OC_BASE_URL = 'http://localhost:8080' }
     if (-not $env:OC_ADMIN_PASSWORD) { $env:OC_ADMIN_PASSWORD = 'admin123' }
