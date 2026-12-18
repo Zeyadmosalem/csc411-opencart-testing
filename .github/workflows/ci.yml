@@ -1,13 +1,23 @@
 # CI pipeline for the CSC411 OpenCart testing project.
-# Stage 1 (now): static analysis of the in-scope OpenCart modules + test tooling install.
-# Later stages (added as the team's tests land): start OpenCart in Docker, then
-# component -> integration -> system -> acceptance, stopping at the first failing stage.
+# Stages, in order; each needs the previous one, so the pipeline stops at the first failure:
+#   1. static-analysis + test-tooling   PHPStan level 6 (must pass), Python tooling imports
+#   2. phpunit-stage                    component + integration (PHPUnit). OFF until the repo
+#                                       variable ENABLE_PHPUNIT_STAGE is "true"; see ci/README.md
+#   3. system-tests                     OpenCart in Docker Compose + pytest/Playwright (EP/BVA)
+# Acceptance (pytest-bdd) is added when those tests are merged.
 name: CI
 
 on:
   push:
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   OPENCART_VERSION: "4.1.0.4"
@@ -19,6 +29,7 @@ jobs:
   static-analysis:
     name: Static analysis (PHPStan)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out test repository
         uses: actions/checkout@v4
@@ -66,6 +77,7 @@ jobs:
   test-tooling:
     name: Test tooling (Python)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out test repository
         uses: actions/checkout@v4
@@ -82,3 +94,124 @@ jobs:
       - name: Check the test tools import
         run: |
           python -c "import pytest, pytest_bdd, playwright, requests; print('pytest', pytest.__version__)"
+
+  # Placeholder for Moustafa's PHPUnit component + integration suites. Skipped until the repo
+  # variable ENABLE_PHPUNIT_STAGE is "true" (Settings > Secrets and variables > Actions >
+  # Variables). Switch-on steps are in ci/README.md. When enabled it is a required stage:
+  # if scripts/run-all.sh is missing the job fails loudly instead of passing silently.
+  phpunit-stage:
+    name: Component + integration (PHPUnit)
+    if: ${{ vars.ENABLE_PHPUNIT_STAGE == 'true' }}
+    needs: [static-analysis, test-tooling]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OC_BASE_URL: http://localhost:8080
+    steps:
+      - name: Check out test repository
+        uses: actions/checkout@v4
+
+      - name: Check the PHPUnit entry point exists
+        run: |
+          if [ ! -f scripts/run-all.sh ]; then
+            echo "::error::ENABLE_PHPUNIT_STAGE is true but scripts/run-all.sh is missing. Merge Moustafa's PRs first (see ci/README.md)."
+            exit 1
+          fi
+
+      - name: Set up PHP ${{ env.PHP_VERSION }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          tools: composer:v2
+          coverage: none
+
+      - name: Start OpenCart (Docker Compose)
+        timeout-minutes: 15
+        run: docker compose up -d --build --wait --wait-timeout 300
+
+      - name: Reset the database to the baseline
+        run: bash scripts/reset-db.sh
+
+      - name: Run PHPUnit component + integration suites
+        run: bash scripts/run-all.sh
+
+      - name: Save Docker logs
+        if: always()
+        run: |
+          mkdir -p test-results
+          docker compose logs --no-color > test-results/docker.log 2>&1 || true
+
+      - name: Upload PHPUnit results and Docker logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-results
+          path: test-results/
+          if-no-files-found: ignore
+
+      - name: Stop and remove the containers
+        if: always()
+        run: docker compose down -v
+
+  system-tests:
+    name: System tests (pytest + Playwright, EP/BVA)
+    # Runs after static analysis and tooling, and after the PHPUnit stage when that is enabled
+    # (a skipped optional stage does not block this one; a failed or cancelled one does).
+    needs: [static-analysis, test-tooling, phpunit-stage]
+    if: ${{ !cancelled() && needs.static-analysis.result == 'success' && needs.test-tooling.result == 'success' && (needs.phpunit-stage.result == 'success' || needs.phpunit-stage.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OC_BASE_URL: http://localhost:8080
+      OC_ADMIN_PASSWORD: admin123   # local test environment only (docker/README.md)
+    steps:
+      - name: Check out test repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install Python test dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Chromium for Playwright
+        run: python -m playwright install --with-deps chromium
+
+      - name: Start OpenCart (Docker Compose)
+        timeout-minutes: 15
+        run: docker compose up -d --build --wait --wait-timeout 300
+
+      - name: Reset the database to the baseline
+        run: bash scripts/reset-db.sh
+
+      # xfail_strict=true: an xfail that unexpectedly passes fails the run, and the
+      # tests/system/conftest.py summary prints how many were xfailed. Nothing is hidden.
+      - name: Run system tests (EP/BVA)
+        run: |
+          mkdir -p test-results
+          python -m pytest tests/system -o xfail_strict=true \
+            --junitxml=test-results/epbva.xml -q -rxs
+
+      - name: Save Docker logs
+        if: always()
+        run: |
+          mkdir -p test-results
+          docker compose logs --no-color > test-results/docker.log 2>&1 || true
+          docker compose exec -T web cat /var/www/storage/logs/error.log > test-results/opencart-error.log 2>&1 || true
+
+      - name: Upload test results and Docker logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: system-test-results
+          path: |
+            test-results/
+            artifacts/
+          if-no-files-found: ignore
+
+      - name: Stop and remove the containers and volumes
+        if: always()
+        run: docker compose down -v

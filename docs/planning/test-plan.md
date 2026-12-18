@@ -1,6 +1,6 @@
 # Test Plan – OpenCart 4.1.0.4
 
-**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.2 (9 Dec 2026: fourth member added; schedule shortened to a late-December deadline) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
+**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.3 (18 Dec 2026: numeric performance acceptance criteria fixed before any JMeter run; see section 3.1 and the version history) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
 
 ## 1. Objectives
 
@@ -39,7 +39,7 @@ Real payment gateways and e-mail delivery; third-party extensions and themes; mu
 | System | End-to-end storefront and admin flows | pytest + Playwright | 5 | 10+ | Abdelrahman, Zeyad |
 | Acceptance | ATDD cases + BDD scenarios | pytest-bdd + Playwright | 3 | 3+ | Abdelrahman |
 | White-box | Statement + branch coverage of 2 functions | PHPUnit + Xdebug/PCOV | 2 functions | `Coupon::getCoupon()`, `Cart::getProducts()` | Moustafa |
-| Performance | Home, search, product page, add-to-cart | Apache JMeter | 3 load levels, repeated | 1/10/30 users × 3 runs | Abdelrahman |
+| Performance | Home, category, product, search, cart, checkout (page load; see 3.1) | Apache JMeter | 3 load levels, repeated | 1/10/30 users × 3 runs | Abdelrahman |
 | Defect management | Register, root cause, confirmation, regression | GitHub Issues / register | All genuine defects; RCA ≤ 3 | — | Osama (RCA: Moustafa) |
 | CI | Install, static analysis, test stages on each push | GitHub Actions | Green + controlled red run | — | Zeyad |
 | Test-first | One small new rule by TDD | PHPUnit + Git | 3 cycles | 3+ cycles | Moustafa |
@@ -54,6 +54,30 @@ Black-box tests are designed from the requirements **before** anyone reads the i
 | Boundary value analysis | First-name length 1–32; review text 25–1000 (plus password 6–40, e-mail ≤ 96) | REQ-09, REQ-14 | Zeyad |
 | Decision table | Coupon validity (7 conditions) | REQ-07 | Osama |
 | State transition | Order status workflow | REQ-13 | Osama |
+
+### 3.1 Performance acceptance criteria
+
+**Fixed on 18 Dec 2026 (v1.3), before any JMeter run.** No run has been made yet. The numbers below must not be changed after results exist; if a change is ever needed it gets a new version and a reason in the version history, and the earlier numbers stay on record.
+
+Set-up the criteria assume: the Docker environment of section 4 on one team laptop, other applications closed, seed data reset before each level, JMeter 5.6.3 with a 1 s constant think time per user, a 30 s ramp-up and a 5 min steady period per run. Each load level (1, 10, 30 users) is run 3 times; a level is **met** only if every one of its 3 runs meets every criterion below. The three runs are reported individually, with their spread.
+
+Pages (requests measured separately per page): home, category, product, search, cart (view, after add-to-cart) and checkout (page load only, no order placed).
+
+| Page | p95 at 1 user | p95 at 10 users | p95 at 30 users |
+| --- | --- | --- | --- |
+| Home | ≤ 800 ms | ≤ 1500 ms | ≤ 3000 ms |
+| Category | ≤ 1000 ms | ≤ 2000 ms | ≤ 3500 ms |
+| Product | ≤ 1000 ms | ≤ 2000 ms | ≤ 3500 ms |
+| Search | ≤ 1200 ms | ≤ 2500 ms | ≤ 4000 ms |
+| Cart | ≤ 1000 ms | ≤ 2000 ms | ≤ 3500 ms |
+| Checkout | ≤ 1500 ms | ≤ 3000 ms | ≤ 5000 ms |
+
+| Criterion | 1 user | 10 users | 30 users |
+| --- | --- | --- | --- |
+| Error rate (HTTP 4xx/5xx or failed assertion, all requests) | 0 % | ≤ 1 % | ≤ 2 % |
+| Minimum throughput (all requests, per second) | ≥ 0.5 | ≥ 5 | ≥ 15 |
+
+Justification: the SUT runs uncached PHP and MySQL in Docker on a student laptop, not production hardware, so the limits are set for this environment and for a usable storefront. The 1-user thresholds allow about 1 s for a page, a common interactive-feel limit; the 10-user and 30-user thresholds are 2x and 3.5x to 4x looser to allow for CPU sharing on one machine. Search and checkout get the most room because they do more database work. Minimum throughput is about 0.5 requests per second per user (1 s think time plus response time), so a lower figure means the system is queueing. These are team judgements for this environment, not figures from OpenCart or the spec; the spec only requires that criteria are measurable and set before execution. The run results will state, per level, whether each criterion was met.
 
 ## 4. Test environment
 
@@ -103,7 +127,7 @@ Every member logs the defects they find and writes a one-page reflection.
 - Spec minimums met: 10 component, 5 integration, 5 system, 3 acceptance tests automated; all EP partitions, selected boundaries, feasible decision rules and valid transitions covered.
 - Coverage of the two white-box functions measured before and after, with remaining gaps explained.
 - No open defect of severity Critical; every High defect has a root cause or an accepted risk.
-- Performance criteria evaluated at all three load levels.
+- Performance criteria of section 3.1 evaluated at all three load levels.
 - Traceability matrix complete from requirements to defects.
 
 ## 10. Suspension and resumption
@@ -117,3 +141,10 @@ Test plan, risk register, requirements, architecture, review findings, static an
 ## 12. Risks
 
 See `risk-register.md`.
+
+## 13. Version history
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 1.2 | 9 Dec 2026 | Fourth member added; schedule shortened to a late-December deadline |
+| 1.3 | 18 Dec 2026 | Added section 3.1: numeric performance acceptance criteria (per-page p95, error rate, minimum throughput at 1, 10 and 30 users), fixed before any JMeter run; exit criterion in section 9 now points to it |

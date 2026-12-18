@@ -59,7 +59,7 @@ Read this first, then the documents it links. It should take about 30 minutes.
 ### System, acceptance and performance
 
 - System tests automate the EP/BVA, decision-table and state cases with parameterized pytest + Playwright tests.
-- Performance: home, search, product page, add to cart at 1, 10 and 30 users, three runs each; report p95, throughput, error rate and request count.
+- Performance: home, category, product, search, cart and checkout page loads (criteria in test-plan.md section 3.1, fixed before any run) at 1, 10 and 30 users, three runs each; report p95, throughput, error rate and request count.
 
 ## 5. Conventions
 
