@@ -77,24 +77,24 @@ Run results on the test-catalogue branch: TC-F4-DT-01 to 11 and 13 to 14 pass; T
 
 ## 5. Test cases
 
-Each case uses the base coupon and base situation, with only the listed change.
+Each case uses the seeded coupon and cart listed in section 4; the change column describes the condition under test.
 
 | ID | Rule | Change from base | Expected result | Justification |
 | --- | --- | --- | --- | --- |
-| TC-F4-DT-01 | R1 | None | Accepted; discount 12.00 | All conditions true with every limit set |
-| TC-F4-DT-02 | R1 | No dates, minimum total 0, both limits 0, login not required, no restriction; **guest** shopper | Accepted; discount 12.00 | Empty date and 0 limit mean "no limit" |
+| TC-F4-DT-01 | R1 | None (TEST10P, logged in as customer 1000, cart 175.00) | Accepted; discount 17.50 | All conditions true with every limit set |
+| TC-F4-DT-02 | R1 | No dates, minimum total 0, both limits 0, login not required, no restriction; **guest** shopper (TESTNODATES, cart 50.00) | Accepted; discount 5.00 | Empty date and 0 limit mean "no limit" |
 | TC-F4-DT-03 | R2 | Enter a code that does not exist | Rejected with error | C1 false: unknown code |
 | TC-F4-DT-04 | R2 | Coupon status = Disabled | Rejected with error | C1 false: disabled |
 | TC-F4-DT-05 | R3 | Start date = tomorrow | Rejected with error | C2 false: not started (equivalent to TC-F4-BVA-04) |
 | TC-F4-DT-06 | R3 | End date = yesterday | Rejected with error | C2 false: expired (equivalent to TC-F4-BVA-07) |
-| TC-F4-DT-07 | R4 | Cart = 1 × DT-PROD-C (subtotal 99.99) | Rejected with error | C3 false (equivalent to TC-F4-BVA-01) |
-| TC-F4-DT-08 | R5 | Uses per coupon = 2, already used twice by **other** customers | Rejected with error | C4 false, C5 still true |
-| TC-F4-DT-09 | R6 | This customer has already used the coupon once | Rejected with error | C5 false, C4 still true (1 of 10) |
-| TC-F4-DT-10 | R7 | Shopper is a guest | Rejected with error | C6 false |
-| TC-F4-DT-11 | R8 | Cart = 1 × DT-PROD-B | Rejected with error | C7 false |
-| TC-F4-DT-12 | R1 | End date = **today** | Accepted; discount 12.00 | End date is inclusive (equivalent to TC-F4-BVA-06). **Expected to fail**, see RR-05 |
-| TC-F4-DT-13 | R1 | Restriction = category DT-CAT only; cart = 1 × DT-PROD-D | Accepted; discount 12.00 | Subcategories count (REQ-07g) |
-| TC-F4-DT-14 | R1 | Cart = 1 × DT-PROD-A + 1 × DT-PROD-B (subtotal 240.00) | Accepted; discount 12.00, not 24.00 | One eligible product is enough; only it is discounted (REQ-08) |
+| TC-F4-DT-07 | R4 | Sub-total 50.00 against minimum 100.00 (TESTMIN100) | Rejected with error | C3 false. Not the 99.99 boundary, which is TC-F4-BVA-01 |
+| TC-F4-DT-08 | R5 | Uses per coupon already reached by **other** customers (TESTUSEDUP) | Rejected with error | C4 false, C5 still true |
+| TC-F4-DT-09 | R6 | This customer (1000) has already used the coupon, limit 1 (TESTONCEPERCUST) | Rejected with error | C5 false, C4 still true |
+| TC-F4-DT-10 | R7 | Shopper is a guest (TESTLOGIN) | Rejected with error | C6 false |
+| TC-F4-DT-11 | R8 | Cart holds only a non-eligible product (TESTPRODUCT) | Rejected with error | C7 false |
+| TC-F4-DT-12 | R1 | End date = **today** | Accepted (discount: see section 4) | End date is inclusive (equivalent to TC-F4-BVA-06). Run result: fails, DEF-001 (see RR-05) |
+| TC-F4-DT-13 | R1 | Restriction = category only (TESTCATEGORY); cart = Colour Option Shirt, Red (25.00) | Accepted; discount 2.50 | Subcategories count (REQ-07g) |
+| TC-F4-DT-14 | R1 | TESTPRODUCT; cart = eligible Plain item + non-eligible Widget | Accepted; discount 10.00 (eligible item only), not 15.00 | One eligible product is enough; only it is discounted (REQ-08) |
 
 Cases marked "equivalent to" are executed once and traced to both IDs.
 
@@ -119,6 +119,7 @@ Cases marked "equivalent to" are executed once and traced to both IDs.
 | --- | --- | --- |
 | 0.1 | 10 Dec 2026 | First draft: conditions, collapsed table, test cases, invented test data |
 | 1.0 | 18 Dec 2026 | Section 4 replaced by a mapping of each DT case to the seeded coupon and cart from the test catalogue run; image link added; "same check" wording changed to "equivalent to"; open guest / "Uses Per Customer" question left open |
+| 1.1 | 18 Dec 2026 | Section 5 aligned with section 4 (seeded coupons, carts and discounts from the run) |
 
 ## Appendix – Full decision table (128 rules)
 
