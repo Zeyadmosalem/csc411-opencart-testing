@@ -10,7 +10,7 @@ _Written 19 Dec 2026. Every link below is a file on `main`, a pull request or a 
 | Test plan (v1.3), risk register (v1.0 to v1.3), team brief | `docs/planning/test-plan.md`, `docs/planning/risk-register.md`, `docs/planning/team-brief.md`, PRs #1, #3, #13, #16 |
 | Requirements review (15 findings) and PHPStan level 6 and 8 with triage | `docs/static-analysis/requirements-review.md`, `docs/static-analysis/phpstan-triage.md` |
 | EP/BVA design, v1.0 to v1.2 (90 cases) | `docs/test-design/ep-bva.md`, PRs #1, #13, #19 |
-| EP/BVA automation in `tests/system/test_epbva_*.py`; checks of SA-04 and SA-05 | PRs #14, #19; run 50400939092 (112 passed, 2 xfailed, 4 skipped for the whole `tests/system` folder) |
+| EP/BVA automation in `tests/system/test_epbva_*.py`; checks of SA-04 and SA-05 | PRs #14, #19; run 50404548791 (116 passed, 2 xfailed, 0 skipped for the whole `tests/system` folder) |
 | CI: PHPStan stage, Docker system-test stage, PHPUnit stage switch, controlled red run | `.github/workflows/ci.yml`, `ci/README.md`, `ci/evidence/`, PRs #3, #15, #18; green run 50371044003, red run 50371172157, green run on all four jobs 50400939092 |
 | Performance acceptance criteria fixed before any JMeter run | `docs/planning/test-plan.md` section 3.1, commit 03cfa35, PR #13 |
 | SA-04 and SA-05 verified as false positives; DEF-003 candidate | `docs/test-design/pending-defects-sa04-sa05.md`, `defects/defect-register.md` |
