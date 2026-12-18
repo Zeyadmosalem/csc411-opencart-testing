@@ -26,6 +26,18 @@ final class CouponDateWindow
      */
     public static function contains(string $dateStart, string $dateEnd, DateTimeImmutable $now): bool
     {
+        foreach ([$dateStart, $dateEnd] as $date) {
+            if ($date === '') {
+                throw new \InvalidArgumentException('Coupon date is empty; use 0000-00-00 for no limit');
+            }
+            if ($date !== self::NO_LIMIT) {
+                $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+                if ($parsed === false || $parsed->format('Y-m-d') !== $date) {
+                    throw new \InvalidArgumentException("Coupon date '$date' is not a Y-m-d calendar date");
+                }
+            }
+        }
+
         $today = $now->format('Y-m-d');
 
         return !self::isBefore($today, $dateStart) && !self::isAfter($today, $dateEnd);
