@@ -9,7 +9,7 @@ Needs Docker Desktop (Windows/macOS) or Docker Engine + Compose v2 (Linux). Run 
 | What | Command | Time |
 | --- | --- | --- |
 | Start (first run builds the image, ~3 min) | `docker compose up -d --build --wait` | ~16 s after the first build |
-| Reset to the baseline (before every full test run) | `scripts\reset-db.ps1` (PowerShell) or `scripts/reset-db.sh` (Git Bash / Linux) | ~2 s |
+| Reset to the baseline (before every full test run) | `scripts/reset-db.sh` (Git Bash / Linux / macOS) or, in Windows PowerShell, `powershell -ExecutionPolicy Bypass -File scripts\reset-db.ps1` (Windows PowerShell 5.1 blocks local scripts by default; PowerShell 7 can run `.\scripts\reset-db.ps1` directly) | ~2 s |
 | Stop and remove everything | `docker compose down` | — |
 
 | Where | URL / address | Login |
@@ -26,7 +26,7 @@ On the first admin login the dashboard shows OpenCart's "Important Security Noti
 
 | Piece | File | Notes |
 | --- | --- | --- |
-| Web image | [`web/Dockerfile`](web/Dockerfile) | Official release zip, pinned by version and SHA-256. `system/storage` is moved outside the web root and `install/` is removed, as OpenCart advises. Timezone is UTC. |
+| Web image | [`web/Dockerfile`](web/Dockerfile) | Official release zip, pinned by version and SHA-256. `system/storage` is moved outside the web root and `install/` is moved out of the web root to `/opt/opencart-install` (kept only for `scripts/generate-base-sql.sh`), as OpenCart advises. Timezone is UTC. |
 | Config | [`web/config.php`](web/config.php), [`web/admin-config.php`](web/admin-config.php) | What OpenCart's installer writes, but the URL and DB settings come from environment variables (`OC_HTTP_SERVER`, `OC_DB_*`). |
 | Baseline database | [`db/initdb/01-opencart-base.sql`](db/initdb/01-opencart-base.sql) | A fresh install with the default sample data, made by OpenCart's own CLI installer ([`scripts/generate-base-sql.sh`](../scripts/generate-base-sql.sh)). Do not edit by hand. Regenerate it only if the OpenCart version changes. |
 | Test data | [`db/initdb/02-seed.sql`](db/initdb/02-seed.sql) | The team's data (table below). Edit this file to change test data, then reset. |
@@ -53,17 +53,21 @@ All IDs start at 1000 so they never clash with the sample data. Dates are set re
 | 1000 | CSC411 Limited Stock Widget | 50.00 | 5 | 1 | REQ-06: 6 in the cart flags the line out of stock |
 | 1001 | CSC411 Minimum Three Pack | 10.00 | 100 | **3** | REQ-03 |
 | 1002 | CSC411 Colour Option Shirt | 25.00 | 100 | 1 | REQ-04: required "Select" option (Red / Blue); in Monitors, a subcategory of Components (REQ-07g) |
-| 1003 | CSC411 Plain Taxable Item | 100.00 | 1000 | 1 | REQ-05 taxes ("Taxable Goods": shows $122.00 with UK VAT 20% + eco tax 2.00); target of `TESTPRODUCT` |
+| 1003 | CSC411 Plain Taxable Item | 100.00 | 1000 | 1 | REQ-05 taxes ("Taxable Goods"); target of `TESTPRODUCT`; subtotal 100.00 for the `TESTMIN100` boundary |
 | 1004 | CSC411 Sold Out Gadget | 20.00 | 0 | 1 | Out of stock |
 | 1005 | CSC411 Disabled Product | 30.00 | 100 | 1 | Disabled: must never appear in search (REQ-01) |
+| 1006 | CSC411 Ninety-Nine Item | 99.99 | 100 | 1 | `TESTMIN100` boundary: subtotal 99.99 (TC-F4-BVA-01) |
+| 1007 | CSC411 One Cent Item | 0.01 | 100 | 1 | With 1003: subtotal 100.01 (TC-F4-BVA-03) |
 
-The other products are untaxed, so expected totals are simple. All have the tag `csc411`, so searching `csc411` returns 1000–1004.
+The other products are untaxed, so expected totals are simple. All have the tag `csc411`, so searching `csc411` returns every enabled one (1000–1004, 1006, 1007).
+
+**Tax depends on the address.** Tax class 9 is charged by **shipping address**, and its rates (VAT 20 % + eco tax 2.00) belong to the UK tax zone. A guest sees product 1003 as $122.00 (the store's default UK address). The seeded shoppers 1000 and 1001 have a Cairo (Egypt) address, so for them the cart shows 100.00 with **no tax**. Use a guest, or add a UK address, when a test needs tax.
 
 ### Customers (password `Test@1234` for all)
 
 | ID | E-mail | Use it for |
 | --- | --- | --- |
-| 1000 | test.customer@example.com | Main shopper. Has an address (Cairo, Egypt). Has already used `TESTONCEPERCUST` once. |
+| 1000 | test.customer@example.com | Main shopper. Has an address (Cairo, Egypt: no UK tax, see above). Has already used `TESTONCEPERCUST` once. |
 | 1001 | second.customer@example.com | Second shopper (per-customer coupon limits). Has an address. |
 | 1002 | lockout.customer@example.com | Login lockout tests only (REQ-10), so a lockout never blocks other tests |
 | 1003 | disabled.customer@example.com | Disabled account |
