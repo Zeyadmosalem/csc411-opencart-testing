@@ -54,7 +54,7 @@ class StoreClient:
         return self.get("checkout/cart")
 
     def apply_coupon(self, code):
-        return self.post_json("extension/opencart/total/coupon.coupon", {"coupon": code})
+        return self.post_json("extension/opencart/checkout/coupon.save", {"coupon": code})
 
     @staticmethod
     def _is_json(response):

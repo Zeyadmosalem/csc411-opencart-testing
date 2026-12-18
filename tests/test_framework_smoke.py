@@ -6,7 +6,7 @@ pytestmark = pytest.mark.smoke
 
 def test_storefront_home_page_loads_with_search_box(page, settings):
     page.goto(settings.store_url("common/home"))
-    expect(page.locator("#search input[name='search']")).to_be_visible(
+    expect(page.locator("form[action*='search.redirect'] input[name='search']")).to_be_visible(
         timeout=settings.timeout_ms
     )
 

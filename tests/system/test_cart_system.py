@@ -7,6 +7,7 @@ from playwright.sync_api import expect
 pytestmark = pytest.mark.system
 
 TOLERANCE = Decimal("0.03")
+MIN_QTY_PRODUCT_NAME = "CSC411 Minimum Three Pack"
 
 
 @pytest.mark.req("REQ-05")
@@ -38,7 +39,7 @@ def test_remove_cart_line_empties_cart(add_to_cart, cart_page, settings):
 
 
 @pytest.mark.req("REQ-04")
-def test_required_option_blocks_add_to_cart_until_chosen(
+def test_required_option_blocks_add_to_cart_until_chosen_tc_f2_ep_01(
     product_page, cart_page, settings
 ):
     product_page.open(settings.option_product_id)
@@ -51,15 +52,18 @@ def test_required_option_blocks_add_to_cart_until_chosen(
 
 
 @pytest.mark.req("REQ-03")
-def test_minimum_quantity_warning_blocks_checkout(
+def test_minimum_quantity_warning_blocks_checkout_tc_f3_bva_03(
     add_to_cart, cart_page, checkout_page, settings
 ):
     if not settings.min_qty_product_id:
         pytest.skip(
             "OC_MIN_QTY_PRODUCT_ID is not set: provide a seeded product whose minimum quantity is above 1"
         )
+    # The product page raises the quantity to the minimum, so the warning is
+    # produced by lowering the cart quantity to minimum - 1 (TC-F3-BVA-03).
     add_to_cart(settings.min_qty_product_id, 1)
     cart_page.open()
+    cart_page.set_quantity(MIN_QTY_PRODUCT_NAME, 2)
     expect(cart_page.minimum_warning().first).to_be_visible(timeout=settings.timeout_ms)
     checkout_page.open()
     expect(checkout_page.page).to_have_url(

@@ -7,7 +7,7 @@ pytestmark = pytest.mark.system
 
 
 @pytest.mark.req("REQ-09")
-def test_register_new_customer(account_page, guest_details, settings):
+def test_register_new_customer_tc_f7_ep_01(account_page, guest_details, settings):
     account_page.open_register()
     account_page.fill_registration(guest_details)
     account_page.submit_registration()
@@ -17,7 +17,7 @@ def test_register_new_customer(account_page, guest_details, settings):
 
 
 @pytest.mark.req("REQ-09")
-def test_register_rejects_empty_first_name(account_page, guest_details, settings):
+def test_register_rejects_empty_first_name_tc_f7_bva_01(account_page, guest_details, settings):
     account_page.open_register()
     account_page.fill_registration(guest_details, firstname="")
     account_page.submit_registration()
@@ -28,7 +28,7 @@ def test_register_rejects_empty_first_name(account_page, guest_details, settings
 
 
 @pytest.mark.req("REQ-10")
-def test_login_lockout_after_five_failed_attempts(
+def test_login_lockout_after_five_failed_attempts_tc_f7_bva_24(
     account_page, context, guest_details, settings
 ):
     account_page.open_register()
