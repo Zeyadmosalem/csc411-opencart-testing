@@ -20,6 +20,7 @@ composer install                                                                
 | `composer test:component` | component tests (`tests/component`): one OpenCart class, every collaborator a double, no database |
 | `composer test:integration` | integration tests (`tests/integration`): real classes against the Docker database (start it first, see `docker/README.md`) |
 | `composer test:tdd` | the code written test-first (`tests/tdd`, `src/`) |
+| `scripts/run-all.sh` (Windows: `powershell -ExecutionPolicy Bypass -File scripts\run-all.ps1`) | everything above in the `tests` container, in order, with logs in `test-results/` (see the main README) |
 | `scripts/coverage.sh initial` / `final` | white-box coverage with Xdebug (see `coverage/README.md`) |
 | `vendor/bin/phpunit --testdox` | same, listing every test by its test-case ID |
 | `vendor/bin/phpunit --group known-defect` | only the tests that reproduce a logged defect; these fail on purpose and are left out of the normal run |

@@ -1,0 +1,55 @@
+# ONE COMMAND for the whole automated functional suite (spec part G), Windows version of
+# scripts/run-all.sh. Run from any folder:
+#
+#   powershell -ExecutionPolicy Bypass -File scripts\run-all.ps1
+#
+# (-ExecutionPolicy Bypass is needed in Windows PowerShell 5.1, whose default policy blocks
+# local scripts; PowerShell 7 can run .\scripts\run-all.ps1 directly.)
+#
+# Same steps as run-all.sh: Docker up, database reset, PHPUnit stages in the "tests"
+# container (doubles -> component -> tdd -> integration, then known-defect report-only),
+# then pytest system/acceptance tests if there are any. Logs: test-results\<UTC date_time>\.
+$ErrorActionPreference = 'Continue'
+Set-Location (Join-Path $PSScriptRoot '..')
+
+$stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd_HHmm')
+$out = "test-results/$stamp"
+New-Item -ItemType Directory -Force $out | Out-Null
+Write-Host "Logs: $out"
+git diff --quiet HEAD -- . ':!test-results'
+$dirty = if ($LASTEXITCODE -ne 0) { ' + uncommitted changes' } else { '' }
+"Run $stamp UTC on $(git rev-parse --abbrev-ref HEAD) at $(git rev-parse --short HEAD)$dirty" | Set-Content "$out/run-info.txt"
+
+Write-Host '==> 1. Docker environment'
+docker compose up -d --build --wait *> "$out/docker.txt"
+if ($LASTEXITCODE -ne 0) { Write-Host "Docker environment did not start (see $out/docker.txt)"; exit 1 }
+docker compose --profile tools build tests *>> "$out/docker.txt"
+if ($LASTEXITCODE -ne 0) { Write-Host "tests image did not build (see $out/docker.txt)"; exit 1 }
+
+Write-Host '==> 2. Reset the database'
+& (Join-Path $PSScriptRoot 'reset-db.ps1') *> "$out/reset.txt"
+if (-not $?) { Write-Host "Reset failed (see $out/reset.txt)"; exit 1 }
+
+Write-Host '==> 3. PHPUnit stages'
+docker compose run --rm -T tests bash scripts/phpunit-stages.sh $out
+$status = $LASTEXITCODE
+
+Write-Host '==> 4. System and acceptance tests (pytest)'
+$pyTests = Get-ChildItem -Path tests/system, tests/acceptance -Recurse -Filter 'test_*.py' -ErrorAction SilentlyContinue
+if ($status -ne 0) {
+    $line = 'system/acceptance  SKIP  a required PHPUnit stage failed'
+} elseif ($pyTests) {
+    python -m pytest tests/system tests/acceptance "--junitxml=$out/system-acceptance.xml" *> "$out/system-acceptance.txt"
+    $last = (Get-Content "$out/system-acceptance.txt" -Tail 1)
+    if ($LASTEXITCODE -eq 0) { $line = "system/acceptance  PASS  $last" } else { $line = "system/acceptance  FAIL  $last"; $status = 1 }
+} else {
+    $line = 'system/acceptance  SKIP  no pytest tests in tests/system or tests/acceptance yet'
+}
+Write-Host $line
+Add-Content "$out/summary.txt" $line
+
+Write-Host ''
+Write-Host "Summary ($out/summary.txt):"
+Get-Content "$out/summary.txt"
+if ($status -eq 0) { Write-Host 'RESULT: PASS' } else { Write-Host 'RESULT: FAIL' }
+exit $status
