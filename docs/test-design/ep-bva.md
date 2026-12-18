@@ -182,7 +182,7 @@ Closes the traceability gap for REQ-04. Product **1002** *CSC411 Colour Option S
 | TC-F2-EP-03 | EP3-V1 | Product 1002, choose Red, Add to Cart | Added; success message; cart shows the line with the option "Red"; 25.00 | REQ-04 |
 | TC-F2-EP-04 | EP3-V1 | Product 1002, choose Blue, Add to Cart | Added; cart line shows "Blue" | Second valid value, so both options work |
 | TC-F2-EP-05 | EP3-I3 | Add request with an option value id that does not belong to the product | **Behaviour not documented in the repo**: REQ-04 only covers a missing option. Expected from the requirement: not added. Record the actual result and raise a finding if the item is added | Robustness check beyond the requirement wording; marked exploratory |
-| TC-F2-EP-06 | EP3-V2 / I4 | Text option with a validation pattern: a matching and a non-matching value | Matching value: added. Non-matching: not added, error on that option. **Blocked: no seeded product has a text option with a pattern**, so this needs a seed addition (Moustafa) before it can run | REQ-04, second sentence |
+| TC-F2-EP-06 | EP3-V2 / I4 | Text option with a validation pattern: a matching and a non-matching value | Matching value: added. Non-matching: not added, error on that option. Runs against seeded product 1008 (text option "Engraving code", pattern `/^[A-Z]{3}-[0-9]{4}$/`; `ABC-1234` added, `n/a` rejected) | REQ-04, second sentence |
 
 ## 9. EP and BVA – Login lockout (REQ-10, feature F7)
 
@@ -232,7 +232,7 @@ Observation on TC-F7-EP-06: its 97-character address has an 85-character local p
 
 Requirement coverage by this file: REQ-01, 02 (EP, including category-limited search), REQ-03, 05, 06 (BVA quantity), REQ-04 (EP), REQ-07b/c (BVA), REQ-09 (EP, BVA), REQ-10 (EP, BVA), REQ-14 (BVA). Not covered here (other techniques): REQ-07 decision table, REQ-08, REQ-12, REQ-13. **REQ-11 (checkout conditions) has no case in this file or elsewhere yet; it is a known coverage gap (risk register R-06).**
 
-Execution notes: expected FAIL on purpose: TC-F4-BVA-06 (known defect). Open or unverified: TC-F7-BVA-27 (instant not defined). Resolved since v1.1: TC-F3-BVA-01 (quantity -1 removes the line, invariant holds); TC-F2-EP-05 is a confirmed defect (xfail, see `pending-defects-sa04-sa05.md`). Blocked: TC-F2-EP-06 (needs seed data).
+Execution notes: expected FAIL on purpose: TC-F4-BVA-06 (known defect). Open or unverified: TC-F7-BVA-27 (instant not defined). Resolved since v1.1: TC-F3-BVA-01 (quantity -1 removes the line, invariant holds); TC-F2-EP-05 is a confirmed defect (xfail, see `pending-defects-sa04-sa05.md`).
 
 ## Changelog
 

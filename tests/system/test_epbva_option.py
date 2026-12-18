@@ -80,8 +80,29 @@ def test_option_unknown_value_id_is_not_added(shop, option, case):
     assert cart.empty, f"item with an option value that does not belong to the product was added: {response}"
 
 
-@pytest.mark.skip(reason="TC-F2-EP-06 blocked: no seeded product has a text option with a "
-                         "validation pattern (needs a seed addition by Moustafa)")
-@pytest.mark.parametrize("value", [pytest.param("n/a", id="TC-F2-EP-06")])
-def test_text_option_pattern(value):
-    pass
+TEXT_PRODUCT = 1008
+
+
+def _text_option_id(shop):
+    """product_option_id of the text option on product 1008, read from the product page."""
+    page = shop._get("product/product", product_id=TEXT_PRODUCT).text
+    return re.search(r'name="option\[(\d+)\]"', page).group(1)
+
+
+@pytest.mark.parametrize("value, accepted", [
+    pytest.param("ABC-1234", True, id="TC-F2-EP-06-match"),
+    pytest.param("n/a", False, id="TC-F2-EP-06-nomatch"),
+])
+def test_text_option_pattern(shop, value, accepted):
+    """TC-F2-EP-06: text option pattern /^[A-Z]{3}-[0-9]{4}$/ on product 1008 (seed).
+
+    Matching value: added. Non-matching: not added, error keyed to that option.
+    """
+    option_id = _text_option_id(shop)
+    response = shop.add(TEXT_PRODUCT, 1, option={option_id: value})
+    if accepted:
+        assert "success" in response, response
+        assert len(shop.cart().lines) == 1
+    else:
+        assert f"option_{option_id}" in response.get("error", {}), response
+        assert shop.cart().empty
