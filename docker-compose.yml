@@ -59,3 +59,19 @@ services:
       # the WSL port relay on Windows). admin / admin123 is a test password: use the stack
       # only on a trusted network and stop it when not testing (docker compose down).
       - "8080:80"
+
+  # PHPUnit runner (scripts/run-all.*, coverage). Not started by "docker compose up".
+  tests:
+    build: ./docker/tests
+    image: csc411-opencart-tests:php8.2
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CSC411_DB_HOST: db
+      CSC411_DB_PORT: "3306"
+      TZ: UTC
+    volumes:
+      - ./:/app
+    working_dir: /app
