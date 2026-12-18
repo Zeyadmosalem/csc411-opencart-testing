@@ -10,7 +10,7 @@
 | Static analysis | PHPStan at OpenCart's own level 6 on the in-scope modules ([`phpstan-files.txt`](phpstan-files.txt)) | Must report 0 errors |
 | Static analysis | PHPStan level 8 on the same files | Report only (uploaded as the `phpstan-level8` artifact); the 266 findings are triaged in [`docs/static-analysis/phpstan-triage.md`](../docs/static-analysis/phpstan-triage.md) |
 | Test tooling | Install `requirements.txt` (pytest, pytest-playwright, pytest-bdd, requests) and check they import | Must install cleanly |
-| PHPUnit stage | `scripts/run-all.sh --phpunit-only` (doubles, component, tdd, integration; known-defect report-only), skipped unless `ENABLE_PHPUNIT_STAGE=true` | Required stages must pass; see below |
+| PHPUnit stage | `scripts/run-all.sh --phpunit-only` (doubles, component, tdd, integration; known-defect report-only), runs when `ENABLE_PHPUNIT_STAGE=true` (set 18 Dec 2026) | Required stages must pass; see below |
 | System tests | Docker Compose + reset + pytest/Playwright EP/BVA suite (`tests/system`) | Must pass (strict xfail); 0 skipped |
 | Acceptance, HTTP integration, smoke | `tests/acceptance` (pytest-bdd), `tests/http_integration`, `tests/test_framework_smoke.py` on the same stack and reset, after `tests/system` | Each must pass |
 
@@ -40,11 +40,11 @@ Job `phpunit-stage` (see next section) sits between them: `system-tests` waits f
 
 Workflow settings: `permissions: contents: read`, concurrency group per workflow and ref with `cancel-in-progress` (a new push cancels the older run on the same ref), job timeouts of 20 / 10 / 30 / 30 minutes, actions pinned to major tags (`actions/checkout@v4`, `actions/setup-python@v5`, `actions/upload-artifact@v4`, `shivammathur/setup-php@v2`).
 
-## PHPUnit stage (ready, off by default)
+## PHPUnit stage (on since 18 Dec 2026)
 
 Job `phpunit-stage` runs `bash scripts/run-all.sh --phpunit-only`: it starts the Docker stack, resets the database and runs, inside the `tests` container (PHP 8.2 + Xdebug, `composer install` and the OpenCart `sut/` checkout happen there), the stages **doubles, component, tdd, integration**, which must pass, then the report-only `known-defect` group (DEF-001, DEF-002), which is listed as XFAIL and never fails the job. `--phpunit-only` skips the pytest stage because `system-tests` runs it in its own job. The job is guarded by `if: vars.ENABLE_PHPUNIT_STAGE == 'true'`, so today it is skipped. Every script it needs is on `main`.
 
-Switch it on:
+Switch it on (done: variable set on 18 Dec 2026, first green run on all four jobs is 50400939092):
 
 1. In GitHub: Settings, Secrets and variables, Actions, Variables, new repository variable `ENABLE_PHPUNIT_STAGE` = `true`. (Or delete the `if:` line of the job.)
 2. Push a branch and check that `phpunit-stage` goes green before `system-tests` starts (it runs after `static-analysis` and `test-tooling`). The step log ends with the stage summary (`doubles PASS ...`, `known-defect XFAIL ...`).
