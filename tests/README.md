@@ -35,7 +35,7 @@ Test files end in `Test.php`. Put the test-case ID at the start of each test's `
 
 The coupon tests use the base coupon and base situation of the decision table (`docs/test-design/decision-table.md`, section 4) and make exactly one condition false per rejection test.
 
-**Known defect:** TC-F4-CT-15 (end date = today) fails because the coupon is read as ending at 00:00 on its end date, against the team's decision that the end date is inclusive (RR-05).
+**Known defect:** TC-F4-CT-15 (end date = today) fails because the coupon is read as ending at 00:00 on its end date, against the team's decision that the end date is inclusive (RR-05). This is DEF-001. The fix, written test-first (`src/Coupon/CouponDateWindow.php`, `tests/tdd/`), is `patches/DEF-001-coupon-end-date.patch`; `scripts/confirm-def-001.sh` applies it, runs the confirmation and regression tests, and restores the unfixed release (log: `test-results/confirmation/DEF-001-confirmation.txt`).
 
 ## Integration tests (`tests/integration`)
 

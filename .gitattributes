@@ -3,3 +3,5 @@
 *.sql  text eol=lf
 docker/** text eol=lf
 *.ps1  text eol=crlf
+# Patches for sut/ must keep LF so git apply works on every platform
+*.patch text eol=lf
