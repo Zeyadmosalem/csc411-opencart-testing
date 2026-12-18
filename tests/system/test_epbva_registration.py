@@ -88,3 +88,57 @@ def test_last_name_length(shop, lastname, accepted):
     else:
         email, _ = _assert_rejected(shop, "lastname", lastname=lastname)
         assert _accounts(email) == 0
+
+
+# ------------------------------------------- password and e-mail length (BVA)
+# ep-bva.md section 10 (v1.2). REQ-09: password 6-40 characters, e-mail at most 96.
+PASSWORD = [pytest.param(n, ok, id=f"TC-F7-BVA-{i}") for i, (n, ok) in zip(
+    range(15, 21), [(5, False), (6, True), (7, True), (39, True), (40, True), (41, False)])]
+
+
+@pytest.mark.parametrize("length,accepted", PASSWORD)
+def test_password_length(shop, length, accepted):
+    password = "Aa1!" + "x" * (length - 4)
+    assert len(password) == length
+    if accepted:
+        _assert_created(shop, password=password)
+    else:
+        email, _ = _assert_rejected(shop, "password", password=password)
+        assert _accounts(email) == 0
+
+
+def _email_of_length(total):
+    """Well-formed address of exactly `total` characters (local part and labels within RFC limits)."""
+    local = "u" + uuid_part()
+    domain_len = total - len(local) - 1
+    assert 4 <= domain_len <= 120
+    labels, remaining = [], domain_len - len(".com")
+    while remaining > 0:
+        n = min(remaining, 50)
+        if remaining - n == 1:  # never leave a 1-char remainder that would need a dot
+            n -= 1
+        labels.append("d" * n)
+        remaining -= n + 1  # label plus its dot
+    address = f"{local}@{'.'.join(labels)}.com"
+    assert len(address) == total, (len(address), total)
+    return address
+
+
+def uuid_part():
+    return unique_email("")[1:11]
+
+
+@pytest.mark.parametrize("length,accepted", [
+    pytest.param(96, True, id="TC-F7-BVA-21"),
+    pytest.param(97, False, id="TC-F7-BVA-22"),
+])
+def test_email_length(shop, length, accepted):
+    email = _email_of_length(length)
+    assert len(email) == length
+    if accepted:
+        _assert_created(shop, email=email)
+    else:
+        response = shop.register(email=email)
+        assert "email" in response.get("error", {}), response
+        assert not _created(response)
+        assert _accounts(email) == 0
