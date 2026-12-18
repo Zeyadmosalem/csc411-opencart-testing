@@ -85,7 +85,7 @@ These pytest folders are also run by `scripts/run-all.sh` (the acceptance folder
 OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 python -m pytest tests/acceptance tests/http_integration tests/test_framework_smoke.py
 ```
 
-Four of Abdelrahman's system tests skip unless these seed variables are set (values from `docker/README.md`): `OC_MIN_QTY_PRODUCT_ID=1001 OC_OUT_OF_STOCK_PRODUCT_ID=1004 OC_COUPON_VALID=TEST10P OC_COUPON_EXPIRED=TESTEXPIRED`. CI does not set them, so those four show as skipped there (see `report/completion-report.md`).
+Four of Abdelrahman's system tests skip unless these seed variables are set (values from `docker/README.md`): `OC_MIN_QTY_PRODUCT_ID=1001 OC_OUT_OF_STOCK_PRODUCT_ID=1004 OC_COUPON_VALID=TEST10P OC_COUPON_EXPIRED=TESTEXPIRED`. CI sets them (run 50404548791: 0 skipped).
 
 ### Run the performance tests
 
