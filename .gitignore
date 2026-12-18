@@ -8,3 +8,8 @@ phpstan-level8.txt
 __pycache__/
 .pytest_cache/
 .venv/
+
+# PHP (Composer / PHPUnit)
+/vendor/
+.phpunit.cache/
+/coverage-html/

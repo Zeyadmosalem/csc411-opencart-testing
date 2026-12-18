@@ -1,0 +1,30 @@
+{
+    "name": "csc411/opencart-testing",
+    "description": "CSC411 V&V test suite for OpenCart 4.1.0.4 (system under test checked out in sut/).",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "ext-mbstring": "*",
+        "ext-mysqli": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CSC411\\Tests\\Doubles\\": "tests/doubles/",
+            "CSC411\\Tests\\Component\\": "tests/component/",
+            "CSC411\\Tests\\Integration\\": "tests/integration/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:component": "phpunit --testsuite component",
+        "test:integration": "phpunit --testsuite integration",
+        "test:doubles": "phpunit --testsuite doubles"
+    }
+}
