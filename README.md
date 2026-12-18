@@ -50,7 +50,7 @@ scripts/run-all.sh                                              # Linux, macOS, 
 powershell -ExecutionPolicy Bypass -File scripts\run-all.ps1    # Windows PowerShell
 ```
 
-It starts the Docker environment, resets the database, then runs the PHPUnit stages in a `tests` container (PHP 8.2 with Xdebug, so only Docker is needed): **doubles → component → tdd → integration**, stopping at the first failing stage. Tests that reproduce an open defect (`known-defect` group, e.g. DEF-001) run after them and are reported as XFAIL without failing the suite. The pytest system and acceptance tests in `tests/system` and `tests/acceptance` run last when there are any. Logs go to `test-results/<UTC date_time>/` (console, JUnit XML and testdox per stage, plus `summary.txt`); the exit code is 0 only when every required stage passed.
+It starts the Docker environment, resets the database, then runs the PHPUnit stages in a `tests` container (PHP 8.2 with Xdebug, so only Docker is needed): **doubles → component → tdd → integration**, stopping at the first failing stage. Tests that reproduce an open defect (`known-defect` group: DEF-001 and DEF-002) run after them and are reported as XFAIL without failing the suite. The pytest system and acceptance tests in `tests/system` and `tests/acceptance` run last when there are any. Logs go to `test-results/<UTC date_time>/` (console, JUnit XML and testdox per stage, plus `summary.txt`); the exit code is 0 only when every required stage passed.
 
 Windows PowerShell 5.1 blocks local `.ps1` scripts by default, hence `-ExecutionPolicy Bypass` (also for `scripts\reset-db.ps1`); PowerShell 7 can run `.\scripts\run-all.ps1` directly.
 

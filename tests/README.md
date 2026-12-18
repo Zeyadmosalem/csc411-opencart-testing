@@ -58,7 +58,7 @@ Every test runs inside a database **transaction that is rolled back** in `tearDo
 | --- | --- | --- | --- |
 | `CatalogCartIntegrationTest.php` | Catalog ↔ Cart | REQ-03, REQ-05, REQ-06 | TC-F2-IT-01 (cart shows catalogue name, model, price, total), TC-F3-IT-02 (stock, minimum and status flags from the catalogue) |
 | `CartCouponIntegrationTest.php` | Cart ↔ Coupons | REQ-07(e), (f), (g) | TC-F4-IT-03 (product-restricted coupon follows the cart), TC-F4-IT-04 (usage history and login from the database), TC-F4-IT-07 (category coupon includes subcategories through `oc_category_path`, which the component test TC-F4-CT-13 cannot reach) |
-| `CartOrderIntegrationTest.php` | Cart ↔ Order ↔ stock ↔ Coupons | REQ-12, REQ-13 | TC-F5-IT-05 (order placed: Pending, stock 5 → 4, coupon use recorded), TC-F6-IT-06 (order cancelled: restock, coupon use removed) |
+| `CartOrderIntegrationTest.php` | Cart ↔ Order ↔ stock ↔ Coupons | REQ-12, REQ-13 | TC-F5-IT-05 (order placed: Pending, stock 5 → 4, coupon use recorded), TC-F6-IT-06 (order cancelled: restock, coupon use removed), TC-F6-IT-08 (`known-defect`: a forbidden change Canceled → Processing is accepted, DEF-002) |
 
 ## Shared test doubles (`tests/doubles`, risk R-11)
 

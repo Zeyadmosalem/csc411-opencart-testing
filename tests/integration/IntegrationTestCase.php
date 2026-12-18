@@ -47,6 +47,7 @@ abstract class IntegrationTestCase extends TestCase
 
     // Default OpenCart order statuses (oc_order_status)
     protected const STATUS_PENDING = 1;
+    protected const STATUS_PROCESSING = 2;
     protected const STATUS_CANCELED = 7;
 
     protected Registry $registry;

@@ -41,7 +41,7 @@ for stage in doubles component tdd integration; do
     fi
 done
 
-# Report only: these reproduce open defects (DEF-001) and are expected to fail until fixed.
+# Report only: these reproduce open defects (DEF-001, DEF-002) and are expected to fail until fixed.
 # XFAIL = failed as expected (defect still there); XPASS = now passes (defect fixed: remove the group).
 run_stage known-defect XPASS XFAIL --group known-defect || true
 exit 0

@@ -5,6 +5,7 @@ namespace CSC411\Tests\Integration;
 
 use Opencart\Catalog\Model\Checkout\Order;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\TestDox;
 
 /**
@@ -48,6 +49,27 @@ final class CartOrderIntegrationTest extends IntegrationTestCase
             array_map('intval', array_column($this->rows("SELECT `order_status_id` FROM `oc_order_history` WHERE `order_id` = '$orderId' ORDER BY `order_history_id`"), 'order_status_id')),
             'both changes are in the order history'
         );
+    }
+
+    /**
+     * DEF-002 (REQ-13, RR-08): the state model allows Pending → Processing → Shipped → Complete
+     * and → Canceled from Pending, Processing or Shipped; Complete and Canceled are final.
+     * OpenCart accepts every change, and re-opening a cancelled order takes the stock again.
+     */
+    #[Group('known-defect')]
+    #[TestDox('TC-F6-IT-08 (REQ-13, DEF-002): a forbidden status change (Canceled → Processing) is refused and leaves stock alone [expected to fail]')]
+    public function testForbiddenTransitionIsRefused(): void
+    {
+        $orderId = $this->placeOrderWithCoupon();
+        $orders = $this->model('checkout/order');
+        $orders->addHistory($orderId, self::STATUS_CANCELED, 'Cancelled');
+        self::assertSame(5, $this->stock(self::PRODUCT_STOCK5), 'restocked by the valid cancel');
+
+        $orders->addHistory($orderId, self::STATUS_PROCESSING, 'Re-opened by mistake');   // not in the state model
+
+        self::assertSame(self::STATUS_CANCELED, (int)$this->value("SELECT `order_status_id` FROM `oc_order` WHERE `order_id` = '$orderId'"),
+            'DEF-002: a final state must not be left');
+        self::assertSame(5, $this->stock(self::PRODUCT_STOCK5), 'DEF-002: stock must not be taken again');
     }
 
     /** Customer 1000 buys 1 × product 1000 (50.00) with TEST10P (10 %) and the order is confirmed as Pending. */
