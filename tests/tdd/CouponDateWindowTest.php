@@ -51,4 +51,19 @@ final class CouponDateWindowTest extends TestCase
     {
         self::assertFalse(CouponDateWindow::contains('2026-12-19', self::NO_DATE, new DateTimeImmutable('2026-12-18 23:59:59')));
     }
+
+    #[TestDox('TC-F4-TDD-06: a date that is not a real Y-m-d calendar date is refused, so days are never compared wrongly')]
+    public function testMalformedDateIsRefused(): void
+    {
+        $now = new DateTimeImmutable('2026-12-18 10:00:00');
+
+        foreach (['2026-1-5', '2026-02-30', '18/12/2026', ''] as $bad) {
+            try {
+                CouponDateWindow::contains(self::NO_DATE, $bad, $now);
+                self::fail("'$bad' was accepted as an end date");
+            } catch (\InvalidArgumentException $e) {
+                self::assertStringContainsString($bad === '' ? 'empty' : $bad, $e->getMessage());
+            }
+        }
+    }
 }
