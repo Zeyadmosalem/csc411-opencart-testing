@@ -8,7 +8,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 
 | ID | Title | Requirement | Test case | Severity | Priority | Status | Found by | Date | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DEF-001 | Coupon is rejected on its end date | REQ-07(b) | TC-F4-DT-12 | Major | High | Confirmed | Osama | 17 Dec 2026 | [DEF-001-endstoday-rejected.png](evidence/DEF-001-endstoday-rejected.png) |
+| DEF-001 | Coupon is rejected on its end date | REQ-07(b) (SA-07, RR-05) | TC-F4-DT-12; TC-F4-BVA-06 (expected FAIL, not run yet); TC-F4-CT-15 (pending #8) | Major | High | Confirmed | Osama | 17 Dec 2026 | [DEF-001-endstoday-rejected.png](evidence/DEF-001-endstoday-rejected.png) |
 | DEF-002 | The admin can move an order to any status; all 14 invalid transitions are accepted | REQ-13 (RR-08) | TC-F6-ST-07 to 20 | Major | Medium | Confirmed | Osama | 17 Dec 2026 | [history page 1](evidence/DEF-002-order1-history-page1.png), [page 2](evidence/DEF-002-order1-history-page2.png), [page 3](evidence/DEF-002-order1-history-page3.png), [Complete to Shipped](evidence/DEF-002-complete-to-shipped-accepted.png) |
 
 ## 2. Defect details
@@ -17,8 +17,8 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 
 | Field | Value |
 | --- | --- |
-| Requirement | REQ-07(b): the coupon is valid from the start date to the end date; the team decided on 6 Dec that the end date is **inclusive** (RR-05) |
-| Test case | TC-F4-DT-12 (rule R1, end date = today) |
+| Requirement | REQ-07(b): the coupon is valid from the start date to the end date; the team decided on 6 Dec that the end date is **inclusive** (RR-05); static analysis finding SA-07 (`catalog/model/marketing/coupon.php:29`) |
+| Test cases | TC-F4-DT-12 (rule R1, end date = today; failed on 17 Dec); TC-F4-BVA-06 (end day boundary in `ep-bva.md` v1.1, expected to FAIL, not run yet); TC-F4-CT-15 (automated reproduction, group `known-defect`, pending #8) |
 | Environment | Docker test environment, OpenCart 4.1.0.4, Chromium, reset to baseline, 17 Dec 2026 about 19:40 (Cairo) |
 | Test data | Coupon `TESTENDSTODAY` (10 %, ends 17/12/2026); product *CSC411 Plain Taxable Item* (sub-total 100.00); guest shopper |
 
@@ -30,11 +30,13 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 
 **Expected result:** The coupon is accepted on its end date and the discount (-10.00) appears in the totals.
 
-**Actual result:** The warning "Coupon is either invalid, expired or reached its usage limit!" appears and no discount is applied. In the same cart, `TEST10P` was accepted, so the cart and the coupon feature work.
+**Actual result:** The warning "Coupon is either invalid, expired or reached its usage limit!" appears and no discount is applied. In the same cart, `TEST10P` was accepted, so the cart and the coupon feature work. The screenshot was taken with `TEST10P` already applied (the totals show Coupon TEST10P -10.00 and Total 110.00), so the 100.00 sub-total is the cart before any coupon, and the 110.00 total already includes that earlier coupon; the warning is the answer to `TESTENDSTODAY`.
 
 **Severity reasoning:** Major. A customer cannot use a valid coupon on its last day. There is no data loss and the feature works on other days.
 
-**Notes:** Confirms the Docker README note (reproduced 15 Dec by the environment owner). The code appears to stop the coupon at 00:00 at the start of the end date (RR-05). Root cause analysis is planned (step 21).
+**Notes:** Confirms the Docker README note (reproduced 15 Dec by the environment owner). The code appears to stop the coupon at 00:00 at the start of the end date (SA-07, RR-05). A fix patch exists (`patches/DEF-001-coupon-end-date.patch`, PR #11, pending merge) and was confirmed by hand on 18 Dec (see the confirmation section below); the written root cause analysis is part of PR #12 (pending).
+
+**Sub-total 100.00 versus 101.00:** the rejection run (17 Dec) used *CSC411 Plain Taxable Item* (sub-total 100.00). The confirmation screenshot of 18 Dec shows a different cart: *iPhone* (model `product 11`), sub-total 101.00, discount -10.10. So the two runs did not use the same product, which explains the different amounts. The confirmation therefore shows the fix works for a coupon ending today, but it is not a like-for-like repeat of the rejected cart; to be reconciled by Osama (repeat with *CSC411 Plain Taxable Item*, or state the product in the confirmation table).
 
 ### DEF-002 – Any order status change is accepted, including the 14 invalid ones
 
@@ -83,8 +85,11 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 | Source | Candidate | How to check |
 | --- | --- | --- |
 | SA-04, SA-05 | Silent `json_encode` failures found by PHPStan | Needs a component test (Moustafa) |
+| SA-09, RR-04 | `Cart::update()` accepts any integer, including negative quantities, without validation | Run TC-F3-BVA-01 (quantity -1 on product 1001); record what the cart does |
+| EX-05 | Searching `%` lists the whole catalogue (wildcard meaning) | Observation, Minor; run TC-F1-EP-10 and decide with the test lead whether it is a defect |
+| EX-07 | Add-to-cart request with quantity 0 or `abc` answers "Success" while adding nothing; `-1` lowered an existing line by one (hand-made HTTP request only) | Open question from `docs/exploratory/exploratory-session-01.md`; related to TC-F3-BVA-01; the requirement does not say what quantity is accepted |
 
-Candidates move to the register only after a run of ours produces evidence.
+Candidates move to the register only after a run of ours produces evidence. The decisions listed as open in the exploratory report and in DEF-002 (accepted risk, guest coupon per customer, stock on cancel) are not taken here; they are for the team.
 
 ## DEF-001 - confirmation and regression (18 Dec 2026)
 

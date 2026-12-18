@@ -1,34 +1,40 @@
 # Test Case Catalogue
 
-**Owner:** Osama Rafat Saad · **Version:** 0.1 draft (17 Dec 2026) · **Sources:** `ep-bva.md` (Zeyad), `decision-table.md` and `state-model.md` (Osama)
+**Owner:** Osama Rafat Saad · **Version:** 0.2 draft (18 Dec 2026, re-synced with `ep-bva.md` v1.1, PR #13) · **Sources:** `ep-bva.md` (Zeyad), `decision-table.md` and `state-model.md` (Osama)
 
-One row per test case ID. Status: Not run, Pass, Fail. A failed case links to its defect in `defects/defect-register.md`. Automated tests use the ID in their name (Section 5 of the team brief). IDs written as a range (for example `TC-F7-BVA-15..20`) stand for several cases that are still planned.
+One row per test case ID, except that two rows (`TC-F7-BVA-15..20` and `TC-F7-BVA-21..22`) stand for several planned IDs. **Rows** counts lines of the table; **IDs** counts individual test cases (a range row counts once as a row and as its number of IDs). Status: Not run, Pass, Fail, Blocked. A failed case links to its defect in `defects/defect-register.md`. Automated tests use the ID in their name (Section 5 of the team brief).
+
+**Source of truth:** this `.md` file is the source of truth for `test-case-catalogue.xlsx`. The `.xlsx` is not updated by this edit and must be regenerated from the `.md` by Osama.
+
+Not run yet means no execution of ours exists. Two cases carry a note in the expected result: TC-F4-BVA-06 is expected to FAIL (DEF-001, known), and TC-F2-EP-06 is Blocked (no seeded product has a text option with a pattern).
 
 ## Summary
 
 | Technique | Rows |
 | --- | --- |
-| EP | 16 |
-| BVA | 35 |
+| EP | 24 |
+| BVA | 52 |
 | Decision table | 14 |
 | State transition | 24 |
 
 | Feature | Rows |
 | --- | --- |
 | F1 | 10 |
-| F7 | 22 |
-| Catalog | 16 |
-| F3 | 1 |
-| F4 | 16 |
+| F2 | 6 |
+| F3 | 7 |
+| F4 | 21 |
 | F6 | 24 |
+| F7 | 30 |
+| Catalog | 16 |
 
 | Status | Rows |
 | --- | --- |
-| Not run | 53 |
+| Not run | 77 |
 | Pass | 21 |
 | Fail | 15 |
+| Blocked | 1 |
 
-Total rows: 89.
+Total rows: 114. Total IDs: 120 (the 114 rows plus 6 more, because `TC-F7-BVA-15..20` stands for 6 IDs and `TC-F7-BVA-21..22` for 2). 112 IDs are fully specified and 8 are still planned (password and e-mail length). Run results exist for 36 rows (21 Pass, 15 Fail), all from the decision table and state model runs of 17 Dec; none of the cases added in this version has been run.
 
 ## Catalogue
 
@@ -82,16 +88,41 @@ Total rows: 89.
 | TC-CAT-BVA-16 | Catalog | REQ-14 | BVA | Review rating 6 (sent in the HTTP request) | Rejected for 0 and 6; accepted for 1 and 5 | Low | Not run | - |
 | TC-F7-BVA-15..20 | F7 | REQ-09 | BVA (planned) | Password length 5, 6, 7, 39, 40, 41 | Error for 5 and 41; accepted otherwise | Medium | Not run | - |
 | TC-F7-BVA-21..22 | F7 | REQ-09 | BVA (planned) | E-mail length 96 and 97 | Accepted at 96; error at 97 | Medium | Not run | - |
-| TC-F3-BVA-01..06 | F3 | REQ-03/05/06 | BVA (planned) | Cart quantity of Apple Cinema 30" (min 2): -1, 0, 1, 2, 3, stock+1 | Per requirement | High | Not run | - |
-| TC-F4-BVA-01..03 | F4 | REQ-07c | BVA (planned) | Sub-total 99.99, 100.00, 100.01 vs minimum total 100.00 | Rejected, accepted, accepted | High | Not run | - |
-| TC-F4-BVA-04..07 | F4 | REQ-07b | BVA (planned) | Today vs coupon dates: day before start, start day, end day, day after end | Rejected, accepted, accepted, rejected | High | Not run | - |
+| TC-F7-BVA-23 | F7 | REQ-10 | BVA | Lockout: 4 failed logins (limit - 1), then the correct password (customer 1002) | Login succeeds; account page shown | High | Not run | - |
+| TC-F7-BVA-24 | F7 | REQ-10 | BVA | Lockout: 5 failed logins (limit), then the correct password | Login refused with a warning; not signed in | High | Not run | - |
+| TC-F7-BVA-25 | F7 | REQ-10 | BVA | Lockout: 6 failed logins (limit + 1), then the correct password | Login refused with a warning; not signed in | High | Not run | - |
+| TC-F7-BVA-26 | F7 | REQ-10 | BVA | Lockout: 5 failures, last failure set to 59 minutes ago, then the correct password | Refused | High | Not run | - |
+| TC-F7-BVA-27 | F7 | REQ-10 | BVA | Lockout: 5 failures, last failure set to 60 minutes ago, then the correct password | Allowed per the code reading (RR-10); the instant is not settled by the requirement, so a different result is an ambiguity to report | High | Not run | - |
+| TC-F7-BVA-28 | F7 | REQ-10 | BVA | Lockout: 5 failures, last failure set to 61 minutes ago, then the correct password | Login succeeds | High | Not run | - |
+| TC-F7-EP-07 | F7 | REQ-10 | EP | Lockout counter cleared: 4 wrong, 1 correct, 4 wrong, then the correct password | Final login succeeds (counter restarted at the success) | High | Not run | - |
+| TC-F7-EP-08 | F7 | REQ-10 | EP | Lockout is per e-mail: lock customer 1002, then log in as customer 1000 with the correct password | Customer 1000 logs in normally | High | Not run | - |
+| TC-F2-EP-01 | F2 | REQ-04 | EP | Product 1002 (CSC411 Colour Option Shirt), required option left at "--- Please Select ---", Add to Cart | Not added; field-level error names the option; cart count unchanged | Medium | Not run | - |
+| TC-F2-EP-02 | F2 | REQ-04 | EP | Add request for product 1002 with no option parameter (HTTP only) | Not added; option error for the required option; cart unchanged | Medium | Not run | - |
+| TC-F2-EP-03 | F2 | REQ-04 | EP | Product 1002, choose Red, Add to Cart | Added; cart line shows option Red; 25.00 | Medium | Not run | - |
+| TC-F2-EP-04 | F2 | REQ-04 | EP | Product 1002, choose Blue, Add to Cart | Added; cart line shows option Blue | Medium | Not run | - |
+| TC-F2-EP-05 | F2 | REQ-04 | EP | Add request with an option value id that does not belong to product 1002 (HTTP only, exploratory) | Expected: not added. Behaviour not documented in the repo (beyond REQ-04): record the actual result, raise a finding if it is added | Medium | Not run | - |
+| TC-F2-EP-06 | F2 | REQ-04 | EP | Text option with a validation pattern: one matching and one non-matching value | Matching added; non-matching not added with an error on that option | Medium | Blocked: needs seeded product | - |
+| TC-F3-BVA-01 | F3 | REQ-03/05/06 | BVA | Below 0: product 1001 (CSC411 Minimum Three Pack) in cart, set quantity -1 (sent directly in the HTTP request if the form blocks it) | No negative quantity or negative line total, sub-total does not drop; line rejected unchanged or treated as 0 and removed. Actual behaviour unknown (RR-04, SA-09); record what happens | High | Not run | - |
+| TC-F3-BVA-02 | F3 | REQ-03/05/06 | BVA | Zero: product 1001 in cart, set quantity 0 | Line removed; totals recalculated; if it was the only line, redirect to the empty-cart page | High | Not run | - |
+| TC-F3-BVA-03 | F3 | REQ-03/05/06 | BVA | Minimum - 1: product 1001, quantity 2 | Line stays with the minimum-quantity warning; line total 20.00; every checkout step blocked while below 3 | High | Not run | - |
+| TC-F3-BVA-04 | F3 | REQ-03/05/06 | BVA | Minimum: product 1001, quantity 3 | No warning; line total 30.00; checkout can proceed | High | Not run | - |
+| TC-F3-BVA-05 | F3 | REQ-03/05/06 | BVA | Minimum + 1: product 1001, quantity 4 | No warning; line total 40.00; sub-total 40.00 | High | Not run | - |
+| TC-F3-BVA-06 | F3 | REQ-06 | BVA | Stock + 1: product 1000 (CSC411 Limited Stock Widget, stock 5), quantity 6 | Line flagged out of stock; every checkout step blocked while "Stock Checkout" is off | High | Not run | - |
+| TC-F3-BVA-07 | F3 | REQ-06 | BVA | Stock: product 1000, quantity 5 | Not flagged; checkout can proceed; line total 250.00 | High | Not run | - |
+| TC-F4-BVA-01 | F4 | REQ-07c | BVA | Just below: cart product 1003 x 1 (sub-total 100.00), minimum total of TESTMIN100 set to 100.01 by SQL; apply TESTMIN100 | Rejected (generic invalid/expired message, RR-07); no discount line | High | Not run | - |
+| TC-F4-BVA-02 | F4 | REQ-07c | BVA | Exactly on: sub-total 100.00, minimum 100.00 (as seeded); apply TESTMIN100 | Accepted; discount -10.00 (equality passes, "greater than or equal") | High | Not run | - |
+| TC-F4-BVA-03 | F4 | REQ-07c | BVA | Just above: sub-total 100.00, minimum set to 99.99 by SQL; apply TESTMIN100 | Accepted; discount -10.00 | High | Not run | - |
+| TC-F4-BVA-04 | F4 | REQ-07b | BVA | Day before start: product 1003 x 1, coupon TESTFUTURE (starts tomorrow) | Rejected | High | Not run | - |
+| TC-F4-BVA-05 | F4 | REQ-07b | BVA | Start day: product 1003 x 1, coupon TESTSTARTSTODAY | Accepted; discount -10.00 | High | Not run | - |
+| TC-F4-BVA-06 | F4 | REQ-07b | BVA | End day: product 1003 x 1, coupon TESTENDSTODAY | Required: accepted, discount -10.00. Expected to FAIL until DEF-001 is fixed (rejected when reproduced, SA-07) | High | Not run | DEF-001 |
+| TC-F4-BVA-07 | F4 | REQ-07b | BVA | Day after end: product 1003 x 1, coupon TESTEXPIRED (ended yesterday) | Rejected | High | Not run | - |
 | TC-F4-DT-01 | F4 | REQ-07/08 | Decision table | Rule R1: None (base coupon, logged in, eligible product) [Coupon TEST10P, logged in as customer 1000, cart 175.00 (3 products)] | Accepted; 10% of 175.00 = 17.50 off | High | Pass | - |
 | TC-F4-DT-02 | F4 | REQ-07/08 | Decision table | Rule R1: No dates, min total 0, limits 0, no login rule, no restriction; guest [Coupon TESTNODATES, guest, cart 50.00] | Accepted; 5.00 off (10% of 50.00) | High | Pass | - |
 | TC-F4-DT-03 | F4 | REQ-07/08 | Decision table | Rule R2: Code does not exist [Code NOSUCHCODE] | Rejected | High | Pass | - |
 | TC-F4-DT-04 | F4 | REQ-07/08 | Decision table | Rule R2: Coupon status disabled [Coupon TESTDISABLED] | Rejected | High | Pass | - |
 | TC-F4-DT-05 | F4 | REQ-07/08 | Decision table | Rule R3: Start date tomorrow [Coupon TESTFUTURE] | Rejected | High | Pass | - |
 | TC-F4-DT-06 | F4 | REQ-07/08 | Decision table | Rule R3: End date yesterday [Coupon TESTEXPIRED] | Rejected | High | Pass | - |
-| TC-F4-DT-07 | F4 | REQ-07/08 | Decision table | Rule R4: Sub-total 99.99 vs minimum 100.00 [Coupon TESTMIN100, cart sub-total 50.00] | Rejected | High | Pass | - |
+| TC-F4-DT-07 | F4 | REQ-07/08 | Decision table | Rule R4: Sub-total below the minimum total [Coupon TESTMIN100, cart sub-total 50.00 vs minimum 100.00; this is not the 99.99 boundary, which is TC-F4-BVA-01] | Rejected | High | Pass | - |
 | TC-F4-DT-08 | F4 | REQ-07/08 | Decision table | Rule R5: Uses per coupon reached by other customers [Coupon TESTUSEDUP] | Rejected | High | Pass | - |
 | TC-F4-DT-09 | F4 | REQ-07/08 | Decision table | Rule R6: This customer already used the coupon (limit 1) [Coupon TESTONCEPERCUST, customer 1000] | Rejected | High | Pass | - |
 | TC-F4-DT-10 | F4 | REQ-07/08 | Decision table | Rule R7: Login required; guest shopper [Coupon TESTLOGIN, guest] | Rejected | High | Pass | - |
