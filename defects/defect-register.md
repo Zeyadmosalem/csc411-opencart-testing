@@ -85,3 +85,15 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 | SA-04, SA-05 | Silent `json_encode` failures found by PHPStan | Needs a component test (Moustafa) |
 
 Candidates move to the register only after a run of ours produces evidence.
+
+## DEF-001 - confirmation and regression (18 Dec 2026)
+
+Run by Osama on the Docker environment (OpenCart 4.1.0.4), database freshly reset with scripts\reset-db.ps1. The fix line from patches/DEF-001-coupon-end-date.patch was applied by hand to catalog/model/marketing/coupon.php in the running web container (docker cp, then apachectl graceful). The original file was put back afterwards, so OpenCart 4.1.0.4 is unchanged and the defect stays open in the SUT.
+
+| Check | Result |
+| --- | --- |
+| TC-F4-DT-12: TESTENDSTODAY on its end date (guest, sub-total 101.00) | Pass: accepted, discount -10.10. Evidence: defects/evidence/DEF-001-confirmation-accepted.png |
+| Regression: TESTEXPIRED, TESTFUTURE, TESTDISABLED | Pass: still rejected |
+| Regression: TEST10P, TESTNODATES | Pass: still accepted |
+
+Automated confirmation and regression (TC-F4-CT-15, ATDD cases, 80 PHPUnit tests) are in Moustafa's log test-results/confirmation/DEF-001-confirmation.txt.
