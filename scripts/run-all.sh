@@ -45,7 +45,11 @@ if [ $PHPUNIT_ONLY -eq 1 ]; then
 elif [ $status -ne 0 ]; then
     echo "system/acceptance  SKIP  a required PHPUnit stage failed" | tee -a "$OUT/summary.txt"
 elif find tests/system tests/acceptance -name 'test_*.py' 2>/dev/null | grep -q .; then
-    if python3 -c '' >/dev/null 2>&1; then PY=python3; else PY=python; fi
+    # first interpreter that has the test dependencies (on Windows python3 may be a different install)
+    PY=python
+    for cand in python3 python; do
+        if "$cand" -c 'import pytest, playwright, requests' >/dev/null 2>&1; then PY=$cand; break; fi
+    done
     export OC_BASE_URL="${OC_BASE_URL:-http://localhost:8080}" OC_ADMIN_PASSWORD="${OC_ADMIN_PASSWORD:-admin123}"
     if "$PY" -m pytest tests/system tests/acceptance -o xfail_strict=true -rxs --junitxml="$OUT/system-acceptance.xml" > "$OUT/system-acceptance.txt" 2>&1; then
         echo "system/acceptance  PASS  $(tail -1 "$OUT/system-acceptance.txt")" | tee -a "$OUT/summary.txt"
