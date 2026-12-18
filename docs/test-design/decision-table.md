@@ -1,8 +1,12 @@
 # Decision Table – Coupon Validity
 
-**Designer:** Osama Rafat Saad · **Version:** 0.1 draft (10 Dec 2026) · **Basis:** Requirements v1.1, REQ-07 and REQ-08 (black-box: expected results come from the requirements, not from the code)
+**Designer:** Osama Rafat Saad · **Version:** 1.0 (18 Dec 2026) · **Basis:** Requirements v1.1, REQ-07 and REQ-08 (black-box: expected results come from the requirements, not from the code)
 
 Test case ID format: `TC-F4-DT-<nn>`. Every row in section 5 becomes one parameterized automated case.
+
+![Decision table](decision-table.png)
+
+Diagram file is added by the test-catalogue branch.
 
 ---
 
@@ -50,18 +54,26 @@ In each rejection test **only one condition is false and all the others are true
 
 ## 4. Test data
 
-To be added through the seed script. Products have no tax class and enough stock, so totals stay simple.
+Mapping of each DT case to the seeded coupon and cart used in the run. Source: `docs/test-design/test-case-catalogue.md` on `osama/test-catalogue-defects` (rows TC-F4-DT-01 to 14). "–" means the catalogue does not record the cart for that case.
 
-| Product | Price | Role |
-| --- | --- | --- |
-| DT-PROD-A | 120.00 | Eligible |
-| DT-PROD-B | 120.00 | Not eligible |
-| DT-PROD-C | 99.99 | Eligible, below the minimum total |
-| DT-PROD-D | 120.00 | Only in a **subcategory** of category DT-CAT |
+| DT case | Seeded coupon | Cart | Expected discount |
+| --- | --- | --- | --- |
+| TC-F4-DT-01 | TEST10P | 175.00 (3 products) | 17.50 (10 % of 175.00) |
+| TC-F4-DT-02 | TESTNODATES (guest) | 50.00 | 5.00 (10 % of 50.00) |
+| TC-F4-DT-03 | NOSUCHCODE (code not seeded) | – | None (rejected) |
+| TC-F4-DT-04 | TESTDISABLED | – | None (rejected) |
+| TC-F4-DT-05 | TESTFUTURE | – | None (rejected) |
+| TC-F4-DT-06 | TESTEXPIRED | – | None (rejected) |
+| TC-F4-DT-07 | TESTMIN100 | 50.00 | None (rejected; sub-total below 100.00) |
+| TC-F4-DT-08 | TESTUSEDUP | – | None (rejected) |
+| TC-F4-DT-09 | TESTONCEPERCUST (customer 1000) | – | None (rejected) |
+| TC-F4-DT-10 | TESTLOGIN (guest) | – | None (rejected) |
+| TC-F4-DT-11 | TESTPRODUCT | Non-eligible product only | None (rejected) |
+| TC-F4-DT-12 | End date = today | – | Accepted (end date inclusive); run result: rejected (DEF-001) |
+| TC-F4-DT-13 | TESTCATEGORY | 25.00 (Colour Option Shirt, Red) | 2.50 (10 % of 25.00) |
+| TC-F4-DT-14 | TESTPRODUCT | Eligible Plain item + non-eligible Widget | 10.00 (eligible item only), not 15.00 |
 
-**Base coupon:** 10 % discount, enabled, start = today − 7 days, end = today + 7 days, minimum total 100.00, uses per coupon 10 (0 used), uses per customer 1 (0 used), login required, restricted to DT-PROD-A and DT-PROD-C.
-
-**Base situation:** customer logged in, cart = 1 × DT-PROD-A (subtotal 120.00).
+Run results on the test-catalogue branch: TC-F4-DT-01 to 11 and 13 to 14 pass; TC-F4-DT-12 fails (DEF-001).
 
 ## 5. Test cases
 
@@ -73,18 +85,18 @@ Each case uses the base coupon and base situation, with only the listed change.
 | TC-F4-DT-02 | R1 | No dates, minimum total 0, both limits 0, login not required, no restriction; **guest** shopper | Accepted; discount 12.00 | Empty date and 0 limit mean "no limit" |
 | TC-F4-DT-03 | R2 | Enter a code that does not exist | Rejected with error | C1 false: unknown code |
 | TC-F4-DT-04 | R2 | Coupon status = Disabled | Rejected with error | C1 false: disabled |
-| TC-F4-DT-05 | R3 | Start date = tomorrow | Rejected with error | C2 false: not started (same check as TC-F4-BVA-04) |
-| TC-F4-DT-06 | R3 | End date = yesterday | Rejected with error | C2 false: expired (same check as TC-F4-BVA-07) |
-| TC-F4-DT-07 | R4 | Cart = 1 × DT-PROD-C (subtotal 99.99) | Rejected with error | C3 false (same check as TC-F4-BVA-01) |
+| TC-F4-DT-05 | R3 | Start date = tomorrow | Rejected with error | C2 false: not started (equivalent to TC-F4-BVA-04) |
+| TC-F4-DT-06 | R3 | End date = yesterday | Rejected with error | C2 false: expired (equivalent to TC-F4-BVA-07) |
+| TC-F4-DT-07 | R4 | Cart = 1 × DT-PROD-C (subtotal 99.99) | Rejected with error | C3 false (equivalent to TC-F4-BVA-01) |
 | TC-F4-DT-08 | R5 | Uses per coupon = 2, already used twice by **other** customers | Rejected with error | C4 false, C5 still true |
 | TC-F4-DT-09 | R6 | This customer has already used the coupon once | Rejected with error | C5 false, C4 still true (1 of 10) |
 | TC-F4-DT-10 | R7 | Shopper is a guest | Rejected with error | C6 false |
 | TC-F4-DT-11 | R8 | Cart = 1 × DT-PROD-B | Rejected with error | C7 false |
-| TC-F4-DT-12 | R1 | End date = **today** | Accepted; discount 12.00 | End date is inclusive (same check as TC-F4-BVA-06). **Expected to fail**, see RR-05 |
+| TC-F4-DT-12 | R1 | End date = **today** | Accepted; discount 12.00 | End date is inclusive (equivalent to TC-F4-BVA-06). **Expected to fail**, see RR-05 |
 | TC-F4-DT-13 | R1 | Restriction = category DT-CAT only; cart = 1 × DT-PROD-D | Accepted; discount 12.00 | Subcategories count (REQ-07g) |
 | TC-F4-DT-14 | R1 | Cart = 1 × DT-PROD-A + 1 × DT-PROD-B (subtotal 240.00) | Accepted; discount 12.00, not 24.00 | One eligible product is enough; only it is discounted (REQ-08) |
 
-Cases marked "same check" are executed once and traced to both IDs.
+Cases marked "equivalent to" are executed once and traced to both IDs.
 
 ## 6. Open questions and known risks
 
@@ -100,6 +112,13 @@ Cases marked "same check" are executed once and traced to both IDs.
 | Collapsed rules | 8 of 8 |
 | Conditions tested as the only false condition | 7 of 7 |
 | Test cases | 14 (5 accepted, 9 rejected) |
+
+## Changelog
+
+| Version | Date | Change |
+| --- | --- | --- |
+| 0.1 | 10 Dec 2026 | First draft: conditions, collapsed table, test cases, invented test data |
+| 1.0 | 18 Dec 2026 | Section 4 replaced by a mapping of each DT case to the seeded coupon and cart from the test catalogue run; image link added; "same check" wording changed to "equivalent to"; open guest / "Uses Per Customer" question left open |
 
 ## Appendix – Full decision table (128 rules)
 
