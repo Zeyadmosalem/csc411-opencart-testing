@@ -254,7 +254,7 @@ Evidence is from `README.md`, `git shortlog` on `main` (Zeyad 57 commits, Mousta
 | Abdelrahman Ashraf Mohamed | Playwright framework and page objects, 25 system tests, 3 BDD scenarios, 2 HTTP integration tests, six-page JMeter plan, 9 runs and evaluation (PR #20); reflection `report/reflections/abdelrahman.md` |
 | Osama Rafat Saad | Decision table (PR #4), state model (PR #5), catalogue, traceability matrix, defect register, DEF-001 and DEF-002 evidence, exploratory session (PR #9); reviewer of Moustafa's PRs #6, #7, #8, #10, #11 and #12 |
 
-Reflections: `report/reflections/zeyad.md` and `abdelrahman.md` exist. TODO(moustafa): `report/reflections/moustafa.md`. TODO(osama): `report/reflections/osama.md`. Template: `report/reflections/TEMPLATE.md`.
+Reflections: `report/reflections/zeyad.md`, `abdelrahman.md` and `moustafa.md` exist. TODO(osama): `report/reflections/osama.md`. Template: `report/reflections/TEMPLATE.md`.
 
 ## Appendix – team retrospective (for the team to fill)
 
@@ -263,7 +263,7 @@ Each member adds two or three evidence-based points under their own name; the le
 | Topic | What went well | What to change | Action for next time | Owner |
 | --- | --- | --- | --- | --- |
 | Planning and scope | TODO(team) | TODO(team) | TODO(team) | Zeyad |
-| Environment (Docker, reset, seed data) | TODO(team) | TODO(team): include the Docker start and port-8080 problem (R-16) if confirmed | TODO(team) | Moustafa |
+| Environment (Docker, reset, seed data) | One `docker compose` stack (OpenCart 4.1.0.4, MySQL 8.0.40) and one seed reset served local runs and CI alike (R-12 closed). On 19 Dec 2026 a fresh clone of `main` (c75a603) on Moustafa's Windows laptop ran `scripts/run-all.ps1` end to end: Docker started first time on port 8080 (first run 9 min with image build, 3 min after), PHPUnit 25/63/6/7 passed, known-defect XFAIL 2, pytest 116 passed, 4 skipped, 2 xfailed; with the seed variables and suites of CI added to `run-all` the same laptop gives 124 passed, 2 xfailed, 0 skipped | R-16: no Docker start failure seen on this machine. The only port-8080 problem was early: binding `127.0.0.1:8080:80` clashed with the WSL relay, fixed before PR #6 by keeping the plain `8080:80` mapping. Local runs skipped 4 tests because `run-all` did not set the seed variables CI sets, and a missing Playwright browser failed the run with a long error | Check prerequisites inside the one-command script (Python packages, PR #25) and give it the same seed variables and suites as CI; agree seed data and environment variables in week 1 | Moustafa |
 | Test design and technique use | TODO(team) | TODO(team) | TODO(team) | Zeyad, Osama |
 | Automation and CI | TODO(team) | TODO(team) | TODO(team) | Zeyad, Abdelrahman |
 | Branching and merging (R-17, R-19) | TODO(team) | TODO(team) | TODO(team) | all |

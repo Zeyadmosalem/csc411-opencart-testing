@@ -8,7 +8,8 @@
 # 2. resets the database to the seed (scripts/reset-db.sh)
 # 3. runs the PHPUnit stages in the "tests" container, stopping at the first failing one:
 #    doubles -> component -> tdd -> integration (then known-defect, report only)
-# 4. runs the pytest system and acceptance tests (tests/system, tests/acceptance) if there are any,
+# 4. runs the pytest suites CI runs (tests/system, tests/acceptance, tests/http_integration and the
+#    framework smoke test) if there are any, with the same seeded product and coupon variables,
 #    against OC_BASE_URL (default http://localhost:8080); needs `pip install -r requirements.txt` and
 #    `python -m playwright install chromium` on the host. Known defects (strict xfail) are reported
 #    as XFAIL in the same summary and do not fail the run; an unexpected pass does.
@@ -56,7 +57,10 @@ elif [ -z "$PY" ]; then
     status=1
 else
     export OC_BASE_URL="${OC_BASE_URL:-http://localhost:8080}" OC_ADMIN_PASSWORD="${OC_ADMIN_PASSWORD:-admin123}"
-    if "$PY" -m pytest tests/system tests/acceptance -o xfail_strict=true -rxs --junitxml="$OUT/system-acceptance.xml" > "$OUT/system-acceptance.txt" 2>&1; then
+    # Same seeded products and coupons as the CI system job (.github/workflows/ci.yml), so nothing skips.
+    export OC_MIN_QTY_PRODUCT_ID="${OC_MIN_QTY_PRODUCT_ID:-1001}" OC_OUT_OF_STOCK_PRODUCT_ID="${OC_OUT_OF_STOCK_PRODUCT_ID:-1004}"
+    export OC_COUPON_VALID="${OC_COUPON_VALID:-TEST10P}" OC_COUPON_EXPIRED="${OC_COUPON_EXPIRED:-TESTEXPIRED}"
+    if "$PY" -m pytest tests/system tests/acceptance tests/http_integration tests/test_framework_smoke.py -o xfail_strict=true -rxs --junitxml="$OUT/system-acceptance.xml" > "$OUT/system-acceptance.txt" 2>&1; then
         echo "system/acceptance  PASS  $(tail -1 "$OUT/system-acceptance.txt")" | tee -a "$OUT/summary.txt"
     else
         echo "system/acceptance  FAIL  $(tail -1 "$OUT/system-acceptance.txt")" | tee -a "$OUT/summary.txt"
