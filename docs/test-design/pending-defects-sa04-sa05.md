@@ -12,7 +12,7 @@ Method: each static-analysis finding was verified with the fp-check procedure (r
 | SA-05 | `json_encode()` of custom fields / addresses can return `false`, order data silently lost | **False positive** (not reachable over HTTP) | No. Optional informational note |
 | F2-EP-05 | Add to cart accepts an option value that does not belong to the product | **True positive** (new, found by TC-F2-EP-05) | Yes, proposed as DEF-003 |
 
-The numbers DEF-003 / DEF-004 were reserved for SA-04 / SA-05. Because both are false positives, **DEF-003 is proposed for the new F2-EP-05 finding instead and DEF-004 stays unused**. Osama decides the final numbering.
+The numbers DEF-003 / DEF-004 were reserved for SA-04 / SA-05. Because both are false positives, **DEF-003 is proposed for the new F2-EP-05 finding instead and DEF-004 stays unused**. Osama decides the final numbering. _Correction of 19 Dec 2026: DEF-004 is no longer unused; the test lead registered the Eco Tax finding of the run of the 17 cases as DEF-004 (`defects/defect-register.md` v1.2)._
 
 ## SA-04 and SA-05: why they are not defects (fp-check)
 
