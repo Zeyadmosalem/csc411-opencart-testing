@@ -99,6 +99,13 @@ class Checkout:
     def register(self, **overrides):
         return self._post("checkout/register.save", self.details(**overrides))
 
+    def use_saved_address(self, address_id):
+        """Logged-in shopper: choose a saved address as the shipping address."""
+        response = self.session.get(
+            self.settings.store_url("checkout/shipping_address.address", address_id=address_id),
+            headers={"X-Requested-With": "XMLHttpRequest"}, timeout=self.settings.http_timeout)
+        return response.json()
+
     def shipping_quote(self):
         return self._post("checkout/shipping_method.quote")
 

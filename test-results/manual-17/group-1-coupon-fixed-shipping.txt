@@ -1,0 +1,23 @@
+# Run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead)
+# OpenCart 4.1.0.4 in Docker (isolated stack m17, http://localhost:8086), database reset with scripts/reset-db.sh before this group
+# git 1ff2650 ; command: python -m pytest tests/system/test_manual17_coupon_fixed_shipping.py -v -s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Python314\python.exe
+rootdir: C:\tmp\wt-m17
+configfile: pytest.ini
+plugins: anyio-4.12.1, bdd-8.1.0, typeguard-4.5.1
+collecting ... collected 6 items
+
+tests/system/test_manual17_coupon_fixed_shipping.py::test_fixed_coupon_takes_off_its_amount[TC-F4-DT-15] PASSED
+tests/system/test_manual17_coupon_fixed_shipping.py::test_fixed_coupon_is_one_amount_for_the_whole_cart[TC-F4-DT-16] PASSED
+tests/system/test_manual17_coupon_fixed_shipping.py::test_fixed_coupon_larger_than_the_cart_never_goes_below_zero[TC-F4-DT-17] TC-F4-DT-17 actual: discount -100.0, totals {'Sub-Total': 100.0, 'Coupon (TESTFIXED20)': -100.0, 'Eco Tax (-2.00)': 2.0, 'Total': 2.0}
+PASSED
+tests/system/test_manual17_coupon_fixed_shipping.py::test_free_shipping_coupon_removes_the_shipping_charge[TC-F4-DT-18] TC-F4-DT-18 actual: without {'Sub-Total': 100.0, 'Flat Shipping Rate': 5.0, 'Total': 105.0}; with TESTFREESHIP {'Sub-Total': 100.0, 'Flat Shipping Rate': 5.0, 'Coupon (TESTFREESHIP)': -5.0, 'Total': 100.0}
+PASSED
+tests/system/test_manual17_coupon_fixed_shipping.py::test_free_shipping_coupon_with_a_uk_address_removes_price_and_vat_but_not_eco_tax[TC-F4-DT-18] TC-F4-DT-18 (UK) actual: without {'Sub-Total': 100.0, 'Flat Shipping Rate': 5.0, 'Eco Tax (-2.00)': 4.0, 'VAT (20%)': 21.0, 'Total': 130.0}; with {'Sub-Total': 100.0, 'Flat Shipping Rate': 5.0, 'Coupon (TESTFREESHIP)': -5.0, 'Eco Tax (-2.00)': 4.0, 'VAT (20%)': 20.0, 'Total': 124.0}; saving 6.0
+PASSED
+tests/system/test_manual17_coupon_fixed_shipping.py::test_free_shipping_coupon_changes_nothing_else[TC-F4-DT-19] PASSED
+
+= EP/BVA summary: 6 passed, 0 failed, 0 xfailed, 0 xpassed (strict xfail turns these into failures), 0 skipped =
+============================== 6 passed in 9.06s ==============================

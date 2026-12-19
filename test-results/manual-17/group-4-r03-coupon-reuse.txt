@@ -1,0 +1,16 @@
+# Run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead)
+# OpenCart 4.1.0.4 in Docker (isolated stack m17, http://localhost:8086), database reset with scripts/reset-db.sh before this group
+# git 1ff2650 + uncommitted test file ; command: python -m pytest tests/system/test_manual17_r03_coupon_reuse.py -v -s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Python314\python.exe
+rootdir: C:\tmp\wt-m17
+configfile: pytest.ini
+plugins: anyio-4.12.1, bdd-8.1.0, typeguard-4.5.1
+collecting ... collected 1 item
+
+tests/system/test_manual17_r03_coupon_reuse.py::test_r03_same_coupon_on_two_orders_in_a_row R-03 actual: order 1 totals {'Sub-Total': 100.0, 'Flat Shipping Rate': 5.0, 'Coupon (TESTONCEPERCUST)': -10.0, 'Total': 95.0}; order 2: coupon answer {'error': 'Warning: Coupon is either invalid, expired or reached its usage limit!'}, totals {'Sub-Total': 100.0, 'Flat Shipping Rate': 5.0, 'Total': 105.0}; coupon uses of the customer: 1
+PASSED
+
+= EP/BVA summary: 1 passed, 0 failed, 0 xfailed, 0 xpassed (strict xfail turns these into failures), 0 skipped =
+============================= 1 passed in 12.26s ==============================

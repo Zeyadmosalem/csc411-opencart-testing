@@ -1,0 +1,112 @@
+# Raw answers of every checkout step, as returned by OpenCart 4.1.0.4 (isolated stack m17), run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead).
+# Exploration script output (not the pass/fail run): it shows the answer of each request that the tests in group-2 assert on.
+# Order counts printed are 'rows in oc_order, placed orders'.
+
+## exploration 4
+== empty orders 0
+ page 302 http://localhost:8086/index.php?route=checkout/cart&language=en-gb
+ register {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ quote {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ shipsave {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ pm {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ paysave {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ confirm enabled False 696 {'Sub-Total': 0.0, 'Total': 0.0}
+ cod {'error': 'Payment method is incorrect!'}
+ orders 0 0
+{'success': 'Success: You have added <a href="http://localhost:8086/index.php?route=product/product&amp;language=en-gb&amp;product_id=1001">CSC411 Minimum Three Pack</a> to your <a href="http://localhost:8086/index.php?route=checkout/cart&amp;language=en-gb">shopping cart</a>!'}
+1
+2 Minimum order amount is 3!
+== min2 orders 0
+ page 302 http://localhost:8086/index.php?route=checkout/cart&language=en-gb
+ register {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ quote {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ shipsave {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ pm {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ paysave {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ confirm enabled False 1140 {'Sub-Total': 20.0, 'Total': 20.0}
+ cod {'error': 'Payment method is incorrect!'}
+ orders 0 0
+6 True
+== stock6 orders 0
+ page 302 http://localhost:8086/index.php?route=checkout/cart&language=en-gb
+ register {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ quote {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ shipsave {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ pm {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ paysave {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ confirm enabled False 1147 {'Sub-Total': 300.0, 'Total': 300.0}
+ cod {'error': 'Payment method is incorrect!'}
+ orders 0 0
+{'success': 'Success: You have added <a href="http://localhost:8086/index.php?route=product/product&amp;language=en-gb&amp;product_id=1004">CSC411 Sold Out Gadget</a> to your <a href="http://localhost:8086/index.php?route=checkout/cart&amp;language=en-gb">shopping cart</a>!'}
+True
+== oos orders 0
+ page 302 http://localhost:8086/index.php?route=checkout/cart&language=en-gb
+ register {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ quote {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ shipsave {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ pm {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ paysave {'redirect': 'http://localhost:8086/index.php?route=checkout/cart&language=en-gb'}
+ confirm enabled False 1138 {'Sub-Total': 20.0, 'Total': 20.0}
+ cod {'error': 'Payment method is incorrect!'}
+ orders 0 0
+
+## exploration 5
+== EP-06 shipping missing (payment address off)
+ register {'error': {'shipping_address_1': 'Address 1 must be between 3 and 128 characters!', 'shipping_city': 'City must be between 2 and 128 characters!', 'shipping_zone': 'Please select a region / state!'}}
+ quote {'error': 'Shipping address required!'}
+ shipsave {'error': 'Shipping method required!'}
+ pm {'error': 'Shipping method required!'}
+ paysave {'error': 'Payment method required!'}
+ confirm enabled False
+ cod {'error': 'Payment method is incorrect!'}
+ orders 0 0
+== EP-05 payment missing
+prev None
+ register {'error': {'payment_address_1': 'Address 1 must be between 3 and 128 characters!', 'payment_city': 'City must be between 2 and 128 characters!'}}
+ quote {'error': 'Shipping address required!'}
+ shipsave {'error': 'Shipping method required!'}
+ pm {'error': 'Shipping method required!'}
+ paysave {'error': 'Payment method required!'}
+ confirm enabled False
+ cod {'error': 'Payment method is incorrect!'}
+ orders 0 0
+ register(match0) {'error': {'payment_address_1': 'Address 1 must be between 3 and 128 characters!', 'payment_city': 'City must be between 2 and 128 characters!', 'payment_zone': 'Please select a region / state!'}}
+== payment on, valid
+ register {'success': 'Success: Your guest account information has been saved!'}
+ quote {'shipping_methods': {'flat': {'code': 'flat', 'name': 'Flat Rate', 'quote': {'flat': {'code': 'flat.flat', 'name': 'Flat Shipping Rate', 'cost': '5.00', 'tax_class_id': '9', 'text': '$5.00'}}, 'sort_order': '1', 'error': False}}}
+ shipsave {'success': 'Success: You have changed shipping method!'}
+ pm {'payment_methods': {'cod': {'code': 'cod', 'name': 'Cash On Delivery', 'option': {'cod': {'code': 'cod.cod', 'name': 'Cash On Delivery'}}, 'sort_order': '5'}}}
+ paysave {'success': 'Success: You have changed payment method!'}
+ confirm enabled True
+ cod {'redirect': 'http://localhost:8086/index.php?route=checkout/success&language=en-gb'}
+ orders 1 1
+
+
+## exploration 6
+EP-07
+{'success': 'Success: Your guest account information has been saved!'}
+dict_keys(['flat'])
+ save none {'error': 'Shipping method required!'}
+ save bad {'error': 'Shipping method required!'}
+ pm {'error': 'Shipping method required!'}
+ pay {'error': 'Payment method required!'}
+ enabled False
+{'error': 'Payment method is incorrect!'} 1
+EP-08
+{'success': 'Success: You have changed shipping method!'}
+ pm ['payment_methods']
+ pay none {'error': 'Payment method required!'}
+ pay bad {'error': 'Payment method required!'}
+ enabled False
+{'error': 'Payment method is incorrect!'} 1
+EP-09
+prev 0
+ checkbox on page True
+{'payment_save': {'success': 'Success: You have changed payment method!'}, 'confirm_html': False}
+[]
+ cod {'error': 'error_order'} 1
+ agree []
+ enabled after agree True
+ untick []
+ enabled after untick False
+['config_checkout_id\t0']
