@@ -1,6 +1,6 @@
 # Test Plan – OpenCart 4.1.0.4
 
-**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.3 (18 Dec 2026: numeric performance acceptance criteria fixed before any JMeter run; see section 3.1 and the version history) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
+**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.4 (19 Dec 2026: submission date fixed as 20 Dec 2026, schedule in section 7 updated; version 1.3 of 18 Dec 2026 fixed the numeric performance acceptance criteria before any JMeter run, see section 3.1 and the version history) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
 
 ## 1. Objectives
 
@@ -111,8 +111,8 @@ Every member logs the defects they find and writes a one-page reflection.
 | --- | --- | --- |
 | 0 | 6–12 Dec 2026 | SUT approved at lab (Sat 12 Dec); Docker environment, PHPUnit and Playwright set up; CI skeleton |
 | 1 | 13–19 Dec | Black-box tables frozen (Wed 16 Dec), ATDD agreed; automation under way at every level; check-in at lab (Sat 19 Dec) |
-| 2 | 20–26 Dec | All automated tests written and run; TDD cycles; performance runs; defects investigated; CI green and red runs; execution complete (Sat 26 Dec) |
-| 3 | 27–30 Dec | Root cause, traceability, completion report, reflections; submission (assumed Wed 30 Dec, to be confirmed) |
+| 2 | 20 Dec | Submission day (Sunday 20 Dec 2026, fixed by the test lead on 19 Dec 2026). Any test still not run is recorded as a known gap in the completion report; the earlier plan (execution complete Sat 26 Dec) no longer applies |
+| 3 | – | No later week: root cause, traceability, completion report and reflections are due before the submission on 20 Dec 2026 (the earlier plan of 27–30 Dec with submission assumed Wed 30 Dec no longer applies) |
 
 ## 8. Entry criteria
 
@@ -148,3 +148,4 @@ See `risk-register.md`.
 | --- | --- | --- |
 | 1.2 | 9 Dec 2026 | Fourth member added; schedule shortened to a late-December deadline |
 | 1.3 | 18 Dec 2026 | Added section 3.1: numeric performance acceptance criteria (per-page p95, error rate, minimum throughput at 1, 10 and 30 users), fixed before any JMeter run; exit criterion in section 9 now points to it |
+| 1.4 | 19 Dec 2026 | Submission date fixed as Sunday 20 Dec 2026 by the test lead; section 7 (schedule) updated: the 26 Dec end of testing and the 27–30 Dec reporting window (submission assumed Wed 30 Dec) no longer apply. No other section changed |

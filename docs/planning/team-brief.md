@@ -9,7 +9,7 @@ Read this first, then the documents it links. It should take about 30 minutes.
 - We test **OpenCart 4.1.0.4** (PHP/MySQL shop) as an independent test team; the SUT is approved and pinned to that version.
 - Scope: 7 features F1–F7 (search, add to cart, update cart, coupons, checkout, order status, registration/login) and 14 numbered requirements REQ-01…REQ-14 in [`requirements.md`](requirements.md) (v1.1, checked against the code).
 - The plan is in [`test-plan.md`](test-plan.md); team risks and product risks in [`risk-register.md`](risk-register.md).
-- All testing ends **Sat 26 Dec**; 27–30 Dec is for the report; submission assumed **Wed 30 Dec** (to be confirmed).
+- Submission is **Sunday 20 Dec 2026**, fixed by the test lead on 19 Dec 2026 (it replaces the earlier assumption of Sat 26 Dec for the end of testing and Wed 30 Dec for submission). All testing and the report must be finished before then.
 - Every member designs tests, automates tests, logs defects and writes a one-page reflection.
 
 ## 2. Who does what
