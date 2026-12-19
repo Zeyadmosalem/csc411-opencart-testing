@@ -19,7 +19,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DEF-001 | Coupon is rejected on its end date | REQ-07(b) (SA-07, RR-05) | TC-F4-DT-12; TC-F4-BVA-06 (automated, Fail (expected)); TC-F4-CT-15 (pending #8) | Major | High | Confirmed | Osama | 17 Dec 2026 | [DEF-001-endstoday-rejected.png](evidence/DEF-001-endstoday-rejected.png); automated: `tests/system/test_epbva_coupon_dates.py` TC-F4-BVA-06, CI run 50365841970 |
 | DEF-002 | The admin can move an order to any status; all 14 invalid transitions are accepted | REQ-13 (RR-08) | TC-F6-ST-07 to 20 | Major | Medium | Accepted risk (decided by the test lead, 19 Dec 2026, D1) | Osama | 17 Dec 2026 | [history page 1](evidence/DEF-002-order1-history-page1.png), [page 2](evidence/DEF-002-order1-history-page2.png), [page 3](evidence/DEF-002-order1-history-page3.png), [Complete to Shipped](evidence/DEF-002-complete-to-shipped-accepted.png) |
-| DEF-003 | Add to cart accepts an option value that does not belong to the product | REQ-04 (exploratory case, finding F2-EP-05) | TC-F2-EP-05 (automated, Fail (expected)) | Minor | Medium | New (reproduced by automated test; manual reproduction open) | Zeyad (automated test) | 18 Dec 2026 | `tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05]` (strict xfail), GitHub Actions run 50365841970; draft: `docs/test-design/pending-defects-sa04-sa05.md` |
+| DEF-003 | Add to cart accepts an option value that does not belong to the product | REQ-04 (exploratory case, finding F2-EP-05) | TC-F2-EP-05 (automated, Fail (expected)) | Minor | Medium | Confirmed (automated test 18 Dec 2026; manual reproduction 19 Dec 2026) | Zeyad (automated test) | 18 Dec 2026 | `tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05]` (strict xfail), GitHub Actions run 50365841970; draft: `docs/test-design/pending-defects-sa04-sa05.md` |
 
 ## 2. Defect details
 
@@ -123,7 +123,7 @@ So 100.00 is the Plain Taxable Item cart and 101.00 is the iPhone cart; -10.00 a
 
 **Evidence:** `tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05]`, marked `xfail(strict=True)`: it passes as an expected failure in GitHub Actions run 50365841970 (18 Dec 2026) and turns into a failure the day the defect is fixed. Draft with the reproduction: `docs/test-design/pending-defects-sa04-sa05.md`. No screenshot; a manual reproduction by Osama is still open.
 
-**Notes:** Found by Zeyad with the automated test, not by a manual run, so the status stays New until the manual repeat. The ID DEF-003 was first reserved for SA-04; both SA-04 and SA-05 are false positives (section 3), so DEF-004 is not used.
+**Notes:** Found by Zeyad with the automated test, not by a manual run, so it stayed New until the manual repeat; the manual reproduction of 19 Dec 2026 (section at the end of this file) confirmed it, so the status is now Confirmed. The ID DEF-003 was first reserved for SA-04; both SA-04 and SA-05 are false positives (section 3), so DEF-004 is not used.
 
 ## 3. Candidates (not in the register unless reproduced by us)
 
@@ -171,4 +171,4 @@ Run by Claude (AI assistant) for Osama on the Docker environment (OpenCart 4.1.0
 | Open the cart | The shirt is in the cart (25.00) although the option value is not one of its values |
 | Control: the same request without the option | Error "Select required!"; nothing added |
 
-Result: DEF-003 is reproduced by hand. Status can move from New to Confirmed.
+Result: DEF-003 is reproduced by hand. Status is now Confirmed.
