@@ -76,9 +76,9 @@ def test_fixed_coupon_larger_than_the_cart_never_goes_below_zero(shop, tc_id):
 def test_free_shipping_coupon_removes_the_shipping_charge(shop, tc_id):
     """Net effect (REQ-08): with the coupon the order costs exactly the shipping price less.
 
-    Recorded actual presentation (decision needed, see test-results/manual-17/README.md): OpenCart keeps
-    the "Flat Shipping Rate 5.00" line and adds a coupon line "-5.00" next to it; it does not drop the line
-    or show 0.00, which is what the catalogue's wording "line absent or 0.00" literally asks for.
+    Recorded actual presentation (decision D-1 of the test lead, 19 Dec 2026): OpenCart keeps the
+    "Flat Shipping Rate 5.00" line and adds a coupon line "-5.00" next to it. The test lead decided that this
+    offsetting line counts as removing the shipping charge, so the customer pays no shipping (Pass, no defect).
     """
     without = _checkout_totals(shop)
     with_coupon = _checkout_totals(Shop(shop.settings), "TESTFREESHIP")
@@ -94,9 +94,10 @@ def test_free_shipping_coupon_removes_the_shipping_charge(shop, tc_id):
 def test_free_shipping_coupon_with_a_uk_address_removes_price_and_vat_but_not_eco_tax(shop, tc_id):
     """Same case with a UK delivery address, where the shop's tax rules apply to the shipping too.
 
-    Recorded actual (candidate defect, decision needed): the coupon takes off the shipping price (5.00) and
-    its VAT (1.00) but the fixed Eco Tax rate on the shipping (2.00) stays: the order costs 6.00 less,
-    not 8.00. The coupon code only reverses percentage-type tax rates.
+    Recorded actual, registered as defect DEF-004 by the test lead on 19 Dec 2026 (decision C-1; not fixed):
+    the coupon takes off the shipping price (5.00) and its VAT (1.00) but the fixed Eco Tax rate on the
+    shipping (2.00) stays: the order costs 6.00 less, not 8.00. The coupon code only reverses
+    percentage-type tax rates.
     """
     uk = dict(shipping_country_id=UK, shipping_zone_id=LONDON, payment_country_id=UK, payment_zone_id=LONDON)
     without = _checkout_totals(shop, **uk)

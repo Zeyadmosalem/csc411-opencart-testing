@@ -22,7 +22,7 @@ Run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead). Not run by Os
 | TC-F4-DT-15 | Fixed coupon accepted, -20.00, sub-total unchanged | -20.00 on 100.00, Total 98.00 | Pass |
 | TC-F4-DT-16 | One discount of -20.00 over two products | -20.00 on 150.00; VAT 17.33 shows the amount is spread in proportion | Pass |
 | TC-F4-DT-17 | Discount never above the eligible sub-total, goods part never negative | Amount 150.00 on a 100.00 cart: -100.00, Total 2.00 (fixed Eco Tax) | Pass |
-| TC-F4-DT-18 | No shipping charge in the totals (line absent or 0.00) | Shipping line kept at 5.00 and offset by "Coupon (TESTFREESHIP) -5.00": total 105.00 to 100.00. Wording decision needed | Pass (decision D-1) |
+| TC-F4-DT-18 | Shipping line is offset by the coupon line so the customer pays no shipping (reworded after decision D6; first version: "no shipping charge in the totals (line absent or 0.00)") | Shipping line kept at 5.00 and offset by "Coupon (TESTFREESHIP) -5.00": total 105.00 to 100.00. Decided by the test lead on 19 Dec 2026 (D-1 / D6) | Pass |
 | TC-F4-DT-19 | No discount on goods, sub-total and tax unchanged | No discount line; totals equal the cart without the coupon | Pass |
 | TC-F5-EP-01 | Redirect to the empty-cart page, no order | 302 to the cart page ("empty"), all steps redirect, no order row | Pass |
 | TC-F5-EP-02 | Every step blocked (minimum quantity) | Product 1001 x 2: every step redirects to the cart, no order row | Pass |
@@ -32,11 +32,11 @@ Run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead). Not run by Os
 | TC-F5-EP-06 | Field errors on the shipping address | Errors on address, city, postcode and region; next steps refused | Pass |
 | TC-F5-EP-07 | Error asking for a shipping method | "Shipping method required!"; confirm refused | Pass |
 | TC-F5-EP-08 | Error asking for a payment method | "Payment method required!"; confirm refused | Pass |
-| TC-F5-EP-09 | Error naming the terms; no order | No message: Confirm button stays disabled, no order row; ticking enables it. Wording decision needed | Pass (decision D-2) |
+| TC-F5-EP-09 | Confirm stays disabled until the terms box is ticked; no order is created (reworded after decision D7; first version: "error naming the terms; no order") | No message: Confirm button stays disabled, no order row; ticking enables it. Decided by the test lead on 19 Dec 2026 (D-2 / D7) | Pass |
 | TC-F5-EP-10 | Checkout proceeds, order Pending | Order placed, status Pending, cart emptied | Pass |
 | TC-F6-ST-22 | Stock restored, coupon history removed | Stock 5, 4, 4, 5; coupon rows 0, 1, 1, 0 (before order, placed, Processing, Canceled) | Pass |
 | TC-F6-ST-23 | Stock restored, coupon use not counted | Same; coupon used up after the order, accepted again after Canceled | Pass |
 
-Open points for the test lead (also in `docs/test-design/pending-defects-zeyad.md`): decision D-1 (free-shipping line wording), decision D-2 (no terms message), candidate defect C-1 (fixed Eco Tax stays on the shipping after a free-shipping coupon with a UK address). No requirement is contradicted, so no case is marked Fail and no test is `xfail`.
+Points raised by the run, all decided by the test lead on 19 Dec 2026 (also in `docs/test-design/pending-defects-zeyad.md` and `defects/defect-register.md` v1.2): D-1 (free-shipping line wording) accepted, Pass, no defect; D-2 (no terms message) accepted, Pass, no defect, a usability observation; C-1 (fixed Eco Tax stays on the shipping after a free-shipping coupon with a UK address) registered as DEF-004 (Minor, not fixed). The raw output files in this folder are from the run itself and were not edited. The run changes no pass or fail count: no case is marked Fail and no test is `xfail` (the UK test records the actual saving of 6.00 and passes).
 
 Settings that two cases change for the run and restore: "Payment Address Required" (`config_checkout_payment_address`, found absent) in TC-F5-EP-05; "Checkout Terms" (`config_checkout_id`, found 0) in TC-F5-EP-09 and 10; coupon values (`TESTFIXED20` amount, `TESTNODATES` "Uses Per Coupon") in TC-F4-DT-17 and TC-F6-ST-23. Every file starts from a fresh database reset.
