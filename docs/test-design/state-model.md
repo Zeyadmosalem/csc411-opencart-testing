@@ -1,6 +1,6 @@
 # State Transition Model – Order Status
 
-**Designer:** Osama Rafat Saad · **Version:** 1.1 (19 Dec 2026) · **Basis:** Requirements v1.1, REQ-12 and REQ-13, and RR-08 (the code accepts any status change, so the team defines the valid transitions)
+**Designer:** Osama Rafat Saad · **Version:** 1.2 (19 Dec 2026) · **Basis:** Requirements v1.1, REQ-12 and REQ-13, and RR-08 (the code accepts any status change, so the team defines the valid transitions)
 
 Test case ID format: `TC-F6-ST-<nn>`.
 
@@ -88,8 +88,10 @@ The 5 same-state pairs (for example Pending → Pending) are not tested as chang
 | ID | Path | Expected result |
 | --- | --- | --- |
 | TC-F6-ST-21 | Pending → Processing → Shipped → Complete | All three changes accepted; three history rows in order; stock unchanged after the order |
-| TC-F6-ST-22 | Pending → Processing → Canceled | Both accepted; stock restored and coupon history removed at the cancel |
-| TC-F6-ST-23 | Pending, Processing, Shipped, Canceled on a coupon order | All three changes accepted; stock restored at the cancel; coupon use not counted any more |
+| TC-F6-ST-22 | Pending → Processing → Canceled | Both accepted; stock restored and coupon history removed at the cancel. **Run 19 Dec 2026 (Pass):** order of product 1000 with coupon TESTNODATES; stock 5 to 4 and 1 coupon history row at placement, unchanged at Processing, stock 5 and 0 coupon history rows at Canceled |
+| TC-F6-ST-23 | Pending, Processing, Shipped, Canceled on a coupon order | All three changes accepted; stock restored at the cancel; coupon use not counted any more. **Run 19 Dec 2026 (Pass):** "Uses Per Coupon" set to 1; the coupon is used up after the order, unchanged at Processing and Shipped; at Canceled stock back to 5, 0 coupon rows, a new shopper can use the coupon again |
+
+The two paths were run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead) (`tests/system/test_manual17_cancel_paths.py`, evidence `test-results/manual-17/group-3-cancel-paths.txt`). The results confirm the expectation; no expectation changed.
 
 ## 7. Decisions of the test lead (19 Dec 2026)
 
@@ -117,3 +119,4 @@ Decided by the test lead on 19 Dec 2026. These replace the open questions of ver
 | 0.1 | 10 Dec 2026 | First draft |
 | 1.0 | 18 Dec 2026 | Review fixes: same-state pairs excluded with reason, "Selected paths" rename, Reversed out of scope, diagram link. Open questions in section 7 remain team decisions. |
 | 1.1 | 19 Dec 2026 | Section 7 replaced by the test lead decisions D1, D3, D4 (19 Dec 2026); stock-on-re-open expectation added to section 4 and TC-F6-ST-17 to 20; TC-F6-ST-16 notes D4 |
+| 1.2 | 19 Dec 2026 | TC-F6-ST-22 and 23 run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead): both Pass, results added to section 6; no expectation changed |

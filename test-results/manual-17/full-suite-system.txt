@@ -1,0 +1,11 @@
+# Full tests/system suite on 19 Dec 2026, run by Claude (AI assistant) for Zeyad (test lead)
+# OpenCart 4.1.0.4, isolated stack m17 (http://localhost:8086), CI seed variables, git 7f02bf4 + local doc edits
+# command: python -m pytest tests/system -o xfail_strict=true -q -rxs
+
+...........................x.............x.............................. [ 52%]
+..................................................................       [100%]
+= EP/BVA summary: 136 passed, 0 failed, 2 xfailed, 0 xpassed (strict xfail turns these into failures), 0 skipped =
+=========================== short test summary info ===========================
+XFAIL tests/system/test_epbva_coupon_dates.py::test_coupon_date_boundary[TC-F4-BVA-06] - DEF-001 / RR-05 / SA-07: coupon rejected on its end date although REQ-07b makes the end date inclusive (cause: strtotime(date_end) > now)
+XFAIL tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05] - FINDING F2-EP-05 (not yet in the defect register): add-to-cart accepts an option value id that does not belong to the product; the line is added without the option and checkout is not blocked. Expected from REQ-04: not added. Reproduced 18 Dec 2026
+136 passed, 2 xfailed in 359.23s (0:05:59)
