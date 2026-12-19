@@ -160,3 +160,15 @@ Run by Osama on the Docker environment (OpenCart 4.1.0.4), database freshly rese
 | Regression: TEST10P, TESTNODATES | Pass: still accepted |
 
 Automated confirmation and regression (TC-F4-CT-15, ATDD cases, 80 PHPUnit tests) are in Moustafa's log test-results/confirmation/DEF-001-confirmation.txt.
+
+## DEF-003 - manual reproduction (19 Dec 2026)
+
+Run by Claude (AI assistant) for Osama on the Docker environment (OpenCart 4.1.0.4), fresh guest session, empty cart, from the built-in browser with same-origin HTTP requests (the product page cannot send a foreign value id).
+
+| Step | Result |
+| --- | --- |
+| `POST index.php?route=checkout/cart.add&language=en-gb` with `product_id=1002`, `quantity=1`, `option[1000]=6000` (value 6000 belongs to no value of this product) | Reproduced: "Success: You have added CSC411 Colour Option Shirt to your shopping cart!" |
+| Open the cart | The shirt is in the cart (25.00) although the option value is not one of its values |
+| Control: the same request without the option | Error "Select required!"; nothing added |
+
+Result: DEF-003 is reproduced by hand. Status can move from New to Confirmed.
