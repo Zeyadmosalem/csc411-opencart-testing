@@ -1,0 +1,8 @@
+doubles       PASS  OK (25 tests, 103 assertions)
+component     PASS  OK (63 tests, 146 assertions)
+tdd           PASS  OK (6 tests, 10 assertions)
+integration   PASS  OK (7 tests, 40 assertions)
+known-defect  XFAIL Tests: 2, Assertions: 6, Failures: 2.
+system/acceptance  PASS  ================= 143 passed, 2 xfailed in 242.00s (0:04:01) ==================
+  XFAIL tests/system/test_epbva_coupon_dates.py::test_coupon_date_boundary[TC-F4-BVA-06] - DEF-001 / RR-05 / SA-
+  XFAIL tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05] - FINDING F2-E
