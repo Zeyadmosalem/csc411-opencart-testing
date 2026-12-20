@@ -24,7 +24,7 @@ def test_valid_coupon_is_applied_and_reduces_total(add_to_cart, cart_page, setti
 
 
 @pytest.mark.req("REQ-07")
-def test_expired_coupon_is_rejected(add_to_cart, cart_page, settings):
+def test_expired_coupon_is_rejected_tc_f4_bva_07(add_to_cart, cart_page, settings):
     if not settings.coupon_expired:
         pytest.skip("OC_COUPON_EXPIRED is not set: provide the code of a seeded expired coupon")
     add_to_cart(settings.product_id, 1)
@@ -35,7 +35,7 @@ def test_expired_coupon_is_rejected(add_to_cart, cart_page, settings):
 
 
 @pytest.mark.req("REQ-07")
-def test_unknown_coupon_is_rejected(add_to_cart, cart_page, settings):
+def test_unknown_coupon_is_rejected_tc_f4_dt_03(add_to_cart, cart_page, settings):
     add_to_cart(settings.product_id, 1)
     cart_page.open()
     cart_page.apply_coupon("NOSUCHCODE")

@@ -14,7 +14,7 @@ def pending_order(add_to_cart, checkout_page, admin, guest_details, settings):
 
 
 @pytest.mark.req("REQ-13")
-def test_order_moves_through_normal_flow_to_complete(pending_order, settings):
+def test_order_moves_through_normal_flow_to_complete_tc_f6_st_21(pending_order, settings):
     admin, order_id = pending_order
     for status in ("Processing", "Shipped", "Complete"):
         before = admin.history_rows().count()
@@ -26,7 +26,7 @@ def test_order_moves_through_normal_flow_to_complete(pending_order, settings):
 
 
 @pytest.mark.req("REQ-13")
-def test_pending_order_can_be_canceled(pending_order, settings):
+def test_pending_order_can_be_canceled_tc_f6_st_04(pending_order, settings):
     admin, _ = pending_order
     before = admin.history_rows().count()
     admin.set_status("Canceled")

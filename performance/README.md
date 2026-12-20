@@ -47,4 +47,5 @@ Options: `--base-url`, `--users 1,10,30`, `--runs 3`, `--ramp 30`, `--steady 300
   (error rate and throughput over all requests); steady period only, samples started during ramp-up are excluded
 - `summary_per_level.csv`, `evaluation.md`, `p95_chart.png`: pass/fail against section 3.1 (`evaluate_results.py`)
 - `interpretation.md`: written assessment of the results
+- `verify_results.py` (in `performance/`, not in `results/`): recomputes the request count, p95 and error rate of every page and run from the raw `.jtl` files and compares them with `summary_per_run.csv`; run `python performance/verify_results.py` (prints `OK` when all values match)
 - `run_info.txt`, `jmeter_users<N>_run<M>.log`: run metadata and JMeter console output
