@@ -94,7 +94,7 @@ Needs Apache JMeter 5.6.3 and Java 17+. Six pages, 1 / 10 / 30 users, 3 runs eac
 
 ### Continuous integration
 
-GitHub Actions (`.github/workflows/ci.yml`, described in [`ci/README.md`](ci/README.md)) runs on every push and pull request: PHPStan level 6 (must pass) and level 8 (report only), Python tooling, the PHPUnit stages (`scripts/run-all.sh --phpunit-only`, enabled by the repository variable `ENABLE_PHPUNIT_STAGE=true`) and the Docker system tests (`pytest tests/system`, strict xfail). Evidence of a green and a deliberately red run is in [`ci/evidence/`](ci/evidence/README.md).
+GitHub Actions (`.github/workflows/ci.yml`, described in [`ci/README.md`](ci/README.md)) runs on every push and pull request: PHPStan level 6 (must pass) and level 8 (report only), Python tooling, the PHPUnit stages (`scripts/run-all.sh --phpunit-only`, enabled by the repository variable `ENABLE_PHPUNIT_STAGE=true`) and the Docker pytest tests after one database reset: `tests/system`, `tests/acceptance`, `tests/http_integration` and the framework smoke test, all with strict xfail. Evidence of a green and a deliberately red run is in [`ci/evidence/`](ci/evidence/README.md).
 
 ## Results and report
 
@@ -103,6 +103,6 @@ The completion report is [`report/completion-report.md`](report/completion-repor
 ## Conventions
 
 - IDs: requirements `REQ-nn`, test cases `TC-<feature>-<technique>-<nn>` (e.g. `TC-F4-DT-03`), defects `DEF-nnn`.
-- Every change goes through a pull request reviewed by one other member.
+- Every change goes through a pull request reviewed by one other member. `main` is protected since 19 Dec 2026: a pull request, 1 approving review, the review of the code owner (`.github/CODEOWNERS`, the repository owner) and the four CI checks. How often this was followed is counted in section 2 of the completion report.
 - TDD commits are small and never squashed (`red: …`, `green: …`, `refactor: …`).
 - All evidence (logs, screenshots, reports) comes from our own runs.

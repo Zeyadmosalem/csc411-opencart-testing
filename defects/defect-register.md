@@ -1,6 +1,6 @@
 # Defect Register
 
-**Owner:** Osama Rafat Saad · **Version:** 1.2 (19 Dec 2026) · **SUT:** OpenCart 4.1.0.4 (Docker test environment, PR #6)
+**Owner:** Osama Rafat Saad · **Version:** 1.3 (20 Dec 2026) · **SUT:** OpenCart 4.1.0.4 (Docker test environment, PR #6)
 
 Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: High / Medium / Low. Status: New, Confirmed, Fixed, Closed, Accepted risk. Evidence comes from our own runs only (manual runs, or automated tests run by our CI). Severity scale: Critical = data loss, security breach or the feature unusable for most users; Major = a requirement broken for normal users, with a workaround or limited reach; Minor = a requirement broken only through an unusual path or with a small effect; Trivial = cosmetic.
 
@@ -11,6 +11,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 | 0.1 draft | 17 Dec 2026 | DEF-001 and DEF-002 registered with manual evidence |
 | 0.1 addendum | 18 Dec 2026 | DEF-001 confirmation and regression on the patched build recorded |
 | 1.2 | 19 Dec 2026 | DEF-004 registered (free-shipping coupon leaves the fixed Eco Tax on the shipping for a UK address; test lead decision D8, found by the extra UK test of TC-F4-DT-18 in the run of the 17 cases, 19 Dec 2026); decisions D6 and D7 recorded in section 4 (TC-F4-DT-18 and TC-F5-EP-09 wording: both Pass, no defect); the earlier text "DEF-004 is not used" corrected |
+| 1.3 | 20 Dec 2026 | Review round (Moustafa's post-merge review of PR #9): notes that still said "pending #8", "PR #11, pending merge" and "PR #12 (pending)" now say that the component test TC-F4-CT-15, the fix patch and the root cause analysis are on `main` (PR #17, PR #21); the DEF-003 evidence line no longer says that the manual reproduction is open (it was done on 19 Dec 2026, PR #31). No defect, status or severity changed |
 | 1.1 | 19 Dec 2026 | Test lead decisions of 19 Dec 2026 recorded (section 4): DEF-002 status Confirmed -> Accepted risk (D1), severity and priority kept; stock on re-open (D3) and Complete -> Canceled (D4) decided; guest coupon per customer (D2) decided and tested (TC-F4-DT-20, accepted, no defect) |
 | 1.0 | 18 Dec 2026 | DEF-003 added (found by TC-F2-EP-05, CI run 50365841970); SA-04 and SA-05 recorded as verified false positives; DEF-001 cart note reconciled (both runs and products stated); team decisions listed in section 4; SA-09 candidate updated with the TC-F3-BVA-01 result |
 
@@ -18,7 +19,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 
 | ID | Title | Requirement | Test case | Severity | Priority | Status | Found by | Date | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DEF-001 | Coupon is rejected on its end date | REQ-07(b) (SA-07, RR-05) | TC-F4-DT-12; TC-F4-BVA-06 (automated, Fail (expected)); TC-F4-CT-15 (pending #8) | Major | High | Confirmed | Osama | 17 Dec 2026 | [DEF-001-endstoday-rejected.png](evidence/DEF-001-endstoday-rejected.png); automated: `tests/system/test_epbva_coupon_dates.py` TC-F4-BVA-06, CI run 50365841970 |
+| DEF-001 | Coupon is rejected on its end date | REQ-07(b) (SA-07, RR-05) | TC-F4-DT-12; TC-F4-BVA-06 (automated, Fail (expected)); TC-F4-CT-15 (PHPUnit, group `known-defect`, on `main`) | Major | High | Confirmed | Osama | 17 Dec 2026 | [DEF-001-endstoday-rejected.png](evidence/DEF-001-endstoday-rejected.png); automated: `tests/system/test_epbva_coupon_dates.py` TC-F4-BVA-06, CI run 50365841970 |
 | DEF-002 | The admin can move an order to any status; all 14 invalid transitions are accepted | REQ-13 (RR-08) | TC-F6-ST-07 to 20 | Major | Medium | Accepted risk (decided by the test lead, 19 Dec 2026, D1) | Osama | 17 Dec 2026 | [history page 1](evidence/DEF-002-order1-history-page1.png), [page 2](evidence/DEF-002-order1-history-page2.png), [page 3](evidence/DEF-002-order1-history-page3.png), [Complete to Shipped](evidence/DEF-002-complete-to-shipped-accepted.png) |
 | DEF-003 | Add to cart accepts an option value that does not belong to the product | REQ-04 (exploratory case, finding F2-EP-05) | TC-F2-EP-05 (automated, Fail (expected)) | Minor | Medium | Confirmed (automated test 18 Dec 2026; manual reproduction 19 Dec 2026) | Zeyad (automated test) | 18 Dec 2026 | `tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05]` (strict xfail), GitHub Actions run 50365841970; draft: `docs/test-design/pending-defects-sa04-sa05.md` |
 | DEF-004 | A free-shipping coupon leaves the fixed Eco Tax (2.00) on the shipping for a UK delivery address | REQ-08 | TC-F4-DT-18 (extra UK test in the same file; the case itself stays Pass, see section 4 D6) | Minor | Low-Medium | Confirmed (automated test run 19 Dec 2026, evidence `test-results/manual-17/` and the test `test_free_shipping_coupon_with_a_uk_address_removes_price_and_vat_but_not_eco_tax`); not fixed, no patch planned | Claude (AI assistant) for Zeyad (automated test); registered by Zeyad (test lead) | 19 Dec 2026 | `test-results/manual-17/group-1-coupon-fixed-shipping.txt`; `tests/system/test_manual17_coupon_fixed_shipping.py::test_free_shipping_coupon_with_a_uk_address_removes_price_and_vat_but_not_eco_tax`; draft: `docs/test-design/pending-defects-zeyad.md` |
@@ -30,7 +31,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 | Field | Value |
 | --- | --- |
 | Requirement | REQ-07(b): the coupon is valid from the start date to the end date; the team decided on 6 Dec that the end date is **inclusive** (RR-05); static analysis finding SA-07 (`catalog/model/marketing/coupon.php:29`) |
-| Test cases | TC-F4-DT-12 (rule R1, end date = today; failed on 17 Dec); TC-F4-BVA-06 (end day boundary in `ep-bva.md` v1.1; automated, Fail (expected) in CI run 50365841970 on 18 Dec 2026: `TESTENDSTODAY` rejected on its end date, strict xfail); TC-F4-CT-15 (automated reproduction, group `known-defect`, pending #8) |
+| Test cases | TC-F4-DT-12 (rule R1, end date = today; failed on 17 Dec); TC-F4-BVA-06 (end day boundary in `ep-bva.md` v1.1; automated, Fail (expected) in CI run 50365841970 on 18 Dec 2026: `TESTENDSTODAY` rejected on its end date, strict xfail); TC-F4-CT-15 (automated reproduction, PHPUnit, group `known-defect`, on `main` since PR #17) |
 | Environment | Docker test environment, OpenCart 4.1.0.4, Chromium, reset to baseline, 17 Dec 2026 about 19:40 (Cairo) |
 | Test data | Coupon `TESTENDSTODAY` (10 %, ends 17/12/2026); product *CSC411 Plain Taxable Item* (sub-total 100.00); guest shopper |
 
@@ -46,7 +47,7 @@ Defect IDs `DEF-nnn`. Severity: Critical / Major / Minor / Trivial. Priority: Hi
 
 **Severity reasoning:** Major. A customer cannot use a valid coupon on its last day. There is no data loss and the feature works on other days.
 
-**Notes:** Confirms the Docker README note (reproduced 15 Dec by the environment owner). The code appears to stop the coupon at 00:00 at the start of the end date (SA-07, RR-05). A fix patch exists (`patches/DEF-001-coupon-end-date.patch`, PR #11, pending merge) and was confirmed by hand on 18 Dec (see the confirmation section below); the written root cause analysis is part of PR #12 (pending).
+**Notes:** Confirms the Docker README note (reproduced 15 Dec by the environment owner). The code appears to stop the coupon at 00:00 at the start of the end date (SA-07, RR-05). A fix patch exists (`patches/DEF-001-coupon-end-date.patch`, written in PR #11, on `main` since PR #17) and was confirmed by hand on 18 Dec (see the confirmation section below); the written root cause analysis is `defects/root-cause-analysis.md` (PR #12, on `main` since PR #17).
 
 **Sub-total 100.00 versus 101.00 (reconciled, 18 Dec 2026):** three runs exist and they did not use the same cart, so the two sub-totals are not a contradiction. The discount is 10 % of the cart in each run.
 
@@ -123,7 +124,7 @@ So 100.00 is the Plain Taxable Item cart and 101.00 is the iPhone cart; -10.00 a
 
 **Severity reasoning:** Minor. The customer ends up with an order line that lacks the option the shop needs (colour), so the order cannot be fulfilled as ordered, which breaks REQ-04. But the product page only offers valid values, so it takes a hand-made HTTP request to get there; there is no data loss, no security effect and no wrong price. That puts it below DEF-001 (Major, reachable by any customer in normal use). Priority Medium: the rule is cheap to enforce. The draft by Zeyad proposed "Medium", which is not a level of this scale; the team can raise it to Major if it considers the missing option a fulfilment risk.
 
-**Evidence:** `tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05]`, marked `xfail(strict=True)`: it passes as an expected failure in GitHub Actions run 50365841970 (18 Dec 2026) and turns into a failure the day the defect is fixed. Draft with the reproduction: `docs/test-design/pending-defects-sa04-sa05.md`. No screenshot; a manual reproduction by Osama is still open.
+**Evidence:** `tests/system/test_epbva_option.py::test_option_unknown_value_id_is_not_added[TC-F2-EP-05]`, marked `xfail(strict=True)`: it passes as an expected failure in GitHub Actions run 50365841970 (18 Dec 2026) and turns into a failure the day the defect is fixed. Draft with the reproduction: `docs/test-design/pending-defects-sa04-sa05.md`. No screenshot from the automated test; the manual reproduction was done on 19 Dec 2026 (last section of this file, PR #31).
 
 **Notes:** Found by Zeyad with the automated test, not by a manual run, so it stayed New until the manual repeat; the manual reproduction of 19 Dec 2026 (section at the end of this file) confirmed it, so the status is now Confirmed. The ID DEF-003 was first reserved for SA-04; both SA-04 and SA-05 are false positives (section 3), so the number DEF-004 was left free at that time; it is used since 19 Dec 2026 for the Eco Tax finding (DEF-004 below).
 
