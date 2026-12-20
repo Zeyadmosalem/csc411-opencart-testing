@@ -19,6 +19,7 @@ The team acts as an independent test team. It evaluates OpenCart against numbere
 | Folder | Contents |
 | --- | --- |
 | `docs/planning/` | SUT documentation, test plan, risk register, requirements, architecture, review findings |
+| `docs/CSC411_Test_Workbook.xlsx` | All test cases with inputs, expected and actual results, plus traceability, defects, risks, coverage and performance in one workbook |
 | `docs/static-analysis/` | Static analysis output and triage |
 | `docs/test-design/` | EP/BVA tables, decision table, state model, test cases, traceability matrix |
 | `src/` | Code written by the team (e.g. `src/Coupon`, the TDD coupon date window) |
