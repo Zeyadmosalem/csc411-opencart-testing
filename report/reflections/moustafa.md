@@ -25,7 +25,7 @@ _Written 19 Dec 2026. Every link below is a file on `main` or a pull request in 
 
 ## What was hard and how I handled it
 
-- **Repeatable state.** Every system and integration test needs the same products and coupons. I put the seed data in `02-seed.sql`, kept a snapshot, and made `reset-db` restore it in seconds; CI calls the same script.
+- **Repeatable state.** Every system and integration test needs the same products and coupons. I put the seed data in `02-seed.sql` and made `reset-db` drop the database and reload the base install and the seed in about 2 seconds; CI calls the same script.
 - **Port and Docker problems on Windows.** Binding the web container to `127.0.0.1:8080` clashed with the WSL relay on my laptop; going back to the plain `8080:80` mapping fixed it. On 19 Dec I ran the one-command suite on a fresh clone to check R-16: Docker and port 8080 worked first time. The run also showed 4 skipped tests, because `run-all` did not set the seed variables CI sets; after adding them it gives the same result as CI (124 passed, 2 xfailed, 0 skipped).
 - **Known defects without a red pipeline.** The DEF-001 and DEF-002 tests had to stay in the suite but not block CI, so TC-F4-CT-15 (DEF-001) and TC-F6-IT-08 (DEF-002) run in a separate, report-only `known-defect` stage: XFAIL while the defect is there, XPASS (remove the group) once it is fixed.
 - **Stacked pull requests.** I opened PRs #8, #10, #11 and #12 on top of each other, so some were merged into their parent branch instead of `main` (R-17). The lead landed them through #17 and #21.

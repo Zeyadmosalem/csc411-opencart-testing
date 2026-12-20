@@ -22,7 +22,7 @@ Both Major defects found so far are analysed. The defect register (owner Osama) 
 
 **Root cause:** a type mismatch in the date check. A date-only value is compared as a timestamp, which makes the end date exclusive. The requirement (and what a shop owner means by "End date: 18 Dec") is an inclusive calendar day. Category: logic / data type.
 
-**Why the tests did not catch it earlier:** `getCoupon()` had **100 % statement and branch coverage** from the black-box tests before any fix (`coverage/README.md`). Every branch of the date check ran, but no test before TC-F4-CT-15 used the one value where the branch goes the wrong way, which is the end day itself. Boundary value analysis (TC-F4-BVA-06) is what found it, not coverage.
+**Why the tests did not catch it earlier:** `getCoupon()` had **100 % statement and branch coverage** from the black-box tests before any fix (`coverage/README.md`). Every branch of the date check ran, but no other component test than TC-F4-CT-15 (kept out of that run as a known defect) used the one value where the branch goes the wrong way, which is the end day itself. Testing the boundary value found it, not coverage: the end date was first noticed while seeding, then confirmed by the manual case TC-F4-DT-12; TC-F4-BVA-06 now checks the same boundary automatically.
 
 **Fix:** compare calendar days. `src/Coupon/CouponDateWindow.php` was written test-first (four red-green-refactor cycles, `tests/tdd/`) to state the rule: not before the start day, not after the end day, `0000-00-00` = no limit. `patches/DEF-001-coupon-end-date.patch` applies the same rule to OpenCart:
 
@@ -51,7 +51,7 @@ Both Major defects found so far are analysed. The defect register (owner Osama) 
 
 **Root cause:** a missing rule, in both the requirements and the code. There is no state-transition table, and the only checks are status-group membership for side effects. Category: requirement gap (design).
 
-**Proposed fix:** add an allowed-transition table, e.g. a setting `config_order_status_transition` keyed by status id. Check it in `api/order.addHistory()` before calling the model, and return `error_status` for a forbidden change. Keep an `override` for administrators, as OpenCart already does for fraud checks. TC-F6-IT-08 and TC-F6-ST-07 … 20 are the confirmation tests. Until a fix is decided, the team can record DEF-002 as an **accepted risk** (R-07) in the completion report, since it needs admin rights.
+**Proposed fix:** add an allowed-transition table, e.g. a setting `config_order_status_transition` keyed by status id. Check it in `api/order.addHistory()` before calling the model, and return `error_status` for a forbidden change. Keep an `override` for administrators, as OpenCart already does for fraud checks. TC-F6-IT-08 and TC-F6-ST-07 … 20 are the confirmation tests. The test lead recorded DEF-002 as an **accepted risk** (R-07, decision D1) on 19 Dec 2026, so this fix is a proposal only.
 
 ## Investigated and not a defect
 
