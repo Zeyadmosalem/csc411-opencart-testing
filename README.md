@@ -79,7 +79,7 @@ Use the port your stack publishes (8080 by default; change `OC_BASE_URL` if you 
 
 ### Run the acceptance, HTTP integration and smoke tests
 
-These pytest folders are also run by `scripts/run-all.sh` but are **not** part of the CI jobs, which run `tests/system` only. Same set-up and variables as above:
+These pytest folders are also run by `scripts/run-all.sh` and, since PR #23, by the CI system job. Same set-up and variables as above:
 
 ```bash
 OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 python -m pytest tests/acceptance tests/http_integration tests/test_framework_smoke.py
