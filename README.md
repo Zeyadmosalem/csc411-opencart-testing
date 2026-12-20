@@ -56,7 +56,7 @@ scripts/run-all.sh                                              # Linux, macOS, 
 powershell -ExecutionPolicy Bypass -File scripts\run-all.ps1    # Windows PowerShell
 ```
 
-It starts the Docker environment, resets the database, then runs the PHPUnit stages in a `tests` container (PHP 8.2 with Xdebug, so only Docker is needed): **doubles → component → tdd → integration**, stopping at the first failing stage. Tests that reproduce an open defect (`known-defect` group: DEF-001 and DEF-002) run after them and are reported as XFAIL without failing the suite. The pytest system and acceptance tests (`tests/system`, `tests/acceptance`) run last, against `OC_BASE_URL` (default `http://localhost:8080`; needs `pip install -r requirements.txt` and `python -m playwright install chromium` once); open defects there are strict `xfail`s and are listed as XFAIL in the same summary. `--phpunit-only` (`-PhpunitOnly` on Windows) skips that last stage, as the CI `phpunit-stage` job does. Logs go to `test-results/<UTC date_time>/` (console, JUnit XML and testdox per stage, plus `summary.txt`); the exit code is 0 only when every required stage passed.
+It starts the Docker environment, resets the database, then runs the PHPUnit stages in a `tests` container (PHP 8.2 with Xdebug, so only Docker is needed): **doubles → component → tdd → integration**, stopping at the first failing stage. Tests that reproduce an open defect (`known-defect` group: DEF-001 and DEF-002) run after them and are reported as XFAIL without failing the suite. The pytest suites CI runs (`tests/system`, `tests/acceptance`, `tests/http_integration` and the framework smoke test) run last, with the same seeded product and coupon variables as CI, against `OC_BASE_URL` (default `http://localhost:8080`; needs `pip install -r requirements.txt` and `python -m playwright install chromium` once); open defects there are strict `xfail`s and are listed as XFAIL in the same summary. `--phpunit-only` (`-PhpunitOnly` on Windows) skips that last stage, as the CI `phpunit-stage` job does. Logs go to `test-results/<UTC date_time>/` (console, JUnit XML and testdox per stage, plus `summary.txt`); the exit code is 0 only when every required stage passed.
 
 Windows PowerShell 5.1 blocks local `.ps1` scripts by default, hence `-ExecutionPolicy Bypass` (also for `scripts\reset-db.ps1`); PowerShell 7 can run `.\scripts\run-all.ps1` directly.
 
@@ -79,7 +79,7 @@ Use the port your stack publishes (8080 by default; change `OC_BASE_URL` if you 
 
 ### Run the acceptance, HTTP integration and smoke tests
 
-These pytest folders are also run by `scripts/run-all.sh` (the acceptance folder) but are **not** part of the CI jobs, which run `tests/system` only. Same set-up and variables as above:
+These pytest folders are also run by `scripts/run-all.sh` and, since PR #23, by the CI system job. Same set-up and variables as above:
 
 ```bash
 OC_BASE_URL=http://localhost:8080 OC_ADMIN_PASSWORD=admin123 python -m pytest tests/acceptance tests/http_integration tests/test_framework_smoke.py

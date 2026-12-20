@@ -8,7 +8,7 @@
 #
 # Same steps as run-all.sh: Docker up, database reset, PHPUnit stages in the "tests"
 # container (doubles -> component -> tdd -> integration, then known-defect report-only),
-# then pytest system/acceptance tests (OC_BASE_URL, default http://localhost:8080). Logs: test-results\<UTC date_time>\.
+# then the pytest suites CI runs, with its seed variables (OC_BASE_URL, default http://localhost:8080). Logs: test-results\<UTC date_time>\.
 param([switch]$PhpunitOnly)
 $ErrorActionPreference = 'Continue'
 Set-Location (Join-Path $PSScriptRoot '..')
@@ -52,7 +52,12 @@ if ($PhpunitOnly) {
 } elseif ($pyTests) {
     if (-not $env:OC_BASE_URL) { $env:OC_BASE_URL = 'http://localhost:8080' }
     if (-not $env:OC_ADMIN_PASSWORD) { $env:OC_ADMIN_PASSWORD = 'admin123' }
-    cmd /c "python -m pytest tests/system tests/acceptance -o xfail_strict=true -rxs --junitxml=$out/system-acceptance.xml > $out/system-acceptance.txt 2>&1"
+    # Same seeded products and coupons as the CI system job (.github/workflows/ci.yml), so nothing skips.
+    if (-not $env:OC_MIN_QTY_PRODUCT_ID) { $env:OC_MIN_QTY_PRODUCT_ID = '1001' }
+    if (-not $env:OC_OUT_OF_STOCK_PRODUCT_ID) { $env:OC_OUT_OF_STOCK_PRODUCT_ID = '1004' }
+    if (-not $env:OC_COUPON_VALID) { $env:OC_COUPON_VALID = 'TEST10P' }
+    if (-not $env:OC_COUPON_EXPIRED) { $env:OC_COUPON_EXPIRED = 'TESTEXPIRED' }
+    cmd /c "python -m pytest tests/system tests/acceptance tests/http_integration tests/test_framework_smoke.py -o xfail_strict=true -rxs --junitxml=$out/system-acceptance.xml > $out/system-acceptance.txt 2>&1"
     $pyExit = $LASTEXITCODE
     $last = (Get-Content "$out/system-acceptance.txt" -Tail 1)
     if ($pyExit -eq 0) { $line = "system/acceptance  PASS  $last" } else { $line = "system/acceptance  FAIL  $last"; $status = 1 }
