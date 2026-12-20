@@ -4,10 +4,8 @@
 # Data: seed coupons in docker/db/initdb/02-seed.sql, product 1003 "CSC411 Plain Taxable Item" (100.00).
 # How they are run: scripts/confirm-def-001.sh applies each coupon over HTTP (cart/coupon) on the
 # patched build; results in test-results/confirmation/DEF-001-confirmation.txt (all four pass).
-# On the released 4.1.0.4, TC-F4-ATDD-01 fails: that is DEF-001. They have no pytest-bdd step
-# definitions (tests/acceptance/test_acceptance.py binds only the other three features); the CI
-# stack runs the unpatched shop, where ATDD-01 would fail. The released-build failure is covered
-# in CI by TC-F4-BVA-06 (strict xfail) and TC-F4-CT-15 (known-defect stage).
+# tests/acceptance/test_acceptance.py runs them with pytest-bdd on the released 4.1.0.4, also in CI:
+# TC-F4-ATDD-02 to 04 pass and TC-F4-ATDD-01 is a strict xfail, because of DEF-001.
 
 Feature: Coupon date window
   As a shopper

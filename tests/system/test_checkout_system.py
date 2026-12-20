@@ -7,7 +7,7 @@ pytestmark = pytest.mark.system
 
 
 @pytest.mark.req("REQ-11")
-def test_checkout_with_empty_cart_redirects_to_cart(checkout_page, settings):
+def test_checkout_with_empty_cart_redirects_to_cart_tc_f5_ep_01(checkout_page, settings):
     checkout_page.open()
     expect(checkout_page.page).to_have_url(
         re.compile(r"checkout/cart"), timeout=settings.timeout_ms
@@ -16,7 +16,7 @@ def test_checkout_with_empty_cart_redirects_to_cart(checkout_page, settings):
 
 @pytest.mark.req("REQ-11")
 @pytest.mark.req("REQ-12")
-def test_guest_checkout_places_order_and_empties_cart(
+def test_guest_checkout_places_order_and_empties_cart_tc_f5_ep_10(
     add_to_cart, checkout_page, cart_page, guest_details, settings
 ):
     add_to_cart(settings.product_id, 1)
@@ -29,7 +29,7 @@ def test_guest_checkout_places_order_and_empties_cart(
 
 
 @pytest.mark.req("REQ-12")
-def test_new_order_has_pending_status_in_admin(
+def test_new_order_has_pending_status_in_admin_tc_f6_st_00(
     add_to_cart, checkout_page, admin, guest_details, settings
 ):
     add_to_cart(settings.product_id, 1)

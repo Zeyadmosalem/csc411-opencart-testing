@@ -36,3 +36,13 @@ Every page met its p95 limit in every one of the 9 runs; no criterion missed. Pe
 - Only page-load GETs plus one add-to-cart per user; no order placement, login or admin load.
 - Zero errors and well-below-limit times mean the criteria could not discriminate here; a stricter or higher-load test would be needed to find the capacity limit.
 - No defect was found by the performance runs.
+
+## Abdelrahman's reading (19 Dec 2026)
+
+I did not re-run JMeter. I checked the numbers above against the raw files: `performance/verify_results.py` recomputes the request count, the p95 and the error rate of every page and every run from `raw_users<N>_run<M>.jtl` (steady period = samples that started at least 30 s after the first sample) and compares them with `summary_per_run.csv`. All 126 values match. The steady period holds 30,306 requests in the 9 runs and none failed, which agrees with the "about 30,000 requests" and "0 errors" above.
+
+- **Verdicts.** I agree with MET at 1, 10 and 30 users on this set-up. At 30 users the worst p95 is between 11 % (Checkout) and 20 % (Category) of its limit.
+- **Shape of the growth.** The mean p95 of a page is 1.1 to 1.6 times higher at 10 users than at 1 user, and 2.3 to 2.4 times higher at 30 users than at 10 users, while the number of users grows by 10 and by 3. The rise is steeper between 10 and 30 users than between 1 and 10. Throughput still follows the think-time model, so I read this as the start of the load effect, not as saturation. Where saturation begins can only be shown by a run above 30 users, which was not made.
+- **First run at 30 users.** It is the slowest run on all six pages. If the nine "QUIET" lines of `machine-state.log` are the nine runs in order, total CPU at the start was 42.6 % for this run, against 44.3 % and 40.1 % for runs 2 and 3, so the load at the start does not explain it. I did not investigate the cause; a warm-up effect is only one possibility.
+- **Limit of the set-up.** JMeter and the OpenCart containers ran on the same laptop, so the load generator shares the CPU with the system under test and the times may be higher than on separate machines. Together with the non-idle laptop, the result is "met on this machine", not a statement about production.
+- **What I would do next.** Repeat the three levels on an idle machine, and add a 50 or 100 user level to find where the response time starts to climb faster.
