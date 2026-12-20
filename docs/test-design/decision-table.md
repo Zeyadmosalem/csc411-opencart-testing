@@ -1,6 +1,6 @@
 # Decision Table – Coupon Validity
 
-**Designer:** Osama Rafat Saad · **Version:** 1.2 (19 Dec 2026) · **Basis:** Requirements v1.1, REQ-07 and REQ-08 (black-box: expected results come from the requirements, not from the code)
+**Designer:** Osama Rafat Saad · **Version:** 1.4 (19 Dec 2026) · **Basis:** Requirements v1.1, REQ-07 and REQ-08 (black-box: expected results come from the requirements, not from the code)
 
 Test case ID format: `TC-F4-DT-<nn>`. Every row in section 5 becomes one parameterized automated case.
 
@@ -106,6 +106,7 @@ Cases marked "equivalent to" are executed once and traced to both IDs.
 | --- | --- | --- |
 | RR-05 | The code stops the coupon at 00:00 at the start of its end date | If TC-F4-DT-12 fails when run, log a defect with evidence |
 | Guest and "Uses Per Customer" | REQ-07(e) does not say what happens when a **guest** uses a coupon that has a customer limit but does not require login | **Decided by the test lead on 19 Dec 2026 (D2):** the per-customer limit does not apply to a guest (a guest has no uses), so the coupon is accepted. Case TC-F4-DT-20 added and automated. Actual behaviour of OpenCart 4.1.0.4 (run of 19 Dec 2026, own Docker stack): accepted, discount -10.00 on a sub-total of 100.00, so the shop matches the decision. Not a defect. Observation: because a guest cannot be identified, the limit "1 use per customer" cannot stop a guest from using the code again; a shop that needs the limit must set "Customer Login" (TESTLOGIN, TC-F4-DT-10). Residual risk accepted with D2 |
+| REQ-08 amounts, free shipping (TC-F4-DT-15 to 19) | Run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead), private Docker stack, evidence `test-results/manual-17/`. Fixed coupon: -20.00 on 100.00; one amount of -20.00 spread over two products (150.00 sub-total); capped at the eligible sub-total when the amount is larger (-100.00; the requirement does not state the cap). Free shipping: the shipping line stays at 5.00 and an offsetting coupon line of -5.00 removes the charge; the expected result of TC-F4-DT-18 reads "the shipping line is offset by the coupon line so the customer pays no shipping" | **Decided by the test lead on 19 Dec 2026 (D6):** the offsetting line counts as removing the shipping charge; TC-F4-DT-18 stays Pass, no defect. With a UK address the fixed Eco Tax on the shipping (2.00) stays after the coupon: registered as **DEF-004** (decision C-1 / D8; Minor, not fixed), `defects/defect-register.md` v1.2 |
 
 ## Coverage summary
 
@@ -113,7 +114,7 @@ Cases marked "equivalent to" are executed once and traced to both IDs.
 | --- | --- |
 | Collapsed rules | 8 of 8 |
 | Conditions tested as the only false condition | 7 of 7 |
-| Test cases | 15 (6 accepted, 9 rejected); TC-F4-DT-15 to 19 (REQ-08 amounts) are in the catalogue only |
+| Test cases | 15 (6 accepted, 9 rejected); TC-F4-DT-15 to 19 (REQ-08 amounts) are in the catalogue and were run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead): 5 Pass (section 6) |
 
 ## Changelog
 
@@ -123,6 +124,8 @@ Cases marked "equivalent to" are executed once and traced to both IDs.
 | 1.0 | 18 Dec 2026 | Section 4 replaced by a mapping of each DT case to the seeded coupon and cart from the test catalogue run; image link added; "same check" wording changed to "equivalent to"; open guest / "Uses Per Customer" question left open |
 | 1.1 | 18 Dec 2026 | Section 5 aligned with section 4 (seeded coupons, carts and discounts from the run) |
 | 1.2 | 19 Dec 2026 | Test lead decision D2 (19 Dec 2026): guest on a per-customer coupon is accepted; TC-F4-DT-20 added to sections 4 and 5, automated and run, open question in section 6 closed |
+| 1.3 | 19 Dec 2026 | TC-F4-DT-15 to 19 (REQ-08 amounts) run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead): 5 Pass; section 6 records the actual results and a wording decision (free-shipping line) |
+| 1.4 | 19 Dec 2026 | Test lead decisions of 19 Dec 2026: the free-shipping line wording of TC-F4-DT-18 is decided (D6, offsetting coupon line accepted, Pass, no defect); the Eco Tax on the shipping is registered as DEF-004 (D8) |
 
 ## Appendix – Full decision table (128 rules)
 

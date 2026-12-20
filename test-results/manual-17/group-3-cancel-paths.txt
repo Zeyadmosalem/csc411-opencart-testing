@@ -1,0 +1,18 @@
+# Run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead)
+# OpenCart 4.1.0.4 in Docker (isolated stack m17, http://localhost:8086), database reset with scripts/reset-db.sh before this group
+# git 1ff2650 ; command: python -m pytest tests/system/test_manual17_cancel_paths.py -v -s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Python314\python.exe
+rootdir: C:\tmp\wt-m17
+configfile: pytest.ini
+plugins: anyio-4.12.1, bdd-8.1.0, typeguard-4.5.1
+collecting ... collected 2 items
+
+tests/system/test_manual17_cancel_paths.py::test_pending_processing_canceled_restores_stock_and_removes_coupon_history[TC-F6-ST-22] TC-F6-ST-22 actual: placed {'stock': 4, 'coupon rows': 1}; Processing {'stock': 4, 'coupon rows': 1}; Canceled {'stock': 5, 'coupon rows': 0}
+PASSED
+tests/system/test_manual17_cancel_paths.py::test_shipped_to_canceled_restores_stock_and_the_coupon_use_is_not_counted[TC-F6-ST-23] TC-F6-ST-23 actual: after Canceled {'stock': 5, 'coupon rows': 0, 'coupon uses': 0}; coupon for a new shopper: {'success': 'Success: Your coupon discount has been applied!'}
+PASSED
+
+= EP/BVA summary: 2 passed, 0 failed, 0 xfailed, 0 xpassed (strict xfail turns these into failures), 0 skipped =
+============================= 2 passed in 35.54s ==============================

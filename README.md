@@ -10,9 +10,9 @@ The team acts as an independent test team. It evaluates OpenCart against numbere
 | Member | Student ID | GitHub | Main responsibility |
 | --- | --- | --- | --- |
 | Zeyad Mohamed Salem | 320220033 | @Zeyadmosalem | Test lead: requirements, test plan, risk register, requirements review, static analysis, EP/BVA design and automation, CI pipeline, completion report |
-| Moustafa Gaballa Abdelhamid | 320230030 | @Moustafa-G | Docker environment, PHPUnit component/integration tests, test doubles, white-box coverage, TDD, root cause analysis |
+| Moustafa Gaballa Abdelhamid | 320230030 | @MoustafaGabAbdelhamid | Docker environment, PHPUnit component/integration tests, test doubles, white-box coverage, TDD, root cause analysis |
 | Abdelrahman Ashraf Mohamed | 320220230 | @3705 | Playwright framework, system and acceptance tests, ATDD/BDD, HTTP integration tests, performance testing (JMeter) |
-| Osama Rafat Saad | 320230196 | @OsamaRafat | Decision table, state transition model, test case catalogue, defect register, confirmation and regression testing, exploratory testing, traceability |
+| Osama Rafat Saad | 320230196 | @OsamaRafaat | Decision table, state transition model, test case catalogue, defect register, confirmation and regression testing, exploratory testing, traceability |
 
 ## Repository layout
 

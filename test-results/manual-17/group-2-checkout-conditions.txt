@@ -1,0 +1,30 @@
+# Run on 19 Dec 2026 by Claude (AI assistant) for Zeyad (test lead)
+# OpenCart 4.1.0.4 in Docker (isolated stack m17, http://localhost:8086), database reset with scripts/reset-db.sh before this group
+# git 1ff2650 ; command: python -m pytest tests/system/test_manual17_checkout_conditions.py -v -s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Python314\python.exe
+rootdir: C:\tmp\wt-m17
+configfile: pytest.ini
+plugins: anyio-4.12.1, bdd-8.1.0, typeguard-4.5.1
+collecting ... collected 10 items
+
+tests/system/test_manual17_checkout_conditions.py::test_empty_cart_redirects_and_creates_no_order[TC-F5-EP-01] PASSED
+tests/system/test_manual17_checkout_conditions.py::test_cart_condition_blocks_every_checkout_step[TC-F5-EP-02] PASSED
+tests/system/test_manual17_checkout_conditions.py::test_cart_condition_blocks_every_checkout_step[TC-F5-EP-03] PASSED
+tests/system/test_manual17_checkout_conditions.py::test_cart_condition_blocks_every_checkout_step[TC-F5-EP-04] PASSED
+tests/system/test_manual17_checkout_conditions.py::test_missing_payment_address_gives_field_errors[TC-F5-EP-05] TC-F5-EP-05 setting found: config_checkout_payment_address=None; actual {'error': {'payment_address_1': 'Address 1 must be between 3 and 128 characters!', 'payment_city': 'City must be between 2 and 128 characters!', 'payment_postcode': 'Postcode must be between 2 and 10 characters!', 'payment_zone': 'Please select a region / state!'}}
+PASSED
+tests/system/test_manual17_checkout_conditions.py::test_missing_shipping_address_gives_field_errors[TC-F5-EP-06] TC-F5-EP-06 actual {'error': {'shipping_address_1': 'Address 1 must be between 3 and 128 characters!', 'shipping_city': 'City must be between 2 and 128 characters!', 'shipping_postcode': 'Postcode must be between 2 and 10 characters!', 'shipping_zone': 'Please select a region / state!'}}
+PASSED
+tests/system/test_manual17_checkout_conditions.py::test_shipping_method_not_chosen_is_refused[TC-F5-EP-07] TC-F5-EP-07 actual {'error': 'Shipping method required!'}
+PASSED
+tests/system/test_manual17_checkout_conditions.py::test_payment_method_not_chosen_is_refused[TC-F5-EP-08] TC-F5-EP-08 actual {'error': 'Payment method required!'}
+PASSED
+tests/system/test_manual17_checkout_conditions.py::test_terms_not_accepted_blocks_the_confirm_step[TC-F5-EP-09] TC-F5-EP-09 setting found: config_checkout_id='0'; Confirm button enabled: False; message naming the terms in the confirm step: False
+PASSED
+tests/system/test_manual17_checkout_conditions.py::test_all_conditions_met_places_a_pending_order[TC-F5-EP-10] TC-F5-EP-10 actual: order 2 placed, status Pending
+PASSED
+
+= EP/BVA summary: 10 passed, 0 failed, 0 xfailed, 0 xpassed (strict xfail turns these into failures), 0 skipped =
+============================= 10 passed in 40.68s =============================
