@@ -59,7 +59,7 @@ def load_settings():
         base_url=_text("OC_BASE_URL", "http://localhost:8080").rstrip("/"),
         admin_path=admin_path,
         admin_user=_text("OC_ADMIN_USER", "admin"),
-        admin_password=_text("OC_ADMIN_PASSWORD", "admin"),
+        admin_password=_text("OC_ADMIN_PASSWORD", "admin123"),
         language=_text("OC_LANGUAGE", "en-gb"),
         headless=_flag("HEADLESS", "true"),
         slow_mo=_number("SLOW_MO_MS", 0),
