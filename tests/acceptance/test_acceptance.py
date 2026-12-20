@@ -53,6 +53,7 @@ def _product_id(settings, name):
     known = {
         settings.product_name: settings.product_id,
         settings.second_product_name: settings.second_product_id,
+        "CSC411 Plain Taxable Item": 1003,  # seeded product of coupon_dates.feature
     }
     if name not in known:
         raise ValueError(f"unknown product {name!r}")
