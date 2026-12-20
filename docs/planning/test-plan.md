@@ -1,6 +1,6 @@
 # Test Plan – OpenCart 4.1.0.4
 
-**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.4 (19 Dec 2026: submission date fixed as 20 Dec 2026, schedule in section 7 updated; version 1.3 of 18 Dec 2026 fixed the numeric performance acceptance criteria before any JMeter run, see section 3.1 and the version history) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
+**Project:** CSC411 Term Project · **Owner:** Zeyad Mohamed Salem (test lead) · **Version:** 1.5 (20 Dec 2026: section 3.1 wording after the runs; 1.4 of 19 Dec 2026: submission date fixed as 20 Dec 2026, schedule in section 7 updated; version 1.3 of 18 Dec 2026 fixed the numeric performance acceptance criteria before any JMeter run, see section 3.1 and the version history) · **Reviewers:** Moustafa Gaballa Abdelhamid, Abdelrahman Ashraf Mohamed, Osama Rafat Saad
 
 ## 1. Objectives
 
@@ -57,7 +57,7 @@ Black-box tests are designed from the requirements **before** anyone reads the i
 
 ### 3.1 Performance acceptance criteria
 
-**Fixed on 18 Dec 2026 (v1.3), before any JMeter run.** No run has been made yet. The numbers below must not be changed after results exist; if a change is ever needed it gets a new version and a reason in the version history, and the earlier numbers stay on record.
+**Fixed on 18 Dec 2026 (v1.3), before any JMeter run.** No run had been made when they were fixed (the results are in `performance/results/`: 9 runs, all within these criteria). The numbers below must not be changed after results exist; if a change is ever needed it gets a new version and a reason in the version history, and the earlier numbers stay on record.
 
 Set-up the criteria assume: the Docker environment of section 4 on one team laptop, other applications closed, seed data reset before each level, JMeter 5.6.3 with a 1 s constant think time per user, a 30 s ramp-up and a 5 min steady period per run. Each load level (1, 10, 30 users) is run 3 times; a level is **met** only if every one of its 3 runs meets every criterion below. The three runs are reported individually, with their spread.
 
@@ -149,3 +149,4 @@ See `risk-register.md`.
 | 1.2 | 9 Dec 2026 | Fourth member added; schedule shortened to a late-December deadline |
 | 1.3 | 18 Dec 2026 | Added section 3.1: numeric performance acceptance criteria (per-page p95, error rate, minimum throughput at 1, 10 and 30 users), fixed before any JMeter run; exit criterion in section 9 now points to it |
 | 1.4 | 19 Dec 2026 | Submission date fixed as Sunday 20 Dec 2026 by the test lead; section 7 (schedule) updated: the 26 Dec end of testing and the 27–30 Dec reporting window (submission assumed Wed 30 Dec) no longer apply. No other section changed |
+| 1.5 | 20 Dec 2026 | Section 3.1: replaced "No run has been made yet" by a pointer to the results (`performance/results/`, 9 runs within the criteria); the numbers are unchanged |
